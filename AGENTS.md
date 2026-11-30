@@ -78,6 +78,8 @@ The release job reads that body off the tag *object* through the API, not from a
 
 The line goes in that commit, never in the tag's message or the release notes, which the release page shows as they are. Any other commit credits the people who contributed to it, one `Co-authored-by` line each: the author of a pull request or commit it builds on or fixes, and anyone else who took part in the work. Never one for Claude or any other tool, on any commit. Put it in the commit before pushing, since adding it afterwards means rewriting a pushed commit.
 
+**The version bump goes straight to main.** A release's version-bump commit (the `project(fsvr VERSION ...)` line in CMakeLists.txt, with its Co-authored-by line) may be pushed directly to `main` and tagged there, with no branch or pull request. Every other change still goes on a branch and through a pull request.
+
 **One release per request.** A release is cut when asked for, then the next one waits for the next ask: more changes pushed later in the same conversation go to `main` and stay there until the user says to release them. Do not chain point releases on your own because the previous one has already built.
 
 **Increment the last digit only, unless the user names the version.** `0.4.7` goes to `0.4.8`, never to `0.5.0`, however much the round changed. The minor and major digits are the user's call and not an inference from the size of the diff: v0.5.0 was cut for four engine fixes and had to be retagged as v0.4.8. Ask, or bump the patch digit.
