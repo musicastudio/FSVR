@@ -12,6 +12,17 @@
 
 namespace fsvr {
 
+// What a patch file says about its patch beyond the sysex (the plug-in's library reads and writes it).
+struct Meta {
+    std::string author, description;
+    std::vector<std::string> tags;
+    std::string source;            // the file it was imported from, by name
+    std::string imported;          // and the day, 2026-12-01
+};
+
+// A patch file's sysex, by its name in the zip.
+constexpr const char* kPatchSysex = "patch.syx";
+
 struct Item {
     std::string name;
     int category = 0;              // the FS1R's category byte (performances and FS1R voices; DX voices have none)
@@ -29,12 +40,20 @@ struct Item {
     std::shared_ptr<const std::vector<uint8_t>> amem;   // and the AMEM message before it in the same file, if any
     size_t amemAt = 0;                                  // where that AMEM is in the file
     mutable uint64_t hash = 0;     // its sysex's FNV-1a once something asked (the plug-in's ratings), 0 before
+    int file = -1;                 // in a bank that is a folder: which of its files it is in
+    std::shared_ptr<const Meta> meta;   // and what that file says about it
     const uint8_t* data() const { return syx.data() + 9; }   // a native bulk's data, after its address
 };
 
 struct Bank {
-    std::string name, path;        // path: the file, empty for a bank built into the plug-in
+    std::string name, path;        // path: the file or the folder, empty for a bank built into the plug-in
     std::vector<Item> perfs, voices, fseqs;
+    // A bank that is a folder of patch files, one patch each. Its bytes, which the items' at and len count in,
+    // are its files' sysex one after the other. A folder with none of its own groups the folders inside it.
+    struct File { std::string path; size_t at = 0, len = 0; };
+    std::vector<File> files;
+    bool folder = false;
+    int depth = 0;                 // how many folders down from the library's it is
     // The file as sysex when it was not (a .mid, a headerless bank): what the library keeps in its place,
     // and what the items' at and len count in. Empty when the file was sysex already.
     std::vector<uint8_t> rewrapped;

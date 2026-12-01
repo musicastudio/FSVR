@@ -1456,12 +1456,12 @@ int main() {
         u.click(M + "save");   // into the offered new bank, "My Presets"
         CHECK(u.until([&] { return u.lineOf("bank.list", "My Presets") > 0; }), "Save did not make \"My Presets\"");
         u.row("pages/library/banks", 0, true);
-        u.menuIs({"Bank: Yamaha FS1R", "-", "Rename", "Delete"}, "the factory bank's");
+        u.menuIs({"Bank: Yamaha FS1R", "-", "Rename", "Delete", "-", "Convert to Patch Files"}, "the factory bank's");
         u.choose("Delete");
         CHECK(u.until([&] { return u.gui.modal() == "dialog_bank_delete" && u.get("bank.readonly") == 1; }) && !u.shows(M + "delete"), "the factory bank offered deleting");
         u.click(M + "cancel");
         u.row("pages/library/banks", u.lineOf("bank.list", "My Presets"), true);
-        u.menuIs({"Bank: My Presets", "-", "Rename", "Delete"}, "a user bank's");
+        u.menuIs({"Bank: My Presets", "-", "Rename", "Delete", "-", "Convert to Patch Files"}, "a user bank's");
         u.choose("Rename");
         CHECK(u.until([&] { return u.gui.modal() == "dialog_bank_rename" && u.data("bank.name") == "My Presets" && u.data("bank.new_name") == "My Presets"; }),
               "Rename Bank has no name (\"%s\")", u.data("bank.name").c_str());
@@ -1474,7 +1474,7 @@ int main() {
         u.choose("Delete");
         CHECK(u.until([&] { return u.gui.modal() == "dialog_bank_delete" && u.data("bank.name") == "Renamed Bank"; }), "Delete Bank asked about \"%s\"", u.data("bank.name").c_str());
         u.click(M + "delete");
-        CHECK(u.until([&] { return u.lineOf("bank.list", "Renamed Bank") == 0; }) && fs::exists(tmp / "Library" / "Deleted" / "Renamed Bank.syx"),
+        CHECK(u.until([&] { return u.lineOf("bank.list", "Renamed Bank") == 0; }) && fs::is_directory(tmp / "Library" / "Deleted" / "Renamed Bank"),   // a bank is a folder of patch files
               "Delete Bank did not move the bank to Deleted");
 
         // An .fs1, as other editors save a performance (its bulk and its four voices'), dropped on the window
@@ -1540,7 +1540,8 @@ int main() {
             CHECK(u.gui.drop({fs1.u8string(), loose.u8string(), second.u8string()}), "the window refused three files");
             CHECK(u.until([&] { return u.lineOf("bank.list", shared) > 0 && u.get("browse.bank") == u.lineOf("bank.list", shared); }),
                   "the three files made no bank \"%s\" (%s)", shared.c_str(), u.data("live.message").c_str());
-            CHECK(u.until([&] { return u.lines("browse.perf.list") == 2 && u.lines("browse.voice.list") == 9; }), "the shared bank has %d performances and %d voices, not 2 and 9",
+            // Each performance's file holds its own four voices, nine with the loose one; those the two hold alike are listed once.
+            CHECK(u.until([&] { return u.lines("browse.perf.list") == 2 && u.lines("browse.voice.list") == 5; }), "the shared bank has %d performances and %d voices, not 2 and 5",
                   u.lines("browse.perf.list"), u.lines("browse.voice.list"));
             const char* const perfs[2] = {"Dropped Perf", "Second Perf"}, *const voices[2] = {"DROPVOX", "SECONDVOX"};
             for (int k = 0; k < 2; ++k) {

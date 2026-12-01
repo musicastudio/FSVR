@@ -5,6 +5,7 @@
 // browser's right-click menus. Exits non-zero on any failure.
 //   build/<dir>/Release/check_plugin      (ctest runs it as "plugin")
 #include <hollow/hollow.h>
+#include "patchfile.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -199,8 +200,10 @@ int main() {
     fs::create_directories(tmp / "Library");
 #ifdef _WIN32
     _putenv_s("FSVR_LIBRARY", (tmp / "Library").u8string().c_str());
+    _putenv_s("FSVR_LIBRARY_FORMAT", "syx");   // a bank is one .syx here; the library of patch files has its own part below
 #else
     setenv("FSVR_LIBRARY", (tmp / "Library").u8string().c_str(), 1);
+    setenv("FSVR_LIBRARY_FORMAT", "syx", 1);
 #endif
 
     Rig a;
@@ -685,11 +688,12 @@ int main() {
               a.data("live.browse.filter").c_str());
     }
 
-    // Export Preset writes .fsvr XML; importing it loads it and opens the Save modal on its name.
+    // Export Preset writes a .fsvr, a patch file; importing it loads it and opens the Save modal on its name.
     const fs::path preset = tmp / "Int Perf.fsvr";
     request("fsvr.export", preset.u8string());
-    CHECK(a.until([&] { std::vector<uint8_t> b; std::ifstream f(preset, std::ios::binary); std::string x((std::istreambuf_iterator<char>(f)), {});
-                        return x.find("<name>Int Perf</name>") != std::string::npos && x.find("<sysex") != std::string::npos; }), "Export Preset wrote no .fsvr");
+    CHECK(a.until([&] { std::ifstream f(preset, std::ios::binary); const std::vector<uint8_t> x((std::istreambuf_iterator<char>(f)), {});
+                        fsvr::PatchFile p;
+                        return fsvr::readPatchFile(x, p) && p.kind == "performance" && p.name == "Int Perf" && bulks(p.syx).size() >= 5; }), "Export Preset wrote no .fsvr");
     a.st->setData("hollow.modal", "");
     request("patch.import", preset.u8string());
     CHECK(a.until([&] { return a.data("hollow.modal") == "dialog_save" && a.data("save.name") == "Int Perf"; }), "one .fsvr did not open the Save modal (%s)",
@@ -1220,6 +1224,226 @@ int main() {
             click(s, "voice", "U1", 0);
             CHECK(s.until([&] { return s.data("live.rating.voice").empty(); }), "0 left U1 at \"%s\"", s.data("live.rating.voice").c_str());
         }
+    }
+
+    // ---- a library of patch files ----------------------------------------------------------------------
+    // Everything above keeps a bank as one .syx (FSVR_LIBRARY_FORMAT=syx, set at the top). Without it a new bank
+    // is a folder with one .fsvr a patch: a zip of meta.json and patch.syx that loads alone.
+    {
+        auto env = [](const char* key, const std::string& v) {
+#ifdef _WIN32
+            _putenv_s(key, v.c_str());
+#else
+            setenv(key, v.c_str(), 1);
+#endif
+        };
+        const fs::path lib = tmp / "Files";
+        fs::create_directories(lib);
+        env("FSVR_LIBRARY_FORMAT", "");
+        env("FSVR_LIBRARY", lib.u8string());
+        {
+            Rig f;
+            const auto npos = std::string::npos;
+            auto row = [&](const char* key, const std::string& first) { return rowOf(f, key, first); };
+            auto ask = [&](const char* key, const std::string& v) { f.st->setData("live.message", ""); f.st->setData(key, v); };
+            auto pause = [&](int ms = 400) { f.until([] { return false; }, ms); };
+            auto file = [&](const fs::path& p, const std::vector<uint8_t>& b) { fs::create_directories(p.parent_path(), ec); writeBytes(p, b); };
+            auto patchFile = [&](const fs::path& p, fsvr::PatchFile& out) {
+                std::ifstream in(p, std::ios::binary);
+                const std::vector<uint8_t> b((std::istreambuf_iterator<char>(in)), {});
+                return fsvr::readPatchFile(b, out);
+            };
+            auto engineOf = [&](Rig& r) { r.run(4); r.proc->saving(); return bulks(unb64(r.data("fsvr.engine"))); };
+            auto context = [&](const std::string& name, const char* lead = "0") {   // a right-click on the performance's row
+                f.st->setData("item.context", std::string(lead) + "\tU" + std::to_string(row("perf.user.list", name)) + "\t" + name);
+                CHECK(f.until([&] { return f.data("item.name") == name; }), "the row of \"%s\" did not describe itself (\"%s\")", name.c_str(), f.data("item.name").c_str());
+                pause();
+            };
+            CHECK(f.until([&] { return !f.data("perf.name").empty() && f.is("gui.edited", 0); }), "the instance did not start");
+            pause();
+
+            // A dump shaped like an FS1R's: two performances whose parts name the bank's Int voices by number, the
+            // second playing two of the first's, and a voice neither plays.
+            const auto init = engineOf(f);
+            std::vector<uint8_t> unit;
+            std::vector<std::vector<uint8_t>> voice;
+            for (auto& b : init)
+                if (b.first >= 0x40 && b.first <= 0x43) {
+                    std::vector<uint8_t> d = b.second;
+                    const std::string n = std::string("Voice ") + char('A' + voice.size()) + "   ";
+                    std::memcpy(d.data(), n.data(), 10);
+                    voice.push_back(d);
+                }
+            CHECK(voice.size() == 4, "the engine dumped %zu voices", voice.size());
+            for (auto& b : init)
+                if (b.first == 0x10)
+                    for (int k = 0; k < 2; ++k) {
+                        std::vector<uint8_t> d = b.second;
+                        std::memcpy(d.data(), k ? "Other Perf  " : "Solo Perf   ", 12);
+                        for (int p = 0; p < 4; ++p) { d[192 + 52 * p + 1] = 1; d[192 + 52 * p + 2] = (uint8_t)(10 + (k ? p % 2 : p)); }
+                        addBulk(unit, 0x11, 5 + k, d);
+                    }
+            for (size_t p = 0; p < voice.size(); ++p) addBulk(unit, 0x51, 10 + (int)p, voice[p]);
+            std::vector<uint8_t> loose = voice[0];
+            std::memcpy(loose.data(), "Loose     ", 10);
+            addBulk(unit, 0x51, 20, loose);
+            writeBytes(tmp / "Unit2.syx", unit);
+
+            ask("patch.import", (tmp / "Unit2.syx").u8string());
+            CHECK(f.until([&] { return f.data("perf.name") == "Solo Perf" && row("bank.list", "Unit2") > 0; }), "the dump did not import as a bank (%s)", f.data("live.message").c_str());
+            const fs::path bank = lib / "Unit2";
+            CHECK(fs::is_directory(bank) && !fs::exists(lib / "Unit2.syx"), "the bank is not a folder");
+            CHECK(fs::exists(bank / "001 Solo Perf.fsvr") && fs::exists(bank / "002 Other Perf.fsvr") && fs::exists(bank / "V001 Loose.fsvr") && fs::exists(bank / "bank.json"),
+                  "the folder does not hold a file a patch, and bank.json");
+            CHECK(f.data("live.bank.kind").find("Unit2\t1\n") != npos, "the bank's row is not a folder's (%s)", f.data("live.bank.kind").c_str());
+            CHECK(f.data("live.message").find("3 patch files") != npos, "the import said \"%s\"", f.data("live.message").c_str());
+
+            // A performance's file holds the performance and its four voices, sent to the parts they play on:
+            // nothing in it names another file.
+            fsvr::PatchFile solo;
+            CHECK(patchFile(bank / "001 Solo Perf.fsvr", solo) && solo.kind == "performance" && solo.name == "Solo Perf" && solo.meta.source == "Unit2.syx" &&
+                  solo.meta.imported.size() == 10, "the file does not say what it is (%s, %s, from %s on %s)", solo.kind.c_str(), solo.name.c_str(), solo.meta.source.c_str(),
+                  solo.meta.imported.c_str());
+            const auto inFile = bulks(solo.syx);
+            CHECK(inFile.size() == 5 && inFile[0].first == 0x10, "the file holds %zu bulks", inFile.size());
+            for (size_t p = 0; p < 4 && p + 1 < inFile.size(); ++p)
+                CHECK(inFile[p + 1].first == 0x40 + (int)p && inFile[p + 1].second == voice[p], "part %zu's voice is not in the file", p + 1);
+            // And it plays them: the engine holds the dump's Int voices.
+            for (auto& b : engineOf(f))
+                if (b.first >= 0x40 && b.first <= 0x43) CHECK(b.second == voice[(size_t)(b.first - 0x40)], "part %d does not play its file's voice", b.first - 0x40 + 1);
+            // The bank lists what its files hold, a voice two performances took along once.
+            CHECK(f.until([&] { return f.lines("browse.perf.list") == 2 && f.lines("browse.voice.list") == 5; }), "the bank lists %d performances and %d voices",
+                  f.lines("browse.perf.list"), f.lines("browse.voice.list"));
+
+            // Rename: the file takes the new name after its number, and keeps what it said about the patch.
+            context("Solo Perf");
+            CHECK(f.is("item.file", 1) && f.is("item.readonly", 0), "the row is not a patch file's");
+            f.st->setData("item.new_name", "Renamed");
+            ask("item.request", "rename");
+            CHECK(f.until([&] { return row("perf.user.list", "Renamed") > 0; }) && fs::exists(bank / "001 Renamed.fsvr") && !fs::exists(bank / "001 Solo Perf.fsvr"),
+                  "Rename did not rename the file (%s)", f.data("live.message").c_str());
+
+            // Edit Attributes: tags, author and description go into the file, and the row shows the tags.
+            const std::vector<std::string> tags = {"Live", "Bass"};
+            context("Renamed");
+            f.st->setData("item.tags", "Live, Bass ,Live");
+            f.st->setData("item.author", "A Tester");
+            f.st->setData("item.description", "Hold a chord");
+            ask("item.request", "attributes");
+            CHECK(f.until([&] { return f.data("browse.perf.list").find("\tLive, Bass\n") != npos; }), "the row does not show the tags (%s)", f.data("live.message").c_str());
+            fsvr::PatchFile tagged;
+            CHECK(patchFile(bank / "001 Renamed.fsvr", tagged) && tagged.name == "Renamed" && tagged.meta.tags == tags && tagged.meta.author == "A Tester" &&
+                  tagged.meta.description == "Hold a chord" && tagged.meta.source == "Unit2.syx", "the file does not hold what Edit Attributes set");
+
+            // What a later version adds to a patch file survives an edit by this one: a member of meta.json it
+            // does not know, another file in the zip.
+            tagged.members.push_back({"colour", "\"teal\""});
+            tagged.others.push_back({"notes/readme.txt", {'h', 'i'}});
+            writeBytes(bank / "001 Renamed.fsvr", fsvr::writePatchFile(tagged));
+            pause(1500);   // the library looks at its folder about once a second
+            context("Renamed", "1");
+            f.set("item.category", 5);
+            ask("item.request", "attributes");
+            CHECK(f.until([&] { return f.data("perf.user.list").find("Renamed\tBass") != npos; }), "Edit Attributes did not set Bass (%s)", f.data("live.message").c_str());
+            fsvr::PatchFile kept;
+            CHECK(patchFile(bank / "001 Renamed.fsvr", kept) && kept.category == "Bass" && kept.meta.tags == tags && kept.members.size() == 1 && kept.members[0].first == "colour" &&
+                  kept.others.size() == 1 && kept.others[0].name == "notes/readme.txt", "an edit lost what the file held beside the patch (%zu members, %zu files)",
+                  kept.members.size(), kept.others.size());
+
+            // Save to Bank: over a patch of that name its file is written again and keeps its tags; a new name is a new file.
+            auto saveAs = [&](const std::string& name) {
+                f.st->setData("save.name", "");
+                f.st->setData("save.open", "1");
+                CHECK(f.until([&] { return f.data("save.name") == f.data("perf.name"); }), "the Save modal did not open on \"%s\"", f.data("perf.name").c_str());
+                f.set("save.bank", rowOf(f, "save.bank.list", "Unit2"));
+                f.st->setData("save.name", name);
+                ask("save.request", "1");
+                CHECK(f.until([&] { return f.data("perf.user.name") == name && f.data("live.message").rfind("Saved", 0) == 0; }), "\"%s\" did not save (%s)", name.c_str(),
+                      f.data("live.message").c_str());
+            };
+            f.set("perf.volume", 71);
+            saveAs("Renamed");
+            fsvr::PatchFile saved;
+            CHECK(patchFile(bank / "001 Renamed.fsvr", saved) && saved.meta.tags == tags && saved.members.size() == 1 && saved.syx != kept.syx, "saving over a patch lost what its file said");
+            saveAs("Fresh");
+            CHECK(fs::exists(bank / "Fresh.fsvr") && f.lines("browse.perf.list") == 3, "a new name did not save as a new file (%d performances)", f.lines("browse.perf.list"));
+
+            // Delete: the file goes to the library's Deleted folder.
+            context("Other Perf");
+            ask("item.request", "delete");
+            CHECK(f.until([&] { return !row("perf.user.list", "Other Perf"); }) && !fs::exists(bank / "002 Other Perf.fsvr") && fs::exists(lib / "Deleted" / "002 Other Perf.fsvr"),
+                  "Delete did not move the file to Deleted (%s)", f.data("live.message").c_str());
+
+            // A folder of bank files comes in as a folder of banks, under the folders they were in, and its row
+            // shows what is in all of them. A file nothing reads in is named.
+            file(tmp / "Carts" / "A.syx", dx7Bank());
+            file(tmp / "Carts" / "More" / "B.syx", dx7Bank());
+            file(tmp / "Carts" / "notes.txt", {'h', 'i', '\n'});
+            ask("patch.import", (tmp / "Carts").u8string());
+            CHECK(f.until([&] { return row("bank.list", "Carts") > 0 && row("bank.list", "  A") > 0 && row("bank.list", "  More") > 0 && row("bank.list", "    B") > 0; }),
+                  "the folder did not come in as a tree (%s)", f.data("live.message").c_str());
+            CHECK(f.until([&] { return f.is("browse.bank", row("bank.list", "Carts")) && f.lines("browse.perf.list") == 64 && f.lines("browse.voice.list") == 32; }),
+                  "the folder's row shows %d performances and %d voices", f.lines("browse.perf.list"), f.lines("browse.voice.list"));
+            CHECK(f.data("live.message").find("64 patch files in 2 banks") != npos && f.data("live.message").find("nothing FSVR can read in notes.txt") != npos,
+                  "the import said \"%s\"", f.data("live.message").c_str());
+            fsvr::PatchFile dx;
+            CHECK(patchFile(lib / "Carts" / "A" / "001 TEST01.fsvr", dx) && dx.kind == "voice" && dx.meta.tags == std::vector<std::string>{"DX7"} && dx.meta.source == "A.syx" &&
+                  dx.syx.size() == 163 && dx.syx[3] == 0x00, "a DX voice's file is not its VCED (%s, %zu bytes)", dx.kind.c_str(), dx.syx.size());
+            CHECK(f.data("browse.perf.list").find("\tDX7\n") != npos, "the rows do not show the DX7 tag");
+            f.set("browse.bank", row("bank.list", "    B"));
+            CHECK(f.until([&] { return f.lines("browse.perf.list") == 32; }), "one bank of the folder shows %d performances", f.lines("browse.perf.list"));
+
+            // A .syx put into the library by hand is a bank as it always was, and Convert makes a folder of it.
+            writeBytes(lib / "Old.syx", dx7Bank());
+            CHECK(f.until([&] { return f.data("live.bank.kind").find("Old\t2\n") != npos; }, 4000), "a .syx in the library is not a bank (%s)", f.data("live.bank.kind").c_str());
+            f.st->setData("bank.context", std::to_string(row("bank.list", "Old")) + "\tOld\tOld");
+            pause();
+            ask("bank.request", "convert");
+            CHECK(f.until([&] { return f.data("live.bank.kind").find("Old\t1\n") != npos; }) && fs::is_directory(lib / "Old") && fs::exists(lib / "Old" / "032 TEST32.fsvr") &&
+                  fs::exists(lib / "Deleted" / "Old.syx") && !fs::exists(lib / "Old.syx"), "Convert did not make a folder of the .syx (%s)", f.data("live.message").c_str());
+
+            // A folder renames and deletes as a bank does, with the folders in it.
+            f.st->setData("bank.context", std::to_string(row("bank.list", "Carts")) + "\tCarts\tCarts");
+            pause();
+            f.st->setData("bank.new_name", "Carts 82");
+            ask("bank.request", "rename");
+            CHECK(f.until([&] { return row("bank.list", "Carts 82") > 0 && !row("bank.list", "Carts"); }) && fs::exists(lib / "Carts 82" / "More" / "B" / "001 TEST01.fsvr"),
+                  "Rename Bank did not rename the folder (%s)", f.data("live.message").c_str());
+            f.st->setData("bank.context", std::to_string(row("bank.list", "Carts 82")) + "\tCarts 82\tCarts 82");
+            pause();
+            ask("bank.request", "delete");
+            CHECK(f.until([&] { return !row("bank.list", "Carts 82") && !row("bank.list", "    B"); }) && fs::is_directory(lib / "Deleted" / "Carts 82" / "More" / "B"),
+                  "Delete Bank did not move the folder to Deleted (%s)", f.data("live.message").c_str());
+
+            // A version 1 .fsvr, XML with the sysex in base64, still plays and opens Save on its name.
+            auto b64 = [](const std::vector<uint8_t>& d) {
+                static const char* t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+                std::string o;
+                for (size_t i = 0; i < d.size(); i += 3) {
+                    const uint32_t v = (uint32_t)d[i] << 16 | (i + 1 < d.size() ? (uint32_t)d[i + 1] << 8 : 0) | (i + 2 < d.size() ? d[i + 2] : 0);
+                    o += t[v >> 18 & 63];
+                    o += t[v >> 12 & 63];
+                    o += i + 1 < d.size() ? t[v >> 6 & 63] : '=';
+                    o += i + 2 < d.size() ? t[v & 63] : '=';
+                }
+                return o;
+            };
+            const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<fsvr version=\"1\" type=\"performance\">\n  <name>Old Format</name>\n  <category>Bass</category>\n"
+                                    "  <sysex encoding=\"base64\">" + b64(saved.syx) + "</sysex>\n</fsvr>\n";
+            writeBytes(tmp / "Old Format.fsvr", std::vector<uint8_t>(xml.begin(), xml.end()));
+            f.st->setData("hollow.modal", "");
+            ask("patch.import", (tmp / "Old Format.fsvr").u8string());
+            CHECK(f.until([&] { return f.data("hollow.modal") == "dialog_save" && f.data("save.name") == "Old Format"; }), "a version 1 .fsvr did not open the Save modal (%s)",
+                  f.data("live.message").c_str());
+            f.st->setData("hollow.modal", "");
+
+            // Another instance reads the same folders.
+            Rig g;
+            CHECK(rowOf(g, "bank.list", "Unit2") > 0 && rowOf(g, "bank.list", "Old") > 0 && g.lines("perf.user.list") == f.lines("perf.user.list"),
+                  "a second instance lists %d performances, the first %d", g.lines("perf.user.list"), f.lines("perf.user.list"));
+        }
+        env("FSVR_LIBRARY_FORMAT", "syx");
+        env("FSVR_LIBRARY", (tmp / "Library").u8string());
     }
 
     // A library the instance cannot read says so on the status line, rather than every bank just vanishing:

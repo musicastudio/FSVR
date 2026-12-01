@@ -37208,6 +37208,19 @@
   "host": false
  },
  {
+  "id": "item.file",
+  "name": "Item In Patch File",
+  "min": 0,
+  "max": 1,
+  "steps": 1,
+  "labels": [
+   "Off",
+   "On"
+  ],
+  "default": 0,
+  "host": false
+ },
+ {
   "id": "bank.readonly",
   "name": "Bank Read Only",
   "min": 0,

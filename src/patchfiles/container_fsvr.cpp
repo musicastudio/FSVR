@@ -1,9 +1,11 @@
-// patchfiles/container_fsvr.cpp - FSVR's own .fsvr preset: XML whose <sysex> holds the stream in base64. Ours.
+// patchfiles/container_fsvr.cpp - FSVR's own .fsvr, both versions. Ours.
 //
-// Export Preset writes it (plugin.cpp): <fsvr version="1"> with <name>, <category> and <sysex encoding="base64">,
-// the performance, its voices and its Fseq as the FS1R dumps them. Only the sysex is read here; the name is
-// already the performance's own.
+// Version 2 is a patch file, a zip: patch.syx in it is the stream, a performance with its voices and its Fseq
+// (or a voice or an Fseq alone), and meta.json what the plug-in keeps about it (plugin/patchfile.h).
+// Version 1 is XML, <fsvr version="1"> with <name>, <category> and <sysex encoding="base64">.
+// Only the sysex is read here; the name is already the performance's own.
 #include "reading.h"
+#include "zip.h"
 #include <cstring>
 
 namespace fsvr::patchfiles {
@@ -22,7 +24,21 @@ static void unbase64(const char* p, const char* end, Bytes& out) {
     }
 }
 
+// A zip with no patch.syx in it is somebody else's zip, and not read.
+static bool patchFileStream(const Bytes& file, Bytes& out, Report& report) {
+    std::vector<zip::Entry> entries;
+    if (!zip::read(file, entries)) return false;
+    for (auto& e : entries)
+        if (e.name == kPatchSysex) {
+            out = std::move(e.data);
+            if (out.empty()) report.skipped.push_back("an FSVR patch file with no sysex in it");
+            return true;
+        }
+    return false;
+}
+
 bool fsvrStream(const Bytes& file, Bytes& out, Report& report) {
+    if (zip::is(file)) return patchFileStream(file, out, report);
     // Text that is not XML is turned away on its first bytes, before the file is copied.
     size_t at = file.size() >= 3 && file[0] == 0xEF && file[1] == 0xBB && file[2] == 0xBF ? 3 : 0;   // a UTF-8 byte order mark
     while (at < file.size() && (file[at] == ' ' || file[at] == '\t' || file[at] == '\r' || file[at] == '\n')) ++at;

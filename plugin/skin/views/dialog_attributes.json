@@ -1,7 +1,7 @@
 {
  "size": [
   480,
-  236
+  332
  ],
  "fill": {
   "image": "backgrounds/page"
@@ -90,7 +90,7 @@
     12,
     40,
     456,
-    146
+    242
    ],
    "layer": 0,
    "fill": {
@@ -116,7 +116,7 @@
    "name": "rim_bottom",
    "rect": [
     0,
-    235,
+    331,
     480,
     1
    ],
@@ -132,7 +132,7 @@
     0,
     0,
     1,
-    236
+    332
    ],
    "layer": 7,
    "fill": {
@@ -146,7 +146,7 @@
     479,
     0,
     1,
-    236
+    332
    ],
    "layer": 7,
    "fill": {
@@ -382,8 +382,211 @@
     0
    ],
    "showIf": {
-    "param": "item.kind",
-    "equals": 2
+    "all": [
+     {
+      "param": "item.kind",
+      "equals": 2
+     },
+     {
+      "param": "item.file",
+      "equals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "meta_tags_label",
+   "rect": [
+    28,
+    116,
+    90,
+    20
+   ],
+   "layer": 3,
+   "text": {
+    "text": "Tags",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "param": "item.file",
+    "equals": 1
+   }
+  },
+  {
+   "type": "textbox",
+   "name": "meta_tags",
+   "rect": [
+    120,
+    115,
+    330,
+    22
+   ],
+   "layer": 3,
+   "fill": {
+    "colour": "#1e2728ff"
+   },
+   "key": "item.tags",
+   "editable": true,
+   "editOn": "click",
+   "text": {
+    "text": "",
+    "font": "library_field_white_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    7,
+    2,
+    7,
+    0
+   ],
+   "tip": "Words to find it by, with commas between them: DX7, Bass, Live set",
+   "showIf": {
+    "param": "item.file",
+    "equals": 1
+   },
+   "enableIf": {
+    "param": "item.readonly",
+    "equals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "meta_author_label",
+   "rect": [
+    28,
+    148,
+    90,
+    20
+   ],
+   "layer": 3,
+   "text": {
+    "text": "Author",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "param": "item.file",
+    "equals": 1
+   }
+  },
+  {
+   "type": "textbox",
+   "name": "meta_author",
+   "rect": [
+    120,
+    147,
+    330,
+    22
+   ],
+   "layer": 3,
+   "fill": {
+    "colour": "#1e2728ff"
+   },
+   "key": "item.author",
+   "editable": true,
+   "editOn": "click",
+   "text": {
+    "text": "",
+    "font": "library_field_white_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    7,
+    2,
+    7,
+    0
+   ],
+   "tip": "Who made the patch",
+   "showIf": {
+    "param": "item.file",
+    "equals": 1
+   },
+   "enableIf": {
+    "param": "item.readonly",
+    "equals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "meta_description_label",
+   "rect": [
+    28,
+    180,
+    90,
+    20
+   ],
+   "layer": 3,
+   "text": {
+    "text": "Notes",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "param": "item.file",
+    "equals": 1
+   }
+  },
+  {
+   "type": "textbox",
+   "name": "meta_description",
+   "rect": [
+    120,
+    179,
+    330,
+    22
+   ],
+   "layer": 3,
+   "fill": {
+    "colour": "#1e2728ff"
+   },
+   "key": "item.description",
+   "editable": true,
+   "editOn": "click",
+   "text": {
+    "text": "",
+    "font": "library_field_white_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    7,
+    2,
+    7,
+    0
+   ],
+   "tip": "A line about the patch: how to play it, where it came from",
+   "showIf": {
+    "param": "item.file",
+    "equals": 1
+   },
+   "enableIf": {
+    "param": "item.readonly",
+    "equals": 0
    }
   },
   {
@@ -391,7 +594,7 @@
    "name": "read_only",
    "rect": [
     28,
-    122,
+    218,
     432,
     32
    ],
@@ -418,7 +621,7 @@
    "name": "copy",
    "rect": [
     116,
-    198,
+    294,
     112,
     24
    ],
@@ -460,7 +663,7 @@
    "name": "ok",
    "rect": [
     236,
-    198,
+    294,
     112,
     24
    ],
@@ -502,7 +705,7 @@
    "name": "cancel",
    "rect": [
     356,
-    198,
+    294,
     112,
     24
    ],

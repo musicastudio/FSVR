@@ -703,6 +703,22 @@
    "tiles": 128,
    "surface": false
   },
+  "library/bank_kinds": {
+   "tiles": 3,
+   "surface": false
+  },
+  "library/bank_kinds": {
+   "tiles": 3,
+   "surface": false
+  },
+  "library/bank_kinds": {
+   "tiles": 3,
+   "surface": false
+  },
+  "library/bank_kinds": {
+   "tiles": 3,
+   "surface": false
+  },
   "library/column_frame": {
    "slice": [
     23,

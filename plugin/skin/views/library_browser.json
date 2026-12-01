@@ -244,7 +244,7 @@
    "rect": [
     15,
     44,
-    180,
+    204,
     439
    ],
    "layer": 2,
@@ -252,7 +252,7 @@
     "image": "library/column_frame"
    },
    "text": {
-    "text": "Bank",
+    "text": "Library",
     "font": "library_header_white_11"
    },
    "pad": [
@@ -268,7 +268,7 @@
    "rect": [
     17,
     65,
-    176,
+    200,
     416
    ],
    "layer": 2,
@@ -282,13 +282,14 @@
    "rect": [
     17,
     65,
-    176,
+    200,
     416
    ],
    "layer": 4,
    "param": "browse.bank",
    "rows": [
     [
+     "Yamaha FS1R",
      "Yamaha FS1R"
     ]
    ],
@@ -300,6 +301,7 @@
    "dataRows": {
     "key": "bank.list",
     "row": [
+     "{1}",
      "{1}"
     ],
     "first": 1
@@ -318,7 +320,7 @@
     "valign": "middle"
    },
    "pad": [
-    6,
+    2,
     0,
     0,
     0
@@ -326,7 +328,7 @@
    "contextRow": "bank.context",
    "context": [
     {
-     "label": "Bank: {cell:1}",
+     "label": "Bank: {cell:2}",
      "value": 0,
      "disabled": true
     },
@@ -346,6 +348,29 @@
      "action": {
       "modal": "dialog_bank_delete"
      }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Convert to Patch Files",
+     "value": 3,
+     "action": {
+      "data": {
+       "bank.request": "convert"
+      }
+     }
+    }
+   ],
+   "columns": [
+    {
+     "width": 20,
+     "image": "library/bank_kinds",
+     "tileCell": true,
+     "lookup": "live.bank.kind"
+    },
+    {
+     "width": 164
     }
    ]
   },
@@ -353,9 +378,9 @@
    "type": "plate",
    "name": "categories_frame",
    "rect": [
-    200,
+    224,
     44,
-    174,
+    150,
     439
    ],
    "layer": 2,
@@ -389,9 +414,9 @@
    "type": "plate",
    "name": "categories_bed",
    "rect": [
-    202,
+    226,
     65,
-    170,
+    146,
     416
    ],
    "layer": 2,
@@ -415,9 +440,9 @@
    "type": "list",
    "name": "category_list",
    "rect": [
-    202,
+    226,
     65,
-    170,
+    146,
     416
    ],
    "layer": 4,
@@ -639,7 +664,7 @@
    "type": "plate",
    "name": "head_category",
    "rect": [
-    637,
+    597,
     42,
     100,
     25
@@ -660,7 +685,7 @@
    "type": "plate",
    "name": "head_parts",
    "rect": [
-    767,
+    709,
     42,
     100,
     25
@@ -685,7 +710,7 @@
    "type": "plate",
    "name": "head_channels",
    "rect": [
-    975,
+    879,
     42,
     100,
     25
@@ -704,6 +729,64 @@
    "showIf": {
     "var": "browse",
     "equals": "perf"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "head_tags_perf",
+   "rect": [
+    975,
+    42,
+    100,
+    25
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Tags",
+    "font": "library_header_white_11"
+   },
+   "pad": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "showIf": {
+    "var": "browse",
+    "equals": "perf"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "head_tags",
+   "rect": [
+    709,
+    42,
+    100,
+    25
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Tags",
+    "font": "library_header_white_11"
+   },
+   "pad": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "showIf": {
+    "any": [
+     {
+      "var": "browse",
+      "equals": "voice"
+     },
+     {
+      "var": "browse",
+      "equals": "fseq"
+     }
+    ]
    }
   },
   {
@@ -743,13 +826,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -3966,13 +4052,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -13974,13 +14060,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -14224,13 +14310,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -14623,13 +14712,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -16014,13 +16103,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -16261,13 +16353,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -17232,13 +17324,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -17591,13 +17686,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -18576,13 +18671,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -18823,13 +18921,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -19437,13 +19535,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -19884,13 +19985,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -20911,13 +21012,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -21166,13 +21270,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -21948,13 +22052,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -22123,13 +22230,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -22310,13 +22417,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -22637,13 +22747,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -23377,13 +23487,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -23552,13 +23665,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -23823,13 +23936,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -24038,13 +24154,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -24400,13 +24516,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -24815,13 +24934,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -25478,13 +25597,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -25941,13 +26063,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -26716,13 +26838,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -27027,13 +27152,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -27522,13 +27647,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -27809,13 +27937,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -28255,13 +28383,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -28446,13 +28577,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -29053,13 +29184,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -29348,13 +29482,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -30109,13 +30243,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -30340,13 +30477,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -30723,13 +30860,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -31082,13 +31222,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -31584,13 +31724,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -31983,13 +32126,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -32408,13 +32551,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -32639,13 +32785,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -32959,13 +33105,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -33174,13 +33323,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -33417,13 +33566,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -34194,13 +34343,16 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 168
+    },
+    {
+     "width": 94
     },
     {
      "width": 120
@@ -34262,7 +34414,8 @@
      "{2}",
      "{3}",
      "{4}",
-     "{5}"
+     "{5}",
+     "{6}"
     ]
    },
    "contextRow": "item.context",
@@ -34347,13 +34500,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -34413,7 +34566,8 @@
     "row": [
      "{1}",
      "{2}",
-     "{3}"
+     "{3}",
+     "{4}"
     ]
    },
    "contextRow": "item.context",
@@ -34498,13 +34652,13 @@
      "width": 62
     },
     {
-     "width": 190
+     "width": 150
     },
     {
-     "width": 128
+     "width": 110
     },
     {
-     "width": 206
+     "width": 264
     },
     {
      "width": 120
@@ -34564,8 +34718,8 @@
     "row": [
      "{1}",
      "{2}",
-     "",
-     "{3}"
+     "{3}",
+     "{4}"
     ]
    },
    "contextRow": "item.context",
