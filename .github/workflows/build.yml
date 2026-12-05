@@ -59,7 +59,9 @@ jobs:
       # since include adds back any leg it lists whatever exclude says.
       matrix:
         name: ${{ fromJSON(inputs.standalone && '["windows","linux","macos"]' || '["windows","windows-x86","linux","macos"]') }}
-    runs-on: ${{ startsWith(matrix.name, 'windows') && 'windows-latest' || matrix.name == 'linux' && 'ubuntu-latest' || 'macos-latest' }}
+    # Linux builds on 24.04, not -latest: a binary links the glibc of the machine that builds it, and 26.04's
+    # 2.43 will not run on Debian 13's 2.41. 24.04's 2.39 runs on Debian 13 and later.
+    runs-on: ${{ startsWith(matrix.name, 'windows') && 'windows-latest' || matrix.name == 'linux' && 'ubuntu-24.04' || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
       # The editor is an X11 window. The standalone's audio is clap-wrapper's PipeWire and JACK backends and
@@ -143,7 +145,7 @@ jobs:
   installer:
     needs: plugin
     if: ${{ !inputs.standalone }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # the plug-in's Linux leg's runner, and the Linux setup links that glibc too
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
