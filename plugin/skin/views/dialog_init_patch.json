@@ -22,7 +22,7 @@
     "colour": "#232a2bff"
    },
    "text": {
-    "text": "Init Current Patch",
+    "text": "Initialize Current Patch",
     "font": "caption_white_12",
     "align": "left",
     "valign": "middle"
@@ -165,7 +165,7 @@
    ],
    "layer": 3,
    "text": {
-    "text": "Load the Init Patch in place of the patch playing?",
+    "text": "Do you really want to load the init patch?",
     "font": "library_row_white_12",
     "align": "left",
     "valign": "middle"
@@ -188,7 +188,7 @@
    ],
    "layer": 3,
    "text": {
-    "text": "Edits that are not saved are lost.",
+    "text": "Edits that are not saved will be lost!",
     "font": "library_text_grey_10",
     "align": "left",
     "valign": "middle"
@@ -220,7 +220,7 @@
     1
    ],
    "text": {
-    "text": "Init",
+    "text": "OK",
     "font": "caption_white_12",
     "align": "center",
     "valign": "middle"

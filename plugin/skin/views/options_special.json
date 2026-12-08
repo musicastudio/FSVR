@@ -86,7 +86,7 @@
     1
    ],
    "text": {
-    "text": "Turn off all Effects",
+    "text": "Initialize",
     "font": "caption_white_12",
     "align": "center",
     "valign": "middle"
@@ -102,7 +102,7 @@
      "opt.request": "fx_off"
     }
    },
-   "tip": "Insertion, variation and reverb to no effect, and the EQ flat"
+   "tip": "Sets all effects to none, and flattens the equalizer"
   },
   {
    "type": "plate",
@@ -117,7 +117,7 @@
     "image": "panels/label_plate"
    },
    "text": {
-    "text": "Reset",
+    "text": "Initialize",
     "font": "caption_grey_12",
     "align": "left"
    },
@@ -147,7 +147,7 @@
     1
    ],
    "text": {
-    "text": "Init Current Patch",
+    "text": "Current Patch",
     "font": "caption_white_12",
     "align": "center",
     "valign": "middle"
@@ -161,7 +161,7 @@
    "action": {
     "modal": "dialog_init_patch"
    },
-   "tip": "The Init Patch loaded, the system settings left as they are"
+   "tip": "Loads the init patch, retaining the system settings"
   },
   {
    "type": "button",
@@ -182,7 +182,7 @@
     1
    ],
    "text": {
-    "text": "Init All",
+    "text": "Everything",
     "font": "caption_white_12",
     "align": "center",
     "valign": "middle"
@@ -196,7 +196,7 @@
    "action": {
     "modal": "dialog_init"
    },
-   "tip": "The system settings back to their defaults and the Init Patch loaded"
+   "tip": "Resets the system settings back to default and loads the init patch"
   },
   {
    "type": "plate",
@@ -211,7 +211,7 @@
     "image": "panels/label_plate"
    },
    "text": {
-    "text": "Quality / Speed",
+    "text": "Quality",
     "font": "caption_grey_12",
     "align": "left"
    },
@@ -220,29 +220,6 @@
     2,
     2,
     2
-   ]
-  },
-  {
-   "type": "plate",
-   "name": "speed_quality",
-   "rect": [
-    246,
-    108,
-    80,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Quality",
-    "font": "caption_grey_12",
-    "align": "right",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    0,
-    2,
-    0
    ]
   },
   {
@@ -275,30 +252,7 @@
    "wheel": 0.34,
    "reset": "default",
    "param": "opt.speed",
-   "tip": "Full is the engine as measured. Each step towards Speed gates quiet operators sooner and works out pitch and level less often, for less CPU"
-  },
-  {
-   "type": "plate",
-   "name": "speed_speed",
-   "rect": [
-    578,
-    108,
-    80,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Speed",
-    "font": "caption_grey_12",
-    "align": "left",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    0,
-    2,
-    0
-   ]
+   "tip": "Full is the FS1R engine as measured. Subsequent steps gate quiet operators sooner and work out pitch and level less often, saving CPU"
   },
   {
    "type": "plate",
@@ -405,7 +359,7 @@
     "image": "buttons/toggle_row"
    },
    "text": {
-    "text": "Filter on Every Voice (a filter chip per sixteen)",
+    "text": "Process filter on all voices",
     "font": "caption_grey_12",
     "valign": "middle"
    },
@@ -421,7 +375,7 @@
     2
    ],
    "param": "opt.filter32",
-   "tip": "A part with its filter on plays every voice; off, the unit's 16. A change stops every note"
+   "tip": "When enabled, the original FS1R limitation of a maximum of 16 voice filters is bypassed"
   },
   {
    "type": "plate",
@@ -445,29 +399,6 @@
     2,
     2,
     2
-   ]
-  },
-  {
-   "type": "plate",
-   "name": "poly_unit",
-   "rect": [
-    246,
-    208,
-    80,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Unit",
-    "font": "caption_grey_12",
-    "align": "right",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    0,
-    2,
-    0
    ]
   },
   {
@@ -500,30 +431,7 @@
    "wheel": 0.34,
    "reset": "default",
    "param": "opt.poly",
-   "tip": "Voices the allocator shares out: the unit's 32, or more. The parts' note reserves scale with it. A change stops every note"
-  },
-  {
-   "type": "plate",
-   "name": "poly_more",
-   "rect": [
-    578,
-    208,
-    80,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Voices",
-    "font": "caption_grey_12",
-    "align": "left",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    0,
-    2,
-    0
-   ]
+   "tip": "FS1R had a maximum of 32 voices of polyphony. This setting allows extending the limit. Note reserve setting for parts and CPU requirements will scale accordingly!"
   },
   {
    "type": "plate",

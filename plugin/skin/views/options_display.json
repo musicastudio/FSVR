@@ -260,7 +260,7 @@
     "image": "buttons/toggle_row"
    },
    "text": {
-    "text": "More Keys, move Mod/Pitch to top",
+    "text": "Move Modulation and Pitch Bend wheels above keyboard",
     "font": "caption_grey_12",
     "valign": "middle"
    },
@@ -276,7 +276,7 @@
     2
    ],
    "param": "gui.keys_top",
-   "tip": "88 keys with the pitch and mod wheels lying in a strip above them; off, 85 keys (C1 to C8) with the wheels standing at their left"
+"tip": "Virtual keyboard shows 88 keys with this option enabled, or 85 keys when disabled"
   },
   {
    "type": "button",
@@ -291,7 +291,7 @@
     "image": "buttons/toggle_row"
    },
    "text": {
-    "text": "Modern EG Labels",
+    "text": "Classic envelope parameter names",
     "font": "caption_grey_12",
     "valign": "middle"
    },
@@ -307,7 +307,7 @@
     2
    ],
    "param": "gui.eg_modern",
-   "tip": "The envelopes' number boxes named Hold, Attack, Decay 1, Decay 2 and Release, with a Time and a Level row, instead of T1 to T4 and L1 to L4"
+"tip": "When enabled, envelope stages use named stages (Attack, Decay, Sustain, Release), instead of numbered (T1/L1 ... T4/L4)"
   }
  ]
 }

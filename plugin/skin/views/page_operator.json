@@ -2000,7 +2000,7 @@
    ],
    "layer": 1,
    "text": {
-    "text": "OP Att",
+    "text": "Atten",
     "font": "caption_grey_12",
     "align": "center"
    },
@@ -2040,7 +2040,7 @@
    "reset": false,
    "editable": true,
    "param": "op.{op}.v.carrier_corr.{part}",
-   "tip": "Carrier level correction: attenuates this operator's output to the mix, 0 to -22.5 dB in 1.5 dB steps. A modulator ignores it, as on the FS1R",
+   "tip": "Carrier level correction: attenuates operator output in 1.5 dB steps. Operator which acts as a odulator will ignore this setting",
    "fill": {
     "image": "panels/label_plate"
    },

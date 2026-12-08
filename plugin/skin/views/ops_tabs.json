@@ -36,7 +36,7 @@
     1
    ],
    "text": {
-    "text": "Operators",
+    "text": "Overview",
     "font": "library_row_white_12",
     "align": "center",
     "valign": "middle"
@@ -47,7 +47,7 @@
     2,
     0
    ],
-   "tip": "All eight operators",
+   "tip": "Shows an overview of most important parameters for all operators",
    "action": {
     "goto": "page_all_ops",
     "stack": "pages"

@@ -546,15 +546,15 @@ int main() {
             u.set("voice.alg.p1", alg);
             u.run(2);
         }
-        {   // OP Att reads the FS1R's dB under Voiced, its value on Level's row; Level's fader stands under Noise
+        {   // OP Atten reads the FS1R's dB under Voiced, its value on Level's row; Level's fader stands under Noise
             const std::string db = u.st->text((size_t)u.at("op.6.v.carrier_corr.p1"), 15);
-            CHECK(db == "-22.5", "OP Att's last step reads \"%s\", not -22.5 dB", db.c_str());
+            CHECK(db == "-22.5", "OP Atten's last step reads \"%s\", not -22.5 dB", db.c_str());
             Rect att, lvl, fader, vb, nb;
             if (u.rect("pages/amp_v_value", att) && u.rect("pages/level_value", lvl) && u.rect("pages/level", fader) &&
                 u.rect("pages/voiced", vb) && u.rect("pages/unvoiced", nb)) {
                 auto mid2 = [](const Rect& r) { return 2 * r.x + r.w; };   // twice the centre, so a half pixel counts
-                CHECK(att.y == lvl.y && att.h == lvl.h, "OP Att's value and Level's are not on one row");
-                CHECK(std::abs(mid2(att) - mid2(vb)) <= 2, "OP Att is not under Voiced");
+                CHECK(att.y == lvl.y && att.h == lvl.h, "OP Atten's value and Level's are not on one row");
+                CHECK(std::abs(mid2(att) - mid2(vb)) <= 2, "OP Atten is not under Voiced");
                 CHECK(std::abs(mid2(fader) - mid2(nb)) <= 2, "Level's fader is not under Noise");
             }
         }

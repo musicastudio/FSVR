@@ -166,7 +166,7 @@
      "opt.request": "init_clear"
     }
    },
-   "tip": "The Init Patch back to the factory's A001 Zap !"
+   "tip": "Resets the init patch back to the factory setting, \"A001 Zap !\""
   },
   {
    "type": "button",
@@ -181,7 +181,7 @@
     "image": "buttons/toggle_row"
    },
    "text": {
-    "text": "Load Last Patch in Standalone",
+    "text": "Load last patch in standalone",
     "font": "caption_grey_12",
     "valign": "middle"
    },
@@ -197,7 +197,7 @@
     2
    ],
    "param": "opt.load_last",
-   "tip": "The standalone opens on the patch it had when it was closed; off, on the Init Patch"
+   "tip": "The standalone opens on the patch it had when it was closed; off, on the init patch"
   }
  ]
 }
