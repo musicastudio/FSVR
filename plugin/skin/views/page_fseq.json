@@ -966,7 +966,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Part",
@@ -1042,7 +1042,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Play Mode",
@@ -1136,7 +1136,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Trigger",
@@ -1230,7 +1230,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Pitch",
@@ -1324,7 +1324,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Speed %",
@@ -1570,7 +1570,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Start",
@@ -1623,7 +1623,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Loop Mode",
@@ -1717,7 +1717,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Loop Start",
@@ -1770,7 +1770,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Loop End",
@@ -2028,7 +2028,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -2169,7 +2169,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -2310,7 +2310,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -2451,7 +2451,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -2592,7 +2592,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -2733,7 +2733,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -2874,7 +2874,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",
@@ -3015,7 +3015,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Track",

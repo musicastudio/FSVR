@@ -504,7 +504,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -533,7 +533,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -562,7 +562,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -591,7 +591,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -620,7 +620,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -649,7 +649,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -678,7 +678,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Pitch",
@@ -707,7 +707,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Detune",
@@ -736,7 +736,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -765,7 +765,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rotor Spd",
@@ -794,7 +794,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -823,7 +823,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -852,7 +852,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Time",
@@ -881,7 +881,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -910,7 +910,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -939,7 +939,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Sensitivty",
@@ -968,7 +968,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Sensitivty",
@@ -997,7 +997,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay",
@@ -1026,7 +1026,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay",
@@ -1055,7 +1055,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Smpl Freq",
@@ -1084,7 +1084,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Low Gain",
@@ -1113,7 +1113,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -1142,7 +1142,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -1171,7 +1171,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -1200,7 +1200,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay",
@@ -1229,7 +1229,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -1258,7 +1258,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay",
@@ -1287,7 +1287,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -1316,7 +1316,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -1345,7 +1345,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -1374,7 +1374,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -1403,7 +1403,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -1432,7 +1432,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -1461,7 +1461,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -1490,7 +1490,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay1",
@@ -1519,7 +1519,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Early Type",
@@ -1548,7 +1548,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "L>R Delay",
@@ -1577,7 +1577,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Early Type",
@@ -1606,7 +1606,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Gate Type",
@@ -1635,7 +1635,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Gate Type",
@@ -3374,7 +3374,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3403,7 +3403,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3432,7 +3432,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3461,7 +3461,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3490,7 +3490,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3519,7 +3519,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3548,7 +3548,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -3577,7 +3577,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay L",
@@ -3606,7 +3606,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3635,7 +3635,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive Low",
@@ -3664,7 +3664,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "AM Depth",
@@ -3693,7 +3693,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "L/R Depth",
@@ -3722,7 +3722,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Phase",
@@ -3751,7 +3751,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3780,7 +3780,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -3809,7 +3809,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -3838,7 +3838,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -3867,7 +3867,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -3896,7 +3896,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -3925,7 +3925,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Word Length",
@@ -3954,7 +3954,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mid Freq",
@@ -3983,7 +3983,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -4012,7 +4012,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -4041,7 +4041,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -4070,7 +4070,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -4099,7 +4099,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -4128,7 +4128,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -4157,7 +4157,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -4186,7 +4186,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -4215,7 +4215,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -4244,7 +4244,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -4273,7 +4273,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Amp Type",
@@ -4302,7 +4302,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -4331,7 +4331,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -4360,7 +4360,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch FB Lvl",
@@ -4389,7 +4389,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Room Size",
@@ -4418,7 +4418,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "R>L Delay",
@@ -4447,7 +4447,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Room Size",
@@ -4476,7 +4476,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Room Size",
@@ -4505,7 +4505,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Room Size",
@@ -6249,7 +6249,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -6278,7 +6278,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -6307,7 +6307,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -6336,7 +6336,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -6365,7 +6365,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Phase Shift",
@@ -6394,7 +6394,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Phase Shift",
@@ -6423,7 +6423,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Fine1",
@@ -6452,7 +6452,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay R",
@@ -6481,7 +6481,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive High",
@@ -6510,7 +6510,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "PM Depth",
@@ -6539,7 +6539,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "F/R Depth",
@@ -6568,7 +6568,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -6597,7 +6597,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -6626,7 +6626,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -6655,7 +6655,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -6684,7 +6684,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Mix",
@@ -6713,7 +6713,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Mix",
@@ -6742,7 +6742,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Gain",
@@ -6771,7 +6771,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mid Gain",
@@ -6800,7 +6800,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mix Level",
@@ -6829,7 +6829,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -6858,7 +6858,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -6887,7 +6887,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Mix",
@@ -6916,7 +6916,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -6945,7 +6945,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Mix",
@@ -6974,7 +6974,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -7003,7 +7003,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay",
@@ -7032,7 +7032,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -7061,7 +7061,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay",
@@ -7090,7 +7090,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -7119,7 +7119,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay1",
@@ -7148,7 +7148,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cch Delay",
@@ -7177,7 +7177,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay1",
@@ -7206,7 +7206,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -7235,7 +7235,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -7264,7 +7264,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -7293,7 +7293,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -7322,7 +7322,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -8980,7 +8980,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -9009,7 +9009,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -9038,7 +9038,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -9067,7 +9067,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -9096,7 +9096,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -9125,7 +9125,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Fine2",
@@ -9154,7 +9154,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Low/High",
@@ -9183,7 +9183,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "PAN Dir",
@@ -9212,7 +9212,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -9241,7 +9241,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -9270,7 +9270,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -9299,7 +9299,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -9328,7 +9328,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -9357,7 +9357,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mid Q",
@@ -9386,7 +9386,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -9415,7 +9415,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -9444,7 +9444,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -9473,7 +9473,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Ratio",
@@ -9502,7 +9502,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -9531,7 +9531,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -9560,7 +9560,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -9589,7 +9589,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -9618,7 +9618,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -9647,7 +9647,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -9676,7 +9676,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay2",
@@ -9705,7 +9705,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay",
@@ -9734,7 +9734,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch FB Lvl",
@@ -9763,7 +9763,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -9792,7 +9792,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Input Select",
@@ -9821,7 +9821,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -9850,7 +9850,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -9879,7 +9879,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -11282,7 +11282,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -11311,7 +11311,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11340,7 +11340,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11369,7 +11369,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Filter",
@@ -11398,7 +11398,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Gain",
@@ -11427,7 +11427,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11456,7 +11456,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11485,7 +11485,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11514,7 +11514,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11543,7 +11543,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11572,7 +11572,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Mix",
@@ -11601,7 +11601,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -11630,7 +11630,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Mix",
@@ -11659,7 +11659,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -11688,7 +11688,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -11717,7 +11717,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -11746,7 +11746,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -11775,7 +11775,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -11804,7 +11804,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -11833,7 +11833,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -11862,7 +11862,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -12794,7 +12794,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12823,7 +12823,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12852,7 +12852,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12881,7 +12881,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12910,7 +12910,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12939,7 +12939,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12968,7 +12968,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -12997,7 +12997,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13026,7 +13026,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13055,7 +13055,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13084,7 +13084,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13113,7 +13113,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13142,7 +13142,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13171,7 +13171,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13200,7 +13200,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -13229,7 +13229,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -13258,7 +13258,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -13287,7 +13287,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Reso",
@@ -13316,7 +13316,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Low Freq",
@@ -13345,7 +13345,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -13374,7 +13374,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -13403,7 +13403,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -13432,7 +13432,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -13461,7 +13461,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -13490,7 +13490,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cch Level",
@@ -13519,7 +13519,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay2",
@@ -13548,7 +13548,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -13577,7 +13577,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -13606,7 +13606,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -13635,7 +13635,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -14953,7 +14953,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -14982,7 +14982,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15011,7 +15011,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15040,7 +15040,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15069,7 +15069,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15098,7 +15098,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15127,7 +15127,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15156,7 +15156,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15185,7 +15185,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15214,7 +15214,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15243,7 +15243,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15272,7 +15272,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15301,7 +15301,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15330,7 +15330,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15359,7 +15359,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -15388,7 +15388,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -15417,7 +15417,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -15446,7 +15446,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Bit Assign",
@@ -15475,7 +15475,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Freq",
@@ -15504,7 +15504,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -15533,7 +15533,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -15562,7 +15562,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -15591,7 +15591,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -15620,7 +15620,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -15649,7 +15649,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -15678,7 +15678,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -15707,7 +15707,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -15736,7 +15736,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay2",
@@ -15765,7 +15765,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -15794,7 +15794,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -15823,7 +15823,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -15852,7 +15852,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -17256,7 +17256,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17285,7 +17285,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17314,7 +17314,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17343,7 +17343,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17372,7 +17372,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17401,7 +17401,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17430,7 +17430,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17459,7 +17459,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq=",
@@ -17488,7 +17488,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17517,7 +17517,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17546,7 +17546,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17575,7 +17575,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17604,7 +17604,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17633,7 +17633,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17662,7 +17662,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -17691,7 +17691,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Emphasis",
@@ -17720,7 +17720,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -17749,7 +17749,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -17778,7 +17778,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -17807,7 +17807,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -17836,7 +17836,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -17865,7 +17865,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay2 Lvl",
@@ -18840,7 +18840,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -18869,7 +18869,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -18898,7 +18898,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -18927,7 +18927,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -18956,7 +18956,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -18985,7 +18985,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19014,7 +19014,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19043,7 +19043,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19072,7 +19072,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19101,7 +19101,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19130,7 +19130,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19159,7 +19159,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19188,7 +19188,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19217,7 +19217,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19246,7 +19246,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -19275,7 +19275,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -19304,7 +19304,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -19333,7 +19333,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -19362,7 +19362,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -19391,7 +19391,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -20280,7 +20280,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20309,7 +20309,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20338,7 +20338,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20367,7 +20367,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20396,7 +20396,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20425,7 +20425,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20454,7 +20454,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20483,7 +20483,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20512,7 +20512,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20541,7 +20541,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20570,7 +20570,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20599,7 +20599,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20628,7 +20628,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20657,7 +20657,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20686,7 +20686,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20715,7 +20715,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20744,7 +20744,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20773,7 +20773,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20802,7 +20802,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20831,7 +20831,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20860,7 +20860,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20889,7 +20889,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20918,7 +20918,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20947,7 +20947,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -20976,7 +20976,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21005,7 +21005,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21034,7 +21034,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21063,7 +21063,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21092,7 +21092,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21121,7 +21121,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21150,7 +21150,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21179,7 +21179,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -21208,7 +21208,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dry/Wet",
@@ -22656,7 +22656,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -22685,7 +22685,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -22714,7 +22714,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -22743,7 +22743,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -22772,7 +22772,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Stage",
@@ -22801,7 +22801,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Stage",
@@ -22830,7 +22830,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Pan1",
@@ -22859,7 +22859,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -22888,7 +22888,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -22917,7 +22917,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cross Freq",
@@ -22946,7 +22946,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -22975,7 +22975,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -23004,7 +23004,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -23033,7 +23033,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -23062,7 +23062,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -23091,7 +23091,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -23120,7 +23120,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Sensitivty",
@@ -23149,7 +23149,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Sensitivty",
@@ -23178,7 +23178,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -23207,7 +23207,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -23236,7 +23236,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -23265,7 +23265,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -23294,7 +23294,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -23323,7 +23323,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -23352,7 +23352,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Liveness",
@@ -23381,7 +23381,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Liveness",
@@ -23410,7 +23410,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Liveness",
@@ -23439,7 +23439,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Liveness",
@@ -24672,7 +24672,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24701,7 +24701,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24730,7 +24730,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24759,7 +24759,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24788,7 +24788,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffuse",
@@ -24817,7 +24817,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Out Level1",
@@ -24846,7 +24846,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -24875,7 +24875,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24904,7 +24904,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mic Angle",
@@ -24933,7 +24933,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24962,7 +24962,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -24991,7 +24991,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -25020,7 +25020,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -25049,7 +25049,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -25078,7 +25078,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Low Gain",
@@ -25107,7 +25107,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -25136,7 +25136,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -25165,7 +25165,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -25194,7 +25194,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -25223,7 +25223,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -25252,7 +25252,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -25281,7 +25281,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -25310,7 +25310,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -25339,7 +25339,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -26400,7 +26400,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26429,7 +26429,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26458,7 +26458,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26487,7 +26487,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26516,7 +26516,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Phase",
@@ -26545,7 +26545,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Pan2",
@@ -26574,7 +26574,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -26603,7 +26603,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26632,7 +26632,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26661,7 +26661,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -26690,7 +26690,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -26719,7 +26719,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -26748,7 +26748,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -26777,7 +26777,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "DS Mid Gain",
@@ -26806,7 +26806,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -26835,7 +26835,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -26864,7 +26864,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -26893,7 +26893,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -26922,7 +26922,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -26951,7 +26951,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -26980,7 +26980,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -27009,7 +27009,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -27038,7 +27038,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -27067,7 +27067,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -27096,7 +27096,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -27125,7 +27125,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -27154,7 +27154,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -28344,7 +28344,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Phase",
@@ -28373,7 +28373,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Out Level2",
@@ -28402,7 +28402,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -28431,7 +28431,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Phase",
@@ -28460,7 +28460,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -28489,7 +28489,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -28518,7 +28518,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -28547,7 +28547,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -28576,7 +28576,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -28605,7 +28605,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -28634,7 +28634,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -28663,7 +28663,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Ratio",
@@ -28692,7 +28692,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Ratio",
@@ -28721,7 +28721,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -28750,7 +28750,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -28779,7 +28779,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -28808,7 +28808,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -29568,7 +29568,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -29597,7 +29597,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -29626,7 +29626,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -29655,7 +29655,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -29684,7 +29684,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -29713,7 +29713,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -29742,7 +29742,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -29771,7 +29771,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -29800,7 +29800,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Ratio",
@@ -29829,7 +29829,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -29858,7 +29858,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -29887,7 +29887,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -29916,7 +29916,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -30504,7 +30504,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -30533,7 +30533,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -30562,7 +30562,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -30591,7 +30591,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -30620,7 +30620,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -30649,7 +30649,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -31313,7 +31313,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31342,7 +31342,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31371,7 +31371,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31400,7 +31400,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31429,7 +31429,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31458,7 +31458,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31487,7 +31487,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Detune",
@@ -31516,7 +31516,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31545,7 +31545,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31574,7 +31574,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31603,7 +31603,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Freq",
@@ -31632,7 +31632,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Sensitivty",
@@ -31661,7 +31661,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Low Gain",
@@ -31690,7 +31690,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -31719,7 +31719,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -31748,7 +31748,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Attack",
@@ -31777,7 +31777,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -31806,7 +31806,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -31835,7 +31835,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -31864,7 +31864,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -31893,7 +31893,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -31922,7 +31922,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay1",
@@ -31951,7 +31951,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "L>R Delay",
@@ -31980,7 +31980,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Time",
@@ -32009,7 +32009,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -32038,7 +32038,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -32067,7 +32067,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -32096,7 +32096,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -33325,7 +33325,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33354,7 +33354,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33383,7 +33383,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33412,7 +33412,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33441,7 +33441,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33470,7 +33470,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33499,7 +33499,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay L",
@@ -33528,7 +33528,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33557,7 +33557,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "AM Depth",
@@ -33586,7 +33586,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "L/R Depth",
@@ -33615,7 +33615,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Depth",
@@ -33644,7 +33644,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -33673,7 +33673,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mid Freq",
@@ -33702,7 +33702,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Drive",
@@ -33731,7 +33731,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -33760,7 +33760,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Release",
@@ -33789,7 +33789,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -33818,7 +33818,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -33847,7 +33847,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Amp Type",
@@ -33876,7 +33876,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -33905,7 +33905,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -33934,7 +33934,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch FB Lvl",
@@ -33963,7 +33963,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "R>L Delay",
@@ -33992,7 +33992,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -34021,7 +34021,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -34050,7 +34050,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -34079,7 +34079,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -34108,7 +34108,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -35338,7 +35338,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -35367,7 +35367,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -35396,7 +35396,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -35425,7 +35425,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -35454,7 +35454,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Phase Shift",
@@ -35483,7 +35483,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Phase Shift",
@@ -35512,7 +35512,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay R",
@@ -35541,7 +35541,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "PM Depth",
@@ -35570,7 +35570,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "F/R Depth",
@@ -35599,7 +35599,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cutoff Freq",
@@ -35628,7 +35628,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -35657,7 +35657,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mid Gain",
@@ -35686,7 +35686,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mix Level",
@@ -35715,7 +35715,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -35744,7 +35744,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Threshold",
@@ -35773,7 +35773,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -35802,7 +35802,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -35831,7 +35831,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -35860,7 +35860,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cch Delay",
@@ -35889,7 +35889,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay1",
@@ -35918,7 +35918,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay1",
@@ -35947,7 +35947,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -35976,7 +35976,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -36005,7 +36005,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -36034,7 +36034,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -36063,7 +36063,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -36092,7 +36092,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -37279,7 +37279,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -37308,7 +37308,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -37337,7 +37337,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay Ofst",
@@ -37366,7 +37366,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -37395,7 +37395,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -37424,7 +37424,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "PAN Dir",
@@ -37453,7 +37453,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Resonance",
@@ -37482,7 +37482,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mid Q",
@@ -37511,7 +37511,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -37540,7 +37540,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Ratio",
@@ -37569,7 +37569,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -37598,7 +37598,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -37627,7 +37627,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -37656,7 +37656,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay",
@@ -37685,7 +37685,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay2",
@@ -37714,7 +37714,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch FB Lvl",
@@ -37743,7 +37743,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Input Select",
@@ -37772,7 +37772,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -37801,7 +37801,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -37830,7 +37830,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -37859,7 +37859,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -37888,7 +37888,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -38861,7 +38861,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Gain",
@@ -38890,7 +38890,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -38919,7 +38919,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -38948,7 +38948,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Output Level",
@@ -38977,7 +38977,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -39006,7 +39006,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -39035,7 +39035,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -39064,7 +39064,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -39093,7 +39093,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -39122,7 +39122,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -39151,7 +39151,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -39180,7 +39180,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -39725,7 +39725,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39754,7 +39754,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39783,7 +39783,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39812,7 +39812,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39841,7 +39841,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39870,7 +39870,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39899,7 +39899,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39928,7 +39928,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39957,7 +39957,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -39986,7 +39986,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -40015,7 +40015,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -40044,7 +40044,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Low Freq",
@@ -40073,7 +40073,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cch Level",
@@ -40102,7 +40102,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -40131,7 +40131,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay2",
@@ -40804,7 +40804,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -40833,7 +40833,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -40862,7 +40862,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -40891,7 +40891,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -40920,7 +40920,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -40949,7 +40949,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -40978,7 +40978,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -41007,7 +41007,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -41036,7 +41036,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -41065,7 +41065,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -41094,7 +41094,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -41123,7 +41123,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Freq",
@@ -41152,7 +41152,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -41181,7 +41181,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Freq",
@@ -41210,7 +41210,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -41239,7 +41239,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay2",
@@ -41955,7 +41955,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -41984,7 +41984,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42013,7 +42013,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42042,7 +42042,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42071,7 +42071,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42100,7 +42100,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42129,7 +42129,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42158,7 +42158,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42187,7 +42187,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42216,7 +42216,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42245,7 +42245,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -42274,7 +42274,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -42303,7 +42303,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Gain",
@@ -42332,7 +42332,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay2 Lvl",
@@ -42963,7 +42963,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -42992,7 +42992,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43021,7 +43021,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43050,7 +43050,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43079,7 +43079,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43108,7 +43108,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43137,7 +43137,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43166,7 +43166,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43195,7 +43195,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43224,7 +43224,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43253,7 +43253,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -43282,7 +43282,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -43311,7 +43311,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Mid Q",
@@ -43899,7 +43899,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Stage",
@@ -43928,7 +43928,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Stage",
@@ -43957,7 +43957,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -43986,7 +43986,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -44015,7 +44015,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -44044,7 +44044,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Edge",
@@ -44331,7 +44331,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffuse",
@@ -44360,7 +44360,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -44389,7 +44389,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -44418,7 +44418,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -44447,7 +44447,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -44476,7 +44476,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -44763,7 +44763,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Phase",
@@ -44792,7 +44792,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -44821,7 +44821,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -44850,7 +44850,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -44879,7 +44879,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -44908,7 +44908,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -44937,7 +44937,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -44966,7 +44966,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -44995,7 +44995,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -45024,7 +45024,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -45483,7 +45483,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Phase",
@@ -45512,7 +45512,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -45541,7 +45541,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LFO Phase",
@@ -45570,7 +45570,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -45599,7 +45599,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -45628,7 +45628,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -45657,7 +45657,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -45686,7 +45686,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -45715,7 +45715,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -45744,7 +45744,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -45773,7 +45773,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -46275,7 +46275,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -46304,7 +46304,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -46333,7 +46333,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -46362,7 +46362,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Mode",
@@ -46391,7 +46391,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -46420,7 +46420,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -46449,7 +46449,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -46478,7 +46478,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -46507,7 +46507,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -46536,7 +46536,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -46565,7 +46565,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -46594,7 +46594,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -47139,7 +47139,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -47168,7 +47168,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -47197,7 +47197,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -47226,7 +47226,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -47692,7 +47692,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47721,7 +47721,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47750,7 +47750,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47779,7 +47779,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47808,7 +47808,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47837,7 +47837,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47866,7 +47866,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47895,7 +47895,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47924,7 +47924,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47953,7 +47953,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -47982,7 +47982,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -48011,7 +48011,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Reverb Time",
@@ -48040,7 +48040,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -48069,7 +48069,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay",
@@ -48098,7 +48098,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay1",
@@ -48127,7 +48127,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "L>R Delay",
@@ -48840,7 +48840,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -48869,7 +48869,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -48898,7 +48898,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -48927,7 +48927,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -48956,7 +48956,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -48985,7 +48985,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49014,7 +49014,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49043,7 +49043,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49072,7 +49072,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49101,7 +49101,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49130,7 +49130,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49159,7 +49159,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Diffusion",
@@ -49188,7 +49188,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -49217,7 +49217,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay",
@@ -49246,7 +49246,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch FB Lvl",
@@ -49275,7 +49275,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "R>L Delay",
@@ -49989,7 +49989,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50018,7 +50018,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50047,7 +50047,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50076,7 +50076,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50105,7 +50105,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50134,7 +50134,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50163,7 +50163,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50192,7 +50192,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50221,7 +50221,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50250,7 +50250,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50279,7 +50279,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50308,7 +50308,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Init Delay",
@@ -50337,7 +50337,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cch Delay",
@@ -50366,7 +50366,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay1",
@@ -50395,7 +50395,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay1",
@@ -50424,7 +50424,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -51138,7 +51138,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51167,7 +51167,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51196,7 +51196,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51225,7 +51225,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51254,7 +51254,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51283,7 +51283,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51312,7 +51312,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51341,7 +51341,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51370,7 +51370,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51399,7 +51399,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51428,7 +51428,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51457,7 +51457,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "HPF Cutoff",
@@ -51486,7 +51486,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay",
@@ -51515,7 +51515,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Delay2",
@@ -51544,7 +51544,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch FB Lvl",
@@ -51573,7 +51573,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Input Select",
@@ -52288,7 +52288,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52317,7 +52317,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52346,7 +52346,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52375,7 +52375,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52404,7 +52404,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52433,7 +52433,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52462,7 +52462,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52491,7 +52491,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52520,7 +52520,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52549,7 +52549,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52578,7 +52578,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52607,7 +52607,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "LPF Cutoff",
@@ -52636,7 +52636,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -52665,7 +52665,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -52694,7 +52694,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -52723,7 +52723,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -53440,7 +53440,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Width",
@@ -53469,7 +53469,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Width",
@@ -53498,7 +53498,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Width",
@@ -53527,7 +53527,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Width",
@@ -53556,7 +53556,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Cch Level",
@@ -53585,7 +53585,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -53614,7 +53614,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Lch Delay2",
@@ -53943,7 +53943,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Height",
@@ -53972,7 +53972,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Height",
@@ -54001,7 +54001,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Height",
@@ -54030,7 +54030,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Height",
@@ -54059,7 +54059,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -54088,7 +54088,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rch Delay2",
@@ -54374,7 +54374,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",
@@ -54403,7 +54403,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",
@@ -54432,7 +54432,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",
@@ -54461,7 +54461,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",
@@ -54490,7 +54490,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Delay2 Lvl",
@@ -54734,7 +54734,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Wall Vary",
@@ -54763,7 +54763,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Wall Vary",
@@ -54792,7 +54792,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Wall Vary",
@@ -54821,7 +54821,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Wall Vary",
@@ -55022,7 +55022,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55051,7 +55051,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55080,7 +55080,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55109,7 +55109,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55138,7 +55138,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55167,7 +55167,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55196,7 +55196,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55225,7 +55225,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55254,7 +55254,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55283,7 +55283,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55312,7 +55312,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55341,7 +55341,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Rev Delay",
@@ -55886,7 +55886,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -55915,7 +55915,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -55944,7 +55944,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -55973,7 +55973,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56002,7 +56002,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56031,7 +56031,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56060,7 +56060,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56089,7 +56089,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56118,7 +56118,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56147,7 +56147,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56176,7 +56176,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56205,7 +56205,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Density",
@@ -56750,7 +56750,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56779,7 +56779,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56808,7 +56808,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56837,7 +56837,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56866,7 +56866,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56895,7 +56895,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56924,7 +56924,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56953,7 +56953,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -56982,7 +56982,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -57011,7 +57011,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -57040,7 +57040,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -57069,7 +57069,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "ER/Rev",
@@ -57098,7 +57098,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -57127,7 +57127,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -57156,7 +57156,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -57185,7 +57185,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Freq",
@@ -57902,7 +57902,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -57931,7 +57931,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -57960,7 +57960,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -57989,7 +57989,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58018,7 +58018,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58047,7 +58047,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58076,7 +58076,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58105,7 +58105,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58134,7 +58134,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58163,7 +58163,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58192,7 +58192,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58221,7 +58221,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "High Damp",
@@ -58250,7 +58250,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -58279,7 +58279,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -58308,7 +58308,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -58337,7 +58337,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Low Gain",
@@ -59054,7 +59054,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59083,7 +59083,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59112,7 +59112,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59141,7 +59141,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59170,7 +59170,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59199,7 +59199,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59228,7 +59228,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59257,7 +59257,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59286,7 +59286,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59315,7 +59315,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59344,7 +59344,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59373,7 +59373,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FB Level",
@@ -59402,7 +59402,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -59431,7 +59431,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -59460,7 +59460,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -59489,7 +59489,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Freq",
@@ -60206,7 +60206,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -60235,7 +60235,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -60264,7 +60264,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -60293,7 +60293,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "EQ Hi Gain",
@@ -60577,7 +60577,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Shape",
@@ -60641,7 +60641,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Freq",
@@ -60694,7 +60694,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Gain",
@@ -60747,7 +60747,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Q",
@@ -60822,7 +60822,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Freq",
@@ -60875,7 +60875,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Gain",
@@ -60928,7 +60928,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Q",
@@ -61003,7 +61003,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Shape",
@@ -61067,7 +61067,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Freq",
@@ -61120,7 +61120,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Gain",
@@ -61173,7 +61173,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Q",

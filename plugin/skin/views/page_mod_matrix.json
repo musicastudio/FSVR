@@ -64,7 +64,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "KN1",
@@ -88,7 +88,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "KN2",
@@ -112,7 +112,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "KN3",
@@ -136,7 +136,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "KN4",
@@ -160,7 +160,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "MC1",
@@ -184,7 +184,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "MC2",
@@ -208,7 +208,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "MC3",
@@ -232,7 +232,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "MC4",
@@ -256,7 +256,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "FC",
@@ -280,7 +280,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "BC",
@@ -304,7 +304,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "MW",
@@ -328,7 +328,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "CAT",
@@ -352,7 +352,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "PAT",
@@ -376,7 +376,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "PB",
@@ -400,7 +400,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Destination",
@@ -424,7 +424,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",
@@ -448,7 +448,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "P1",
@@ -472,7 +472,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "P2",
@@ -496,7 +496,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "P3",
@@ -520,7 +520,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "P4",
@@ -6314,7 +6314,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Phase",
@@ -6538,7 +6538,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dest",
@@ -6562,7 +6562,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "V/N",
@@ -6586,7 +6586,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Op",
@@ -6610,7 +6610,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",
@@ -7551,7 +7551,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Dest",
@@ -7575,7 +7575,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "V/N",
@@ -7599,7 +7599,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Op",
@@ -7623,7 +7623,7 @@
     18
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Depth",

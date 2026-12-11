@@ -1606,7 +1606,7 @@
     22
    ],
    "fill": {
-    "image": "panels/label_plate"
+    "colour": "@caption"
    },
    "text": {
     "text": "Fixed",

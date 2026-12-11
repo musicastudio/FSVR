@@ -27,7 +27,8 @@
   "op6_line": "#ee7474ff",
   "op7_line": "#ee71dcff",
   "op8_line": "#a370eeff",
-  "level": "#85d1a3ff"
+  "level": "#85d1a3ff",
+  "caption": "#00000000"
  },
  "menu": {
   "font": "menu_black_10",
