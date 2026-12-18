@@ -1737,7 +1737,6 @@ private:
             if (!lib.splice(k, e, err)) k = -1;
         }
         if (k < 0) { message(err); return; }
-        writeLists();
         const Bank& b = lib.banks[(size_t)k];
         for (int i = (int)b.perfs.size() - 1; i >= 0; --i)
             if (trimmed(b.perfs[(size_t)i].name) == name && !b.perfs[(size_t)i].fromDx) {
