@@ -6,974 +6,1607 @@
  "widgets": [
   {
    "type": "plate",
-   "name": "lfo_frame",
+   "name": "part_frame_1",
    "rect": [
-    228,
+    14,
     51,
+    297,
+    470
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   },
+   "context": [
+    {
+     "label": "Part 1",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p1"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p1"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p1"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_frame_2",
+   "rect": [
+    14,
+    51,
+    297,
+    470
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   },
+   "context": [
+    {
+     "label": "Part 2",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p2"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p2"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p2"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_frame_3",
+   "rect": [
+    14,
+    51,
+    297,
+    470
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   },
+   "context": [
+    {
+     "label": "Part 3",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p3"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p3"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p3"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_frame_4",
+   "rect": [
+    14,
+    51,
+    297,
+    470
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   },
+   "context": [
+    {
+     "label": "Part 4",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p4"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p4"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p4"
+   }
+  },
+  {
+   "type": "button",
+   "name": "part_select_1",
+   "rect": [
+    36,
+    32,
+    67,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "text": {
+    "text": "Part 1",
+    "font": "caption_grey_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    24,
+    0,
+    2,
+    0
+   ],
+   "tip": "Part 1 on or off: off, its voice bank is off and it plays nothing",
+   "layer": 1,
+   "param": "part.on.p1",
+   "toggle": true,
+   "context": [
+    {
+     "label": "Part 1",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p1"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p1"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p1"
+   }
+  },
+  {
+   "type": "button",
+   "name": "part_select_2",
+   "rect": [
+    36,
+    32,
+    67,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "text": {
+    "text": "Part 2",
+    "font": "caption_grey_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    24,
+    0,
+    2,
+    0
+   ],
+   "tip": "Part 2 on or off: off, its voice bank is off and it plays nothing",
+   "layer": 1,
+   "param": "part.on.p2",
+   "toggle": true,
+   "context": [
+    {
+     "label": "Part 2",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p2"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p2"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p2"
+   }
+  },
+  {
+   "type": "button",
+   "name": "part_select_3",
+   "rect": [
+    36,
+    32,
+    67,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "text": {
+    "text": "Part 3",
+    "font": "caption_grey_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    24,
+    0,
+    2,
+    0
+   ],
+   "tip": "Part 3 on or off: off, its voice bank is off and it plays nothing",
+   "layer": 1,
+   "param": "part.on.p3",
+   "toggle": true,
+   "context": [
+    {
+     "label": "Part 3",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p3"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p3"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p3"
+   }
+  },
+  {
+   "type": "button",
+   "name": "part_select_4",
+   "rect": [
+    36,
+    32,
+    67,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "text": {
+    "text": "Part 4",
+    "font": "caption_grey_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    24,
+    0,
+    2,
+    0
+   ],
+   "tip": "Part 4 on or off: off, its voice bank is off and it plays nothing",
+   "layer": 1,
+   "param": "part.on.p4",
+   "toggle": true,
+   "context": [
+    {
+     "label": "Part 4",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Part",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy part p4"
+      }
+     }
+    },
+    {
+     "label": "Paste Part",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste part p4"
+      }
+     }
+    }
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p4"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_tab",
+   "rect": [
+    14,
+    31,
+    108,
+    20
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "meter",
+   "name": "part_level",
+   "rect": [
+    97,
+    35,
+    3,
+    12
+   ],
+   "layer": 1,
+   "key": "live.partlevel.{part}",
+   "colour": "@level",
+   "vertical": true,
+   "surface": false,
+   "tip": "The part's output"
+  },
+  {
+   "type": "plate",
+   "name": "voice_label",
+   "rect": [
+    24,
+    61,
+    52,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Voice"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "voice",
+   "rect": [
+    80,
+    61,
+    221,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "{data:part.voice.{part}|...}",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    6,
+    2
+   ],
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "browse.focus",
+   "action": {
+    "value": 1,
+    "goto": "page_library",
+    "stack": "pages",
+    "set": {
+     "browse": "voice"
+    }
+   },
+   "tip": "The voice this part plays: click to find it in the Browser"
+  },
+  {
+   "type": "plate",
+   "name": "rcv_label",
+   "rect": [
+    24,
+    85,
+    52,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "MIDI Ch"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "rcv",
+   "rect": [
+    80,
+    85,
+    64,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "1",
+     "value": 0
+    },
+    {
+     "label": "2",
+     "value": 1
+    },
+    {
+     "label": "3",
+     "value": 2
+    },
+    {
+     "label": "4",
+     "value": 3
+    },
+    {
+     "label": "5",
+     "value": 4
+    },
+    {
+     "label": "6",
+     "value": 5
+    },
+    {
+     "label": "7",
+     "value": 6
+    },
+    {
+     "label": "8",
+     "value": 7
+    },
+    {
+     "label": "9",
+     "value": 8,
+     "columnBreak": true
+    },
+    {
+     "label": "10",
+     "value": 9
+    },
+    {
+     "label": "11",
+     "value": 10
+    },
+    {
+     "label": "12",
+     "value": 11
+    },
+    {
+     "label": "13",
+     "value": 12
+    },
+    {
+     "label": "14",
+     "value": 13
+    },
+    {
+     "label": "15",
+     "value": 14
+    },
+    {
+     "label": "16",
+     "value": 15
+    },
+    {
+     "label": "Pfm",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Off",
+     "value": 17
+    }
+   ],
+   "captionFromItem": true,
+   "param": "part.rcv_ch.{part}",
+   "tip": "The channel this part receives on: 1-16, the performance channel (Pfm), or off"
+  },
+  {
+   "type": "plate",
+   "name": "rcv_max_label",
+   "rect": [
+    148,
+    85,
+    26,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "to"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ],
+   "showIf": {
+    "any": [
+     {
+      "var": "part",
+      "equals": "p1"
+     },
+     {
+      "var": "part",
+      "equals": "p2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "rcv_max",
+   "rect": [
     178,
-    221
+    85,
+    64,
+    18
    ],
-   "layer": 0,
    "fill": {
-    "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "tone_frame",
-   "rect": [
-    421,
-    51,
-    233,
-    221
-   ],
-   "layer": 0,
-   "fill": {
-    "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "filter_frame",
-   "rect": [
-    669,
-    51,
-    337,
-    221
-   ],
-   "layer": 0,
-   "fill": {
-    "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "peg_frame",
-   "rect": [
-    228,
-    300,
-    371,
-    221
-   ],
-   "layer": 0,
-   "fill": {
-    "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "amp_frame",
-   "rect": [
-    614,
-    300,
-    392,
-    221
-   ],
-   "layer": 0,
-   "fill": {
-    "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "lfo_title",
-   "rect": [
-    228,
-    31,
-    68,
-    20
-   ],
-   "layer": 0,
+    "image": "buttons/dropdown_small"
+   },
    "text": {
-    "text": "LFO",
-    "font": "caption_grey_12",
-    "align": "left"
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
    },
    "pad": [
-    22,
-    4,
-    22,
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "1",
+     "value": 0
+    },
+    {
+     "label": "2",
+     "value": 1
+    },
+    {
+     "label": "3",
+     "value": 2
+    },
+    {
+     "label": "4",
+     "value": 3
+    },
+    {
+     "label": "5",
+     "value": 4
+    },
+    {
+     "label": "6",
+     "value": 5
+    },
+    {
+     "label": "7",
+     "value": 6
+    },
+    {
+     "label": "8",
+     "value": 7
+    },
+    {
+     "label": "9",
+     "value": 8,
+     "columnBreak": true
+    },
+    {
+     "label": "10",
+     "value": 9
+    },
+    {
+     "label": "11",
+     "value": 10
+    },
+    {
+     "label": "12",
+     "value": 11
+    },
+    {
+     "label": "13",
+     "value": 12
+    },
+    {
+     "label": "14",
+     "value": 13
+    },
+    {
+     "label": "15",
+     "value": 14
+    },
+    {
+     "label": "16",
+     "value": 15
+    },
+    {
+     "label": "Off",
+     "value": 16,
+     "columnBreak": true
+    }
+   ],
+   "captionFromItem": true,
+   "param": "part.rcv_max.{part}",
+   "tip": "The top of a channel range, or Off for the one channel",
+   "showIf": {
+    "any": [
+     {
+      "var": "part",
+      "equals": "p1"
+     },
+     {
+      "var": "part",
+      "equals": "p2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "custom",
+   "name": "keys",
+   "rect": [
+    24,
+    109,
+    277,
+    50
+   ],
+   "kind": "key_range",
+   "low": "part.note_low.{part}",
+   "high": "part.note_high.{part}",
+   "shift": "part.note_shift.{part}",
+   "text": {
+    "font": "value_dark_12"
+   },
+   "surface": false,
+   "arrow": "#111416ff",
+   "rail": "#11141666",
+   "labelLeft": 67,
+   "tip": "Drag a key to move the nearer end of the range, or on past the other end: the part then plays every key but those between them. The triangle over the keys is the note shift, where middle C lands: drag it along its line, or double-click there for none"
+  },
+  {
+   "type": "plate",
+   "name": "shift_label",
+   "rect": [
+    24,
+    109,
+    74,
+    16
+   ],
+   "text": {
+    "text": "Note Shift",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
     0
-   ],
-   "fill": {
-    "image": "panels/group_tab_light"
-   }
+   ]
   },
   {
    "type": "plate",
-   "name": "tone_title",
+   "name": "note_low_label",
    "rect": [
-    421,
-    31,
-    76,
-    20
+    24,
+    163,
+    52,
+    18
    ],
-   "layer": 0,
+   "fill": {
+    "colour": "@caption"
+   },
    "text": {
-    "text": "Tone",
     "font": "caption_grey_12",
-    "align": "left"
+    "align": "center",
+    "text": "Keys"
    },
    "pad": [
-    22,
-    4,
-    22,
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "note_low",
+   "rect": [
+    80,
+    163,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.note_low.{part}",
+   "tip": "The lowest note it plays"
+  },
+  {
+   "type": "number",
+   "name": "note_high",
+   "rect": [
+    134,
+    163,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.note_high.{part}",
+   "tip": "The highest note it plays"
+  },
+  {
+   "type": "plate",
+   "name": "reserve_label",
+   "rect": [
+    200,
+    163,
+    60,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Reserve"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "reserve",
+   "rect": [
+    264,
+    163,
+    37,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.note_reserve.{part}",
+   "tip": "Notes reserved for this part, of the 32"
+  },
+  {
+   "type": "plate",
+   "name": "vel_title",
+   "rect": [
+    24,
+    185,
+    64,
+    16
+   ],
+   "text": {
+    "text": "Velocity",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    1,
+    0,
+    0,
     0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vel_rule",
+   "rect": [
+    88,
+    195,
+    213,
+    1
    ],
    "fill": {
-    "image": "panels/group_tab_light"
+    "colour": "#00000026"
+   }
+  },
+  {
+   "type": "custom",
+   "name": "velocity",
+   "rect": [
+    24,
+    205,
+    128,
+    56
+   ],
+   "kind": "velocity",
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false,
+   "low": "part.vel_low.{part}",
+   "high": "part.vel_high.{part}",
+   "depth": "part.vel_depth.{part}",
+   "offset": "part.vel_offset.{part}",
+   "tip": "Velocity in, across; velocity out, up. The low end's handle drags the range's low end and the offset, the high end's the high end and the depth. Drag one past the other and the part plays every velocity but those between them",
+   "grid": "#ffffff24",
+   "area": "#86eac24d",
+   "area2": "#86eac205",
+   "curve": "#86eac2ff",
+   "glow": "#86eac222",
+   "handle": "#effff8ff",
+   "ring": "#25292cff",
+   "off": "#00000066"
+  },
+  {
+   "type": "plate",
+   "name": "vel_range_label",
+   "rect": [
+    158,
+    205,
+    46,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Range"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vel_low",
+   "rect": [
+    208,
+    205,
+    45,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.vel_low.{part}",
+   "tip": "The softest velocity it plays"
+  },
+  {
+   "type": "number",
+   "name": "vel_high",
+   "rect": [
+    256,
+    205,
+    45,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.vel_high.{part}",
+   "tip": "The hardest velocity it plays"
+  },
+  {
+   "type": "plate",
+   "name": "vel_depth_label",
+   "rect": [
+    158,
+    224,
+    46,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Depth"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vel_depth",
+   "rect": [
+    208,
+    224,
+    93,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.vel_depth.{part}",
+   "tip": "Velocity sense depth: 64 plays velocity as it comes"
+  },
+  {
+   "type": "plate",
+   "name": "vel_offset_label",
+   "rect": [
+    158,
+    243,
+    46,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Offset"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vel_offset",
+   "rect": [
+    208,
+    243,
+    93,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.vel_offset.{part}",
+   "tip": "Velocity sense offset: 64 adds nothing"
+  },
+  {
+   "type": "button",
+   "name": "poly",
+   "rect": [
+    24,
+    267,
+    64,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "text": "Poly",
+    "onFont": "caption_white_12"
+   },
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "pad": [
+    24,
+    1,
+    2,
+    1
+   ],
+   "param": "part.poly.{part}",
+   "action": {
+    "value": 1
+   },
+   "tip": "Polyphonic: every note held sounds"
+  },
+  {
+   "type": "plate",
+   "name": "poly_icon",
+   "rect": [
+    27,
+    269,
+    22,
+    18
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/kbd_poly"
+   },
+   "onIf": {
+    "param": "part.poly.{part}",
+    "equals": 1
+   }
+  },
+  {
+   "type": "button",
+   "name": "mono",
+   "rect": [
+    92,
+    267,
+    64,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "text": "Mono",
+    "onFont": "caption_white_12"
+   },
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "pad": [
+    24,
+    1,
+    2,
+    1
+   ],
+   "param": "part.poly.{part}",
+   "action": {
+    "value": 0
+   },
+   "tip": "Monophonic: one note at a time"
+  },
+  {
+   "type": "plate",
+   "name": "mono_icon",
+   "rect": [
+    95,
+    269,
+    22,
+    18
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/kbd_mono"
+   },
+   "onIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "prio_last",
+   "rect": [
+    162,
+    267,
+    34,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "part.priority.{part}",
+   "action": {
+    "value": 0
+   },
+   "tip": "Last: the note played last sounds",
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
    }
   },
   {
    "type": "plate",
-   "name": "filter_title",
+   "name": "prio_last_icon",
    "rect": [
-    669,
-    31,
-    77,
-    20
+    168,
+    269,
+    22,
+    18
    ],
-   "layer": 0,
-   "text": {
-    "text": "Filter",
-    "font": "caption_grey_12",
-    "align": "left"
+   "layer": 4,
+   "fill": {
+    "image": "icons/prio_last"
    },
-   "pad": [
-    22,
-    4,
-    22,
-    0
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
+   },
+   "onIf": {
+    "param": "part.priority.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "prio_top",
+   "rect": [
+    197,
+    267,
+    34,
+    22
    ],
    "fill": {
-    "image": "panels/group_tab_light"
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "part.priority.{part}",
+   "action": {
+    "value": 1
+   },
+   "tip": "Top: the highest note held sounds",
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
    }
   },
   {
    "type": "plate",
-   "name": "peg_title",
+   "name": "prio_top_icon",
    "rect": [
-    228,
-    280,
-    135,
-    20
+    203,
+    269,
+    22,
+    18
    ],
-   "layer": 0,
-   "text": {
-    "text": "Pitch Envelope",
-    "font": "caption_grey_12",
-    "align": "left"
+   "layer": 4,
+   "fill": {
+    "image": "icons/prio_top"
    },
-   "pad": [
-    22,
-    4,
-    22,
-    0
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
+   },
+   "onIf": {
+    "param": "part.priority.{part}",
+    "equals": 1
+   }
+  },
+  {
+   "type": "button",
+   "name": "prio_bottom",
+   "rect": [
+    232,
+    267,
+    34,
+    22
    ],
    "fill": {
-    "image": "panels/group_tab_light"
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "part.priority.{part}",
+   "action": {
+    "value": 2
+   },
+   "tip": "Bottom: the lowest note held sounds",
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
    }
   },
   {
    "type": "plate",
-   "name": "amp_title",
+   "name": "prio_bottom_icon",
    "rect": [
-    614,
-    280,
-    167,
-    20
+    238,
+    269,
+    22,
+    18
    ],
-   "layer": 0,
-   "text": {
-    "text": "Amplitude Envelope",
-    "font": "caption_grey_12",
-    "align": "left"
+   "layer": 4,
+   "fill": {
+    "image": "icons/prio_bottom"
    },
-   "pad": [
-    22,
-    4,
-    22,
-    0
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
+   },
+   "onIf": {
+    "param": "part.priority.{part}",
+    "equals": 2
+   }
+  },
+  {
+   "type": "button",
+   "name": "prio_first",
+   "rect": [
+    267,
+    267,
+    34,
+    22
    ],
    "fill": {
-    "image": "panels/group_tab_light"
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "part.priority.{part}",
+   "action": {
+    "value": 3
+   },
+   "tip": "First: the note held longest sounds",
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
    }
   },
   {
    "type": "plate",
-   "name": "lfo1_rate_label",
+   "name": "prio_first_icon",
    "rect": [
-    235,
-    54,
-    80,
-    21
+    273,
+    269,
+    22,
+    18
    ],
-   "layer": 1,
-   "text": {
-    "text": "Speed",
-    "font": "caption_grey_12",
-    "align": "center"
+   "layer": 4,
+   "fill": {
+    "image": "icons/prio_first"
    },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
+   "showIf": {
+    "param": "part.poly.{part}",
+    "equals": 0
+   },
+   "onIf": {
+    "param": "part.priority.{part}",
+    "equals": 3
+   }
   },
   {
-   "type": "dial",
-   "name": "lfo1_rate",
+   "type": "button",
+   "name": "ins",
    "rect": [
-    247,
-    75,
-    56,
-    56
+    24,
+    295,
+    136,
+    18
    ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.lfo1_rate.{part}"
-  },
-  {
-   "type": "number",
-   "name": "lfo1_rate_value",
-   "rect": [
-    245,
-    132,
-    60,
-    22
-   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
    "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
+    "text": "Insertion FX",
+    "font": "caption_grey_12",
     "valign": "middle"
    },
    "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.lfo1_rate.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "lfo1_pmod_label",
-   "rect": [
-    319,
-    54,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Pitch",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "lfo1_pmod",
-   "rect": [
-    331,
-    75,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.lfo1_pmod.{part}"
-  },
-  {
-   "type": "number",
-   "name": "lfo1_pmod_value",
-   "rect": [
-    329,
-    132,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
+    11,
     2,
     2,
     2
    ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.lfo1_pmod.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "lfo1_delay_label",
-   "rect": [
-    235,
-    171,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Delay",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "lfo1_delay",
-   "rect": [
-    247,
-    192,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.lfo1_delay.{part}"
-  },
-  {
-   "type": "number",
-   "name": "lfo1_delay_value",
-   "rect": [
-    245,
-    249,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
+   "toggle": true,
+   "pressOffset": [
     2,
     2
    ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.lfo1_delay.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "lfo2_depth_label",
-   "rect": [
-    319,
-    171,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "LFO2 Depth",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "lfo2_depth",
-   "rect": [
-    331,
-    192,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.lfo2_depth.{part}"
-  },
-  {
-   "type": "number",
-   "name": "lfo2_depth_value",
-   "rect": [
-    329,
-    249,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.lfo2_depth.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "formant_label",
-   "rect": [
-    429,
-    54,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Formant",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "formant",
-   "rect": [
-    441,
-    75,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.formant.{part}"
-  },
-  {
-   "type": "number",
-   "name": "formant_value",
-   "rect": [
-    439,
-    132,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.formant.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "fm_label",
-   "rect": [
-    567,
-    54,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "FM",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "fm",
-   "rect": [
-    579,
-    75,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.fm.{part}"
-  },
-  {
-   "type": "number",
-   "name": "fm_value",
-   "rect": [
-    577,
-    132,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.fm.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "vn_balance_label",
-   "rect": [
-    429,
-    171,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "V/N Bal",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "vn_balance",
-   "rect": [
-    441,
-    192,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.vn_balance.{part}"
-  },
-  {
-   "type": "number",
-   "name": "vn_balance_value",
-   "rect": [
-    439,
-    249,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.vn_balance.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "detune_label",
-   "rect": [
-    567,
-    171,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Detune",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "detune",
-   "rect": [
-    579,
-    192,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.detune.{part}"
-  },
-  {
-   "type": "number",
-   "name": "detune_value",
-   "rect": [
-    577,
-    249,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.detune.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "f_cutoff_label",
-   "rect": [
-    677,
-    54,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Cutoff",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "f_cutoff",
-   "rect": [
-    689,
-    75,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.cutoff.{part}"
-  },
-  {
-   "type": "number",
-   "name": "f_cutoff_value",
-   "rect": [
-    687,
-    132,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.cutoff.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "f_resonance_label",
-   "rect": [
-    761,
-    54,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Resonance",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "f_resonance",
-   "rect": [
-    773,
-    75,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.resonance.{part}"
-  },
-  {
-   "type": "number",
-   "name": "f_resonance_value",
-   "rect": [
-    771,
-    132,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.resonance.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "f_filter_eg_label",
-   "rect": [
-    677,
-    171,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "EG Depth",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "f_filter_eg",
-   "rect": [
-    689,
-    192,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.filter_eg.{part}"
-  },
-  {
-   "type": "number",
-   "name": "f_filter_eg_value",
-   "rect": [
-    687,
-    249,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.filter_eg.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "f_lfo2_rate_label",
-   "rect": [
-    761,
-    171,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "LFO2 Speed",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "f_lfo2_rate",
-   "rect": [
-    773,
-    192,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.lfo2_rate.{part}"
-  },
-  {
-   "type": "number",
-   "name": "f_lfo2_rate_value",
-   "rect": [
-    771,
-    249,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.lfo2_rate.{part}"
+   "param": "part.ins_sw.{part}",
+   "tip": "Enables this part going through the insertion effect"
   },
   {
    "type": "button",
    "name": "filter_sw",
    "rect": [
-    864,
-    75,
-    130,
+    165,
+    295,
+    136,
     18
    ],
    "fill": {
@@ -999,25 +1632,47 @@
   },
   {
    "type": "plate",
+   "name": "volume_label",
+   "rect": [
+    16,
+    320,
+    64,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Volume"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
    "name": "volume_track",
    "rect": [
-    924,
-    119,
+    38,
+    340,
     20,
-    125
+    149
    ],
    "fill": {
-    "image": "faders/track_short_narrow"
+    "image": "faders/track_mid_narrow"
    }
   },
   {
    "type": "dial",
    "name": "volume",
    "rect": [
-    913,
-    119,
+    27,
+    340,
     42,
-    125
+    149
    ],
    "image": "faders/pot_cap",
    "slider": true,
@@ -1031,8 +1686,689 @@
    "type": "number",
    "name": "volume_value",
    "rect": [
-    904,
-    248,
+    16,
+    493,
+    64,
+    16
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.volume.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "pan_label",
+   "rect": [
+    82,
+    320,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Pan"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "pan",
+   "rect": [
+    97,
+    336,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.pan.{part}"
+  },
+  {
+   "type": "number",
+   "name": "pan_value",
+   "rect": [
+    82,
+    380,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.pan.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "rev_send_label",
+   "rect": [
+    156,
+    420,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Reverb"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "dial",
+   "name": "rev_send",
+   "rect": [
+    171,
+    436,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.rev_send.{part}",
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "number",
+   "name": "rev_send_value",
+   "rect": [
+    156,
+    480,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.rev_send.{part}",
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "var_send_label",
+   "rect": [
+    230,
+    420,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Variation"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "dial",
+   "name": "var_send",
+   "rect": [
+    245,
+    436,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.var_send.{part}",
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "number",
+   "name": "var_send_value",
+   "rect": [
+    230,
+    480,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.var_send.{part}",
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "dry_label",
+   "rect": [
+    82,
+    420,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Dry"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "dial",
+   "name": "dry",
+   "rect": [
+    97,
+    436,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.dry.{part}",
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "number",
+   "name": "dry_value",
+   "rect": [
+    82,
+    480,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.dry.{part}",
+   "enableIf": {
+    "param": "part.ins_sw.{part}",
+    "equals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "pan_lfo_label",
+   "rect": [
+    156,
+    320,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Pan LFO"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "pan_lfo",
+   "rect": [
+    171,
+    336,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.pan_lfo.{part}",
+   "tip": "Pan LFO depth"
+  },
+  {
+   "type": "number",
+   "name": "pan_lfo_value",
+   "rect": [
+    156,
+    380,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.pan_lfo.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "pan_scale_label",
+   "rect": [
+    230,
+    320,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Pan Scale"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "pan_scale",
+   "rect": [
+    245,
+    336,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.pan_scaling.{part}",
+   "tip": "Pan scaling across the keys"
+  },
+  {
+   "type": "number",
+   "name": "pan_scale_value",
+   "rect": [
+    230,
+    380,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.pan_scaling.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "lfo_frame",
+   "rect": [
+    326,
+    51,
+    178,
+    221
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "tone_frame",
+   "rect": [
+    519,
+    51,
+    233,
+    221
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "filter_frame",
+   "rect": [
+    767,
+    51,
+    178,
+    221
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "peg_frame",
+   "rect": [
+    326,
+    300,
+    371,
+    221
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "amp_frame",
+   "rect": [
+    712,
+    300,
+    272,
+    221
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "lfo_title",
+   "rect": [
+    326,
+    31,
+    68,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "LFO",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "tone_title",
+   "rect": [
+    519,
+    31,
+    76,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Tone",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "filter_title",
+   "rect": [
+    767,
+    31,
+    77,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Filter",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "peg_title",
+   "rect": [
+    326,
+    280,
+    135,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Pitch Envelope",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "amp_title",
+   "rect": [
+    712,
+    280,
+    167,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Amplitude Envelope",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "lfo1_rate_label",
+   "rect": [
+    333,
+    54,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Speed",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "lfo1_rate",
+   "rect": [
+    345,
+    75,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.lfo1_rate.{part}"
+  },
+  {
+   "type": "number",
+   "name": "lfo1_rate_value",
+   "rect": [
+    343,
+    132,
     60,
     22
    ],
@@ -1051,20 +2387,20 @@
    "fine": 0.2,
    "reset": false,
    "editable": true,
-   "param": "part.volume.{part}"
+   "param": "part.lfo1_rate.{part}"
   },
   {
    "type": "plate",
-   "name": "volume_label",
+   "name": "lfo1_pmod_label",
    "rect": [
-    894,
-    99,
+    417,
+    54,
     80,
     21
    ],
    "layer": 1,
    "text": {
-    "text": "Volume",
+    "text": "Pitch",
     "font": "caption_grey_12",
     "align": "center"
    },
@@ -1076,10 +2412,692 @@
    ]
   },
   {
+   "type": "dial",
+   "name": "lfo1_pmod",
+   "rect": [
+    429,
+    75,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.lfo1_pmod.{part}"
+  },
+  {
+   "type": "number",
+   "name": "lfo1_pmod_value",
+   "rect": [
+    427,
+    132,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.lfo1_pmod.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "lfo1_delay_label",
+   "rect": [
+    333,
+    171,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Delay",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "lfo1_delay",
+   "rect": [
+    345,
+    192,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.lfo1_delay.{part}"
+  },
+  {
+   "type": "number",
+   "name": "lfo1_delay_value",
+   "rect": [
+    343,
+    249,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.lfo1_delay.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "lfo2_depth_label",
+   "rect": [
+    417,
+    171,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "LFO2 Depth",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "lfo2_depth",
+   "rect": [
+    429,
+    192,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.lfo2_depth.{part}"
+  },
+  {
+   "type": "number",
+   "name": "lfo2_depth_value",
+   "rect": [
+    427,
+    249,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.lfo2_depth.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "formant_label",
+   "rect": [
+    527,
+    54,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Formant",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "formant",
+   "rect": [
+    539,
+    75,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.formant.{part}"
+  },
+  {
+   "type": "number",
+   "name": "formant_value",
+   "rect": [
+    537,
+    132,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.formant.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "fm_label",
+   "rect": [
+    665,
+    54,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "FM",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "fm",
+   "rect": [
+    677,
+    75,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.fm.{part}"
+  },
+  {
+   "type": "number",
+   "name": "fm_value",
+   "rect": [
+    675,
+    132,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.fm.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "vn_balance_label",
+   "rect": [
+    527,
+    171,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "V/N Bal",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "vn_balance",
+   "rect": [
+    539,
+    192,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.vn_balance.{part}"
+  },
+  {
+   "type": "number",
+   "name": "vn_balance_value",
+   "rect": [
+    537,
+    249,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.vn_balance.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "detune_label",
+   "rect": [
+    665,
+    171,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Detune",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "detune",
+   "rect": [
+    677,
+    192,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.detune.{part}"
+  },
+  {
+   "type": "number",
+   "name": "detune_value",
+   "rect": [
+    675,
+    249,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.detune.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "f_cutoff_label",
+   "rect": [
+    775,
+    54,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Cutoff",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "f_cutoff",
+   "rect": [
+    787,
+    75,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.cutoff.{part}"
+  },
+  {
+   "type": "number",
+   "name": "f_cutoff_value",
+   "rect": [
+    785,
+    132,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.cutoff.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "f_resonance_label",
+   "rect": [
+    859,
+    54,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Resonance",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "f_resonance",
+   "rect": [
+    871,
+    75,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.resonance.{part}"
+  },
+  {
+   "type": "number",
+   "name": "f_resonance_value",
+   "rect": [
+    869,
+    132,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.resonance.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "f_filter_eg_label",
+   "rect": [
+    775,
+    171,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "EG Depth",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "f_filter_eg",
+   "rect": [
+    787,
+    192,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.filter_eg.{part}"
+  },
+  {
+   "type": "number",
+   "name": "f_filter_eg_value",
+   "rect": [
+    785,
+    249,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.filter_eg.{part}"
+  },
+  {
+   "type": "plate",
+   "name": "f_lfo2_rate_label",
+   "rect": [
+    859,
+    171,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "LFO2 Speed",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "f_lfo2_rate",
+   "rect": [
+    871,
+    192,
+    56,
+    56
+   ],
+   "image": "knobs/rotary_large",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.lfo2_rate.{part}"
+  },
+  {
+   "type": "number",
+   "name": "f_lfo2_rate_value",
+   "rect": [
+    869,
+    249,
+    60,
+    22
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.lfo2_rate.{part}"
+  },
+  {
    "type": "plate",
    "name": "peg_init_label",
    "rect": [
-    235,
+    333,
     303,
     80,
     21
@@ -1101,7 +3119,7 @@
    "type": "plate",
    "name": "peg_init_track",
    "rect": [
-    265,
+    363,
     324,
     20,
     173
@@ -1114,7 +3132,7 @@
    "type": "dial",
    "name": "peg_init",
    "rect": [
-    254,
+    352,
     324,
     42,
     173
@@ -1131,7 +3149,7 @@
    "type": "number",
    "name": "peg_init_value",
    "rect": [
-    245,
+    343,
     497,
     60,
     22
@@ -1157,7 +3175,7 @@
    "type": "plate",
    "name": "peg_attack_label",
    "rect": [
-    321,
+    419,
     303,
     80,
     21
@@ -1179,7 +3197,7 @@
    "type": "plate",
    "name": "peg_attack_track",
    "rect": [
-    351,
+    449,
     324,
     20,
     173
@@ -1192,7 +3210,7 @@
    "type": "dial",
    "name": "peg_attack",
    "rect": [
-    340,
+    438,
     324,
     42,
     173
@@ -1209,7 +3227,7 @@
    "type": "number",
    "name": "peg_attack_value",
    "rect": [
-    331,
+    429,
     497,
     60,
     22
@@ -1235,7 +3253,7 @@
    "type": "plate",
    "name": "peg_release_label",
    "rect": [
-    407,
+    505,
     303,
     80,
     21
@@ -1257,7 +3275,7 @@
    "type": "plate",
    "name": "peg_release_track",
    "rect": [
-    437,
+    535,
     324,
     20,
     173
@@ -1270,7 +3288,7 @@
    "type": "dial",
    "name": "peg_release",
    "rect": [
-    426,
+    524,
     324,
     42,
     173
@@ -1287,7 +3305,7 @@
    "type": "number",
    "name": "peg_release_value",
    "rect": [
-    417,
+    515,
     497,
     60,
     22
@@ -1313,7 +3331,7 @@
    "type": "plate",
    "name": "peg_release_level_label",
    "rect": [
-    493,
+    591,
     303,
     80,
     21
@@ -1335,7 +3353,7 @@
    "type": "plate",
    "name": "peg_release_level_track",
    "rect": [
-    523,
+    621,
     324,
     20,
     173
@@ -1348,7 +3366,7 @@
    "type": "dial",
    "name": "peg_release_level",
    "rect": [
-    512,
+    610,
     324,
     42,
     173
@@ -1365,7 +3383,7 @@
    "type": "number",
    "name": "peg_release_level_value",
    "rect": [
-    503,
+    601,
     497,
     60,
     22
@@ -1391,7 +3409,7 @@
    "type": "plate",
    "name": "attack_label",
    "rect": [
-    624,
+    722,
     303,
     80,
     21
@@ -1413,7 +3431,7 @@
    "type": "plate",
    "name": "attack_track",
    "rect": [
-    654,
+    752,
     324,
     20,
     173
@@ -1426,7 +3444,7 @@
    "type": "dial",
    "name": "attack",
    "rect": [
-    643,
+    741,
     324,
     42,
     173
@@ -1443,7 +3461,7 @@
    "type": "number",
    "name": "attack_value",
    "rect": [
-    634,
+    732,
     497,
     60,
     22
@@ -1469,7 +3487,7 @@
    "type": "plate",
    "name": "decay_label",
    "rect": [
-    710,
+    808,
     303,
     80,
     21
@@ -1491,7 +3509,7 @@
    "type": "plate",
    "name": "decay_track",
    "rect": [
-    740,
+    838,
     324,
     20,
     173
@@ -1504,7 +3522,7 @@
    "type": "dial",
    "name": "decay",
    "rect": [
-    729,
+    827,
     324,
     42,
     173
@@ -1521,7 +3539,7 @@
    "type": "number",
    "name": "decay_value",
    "rect": [
-    720,
+    818,
     497,
     60,
     22
@@ -1547,7 +3565,7 @@
    "type": "plate",
    "name": "release_label",
    "rect": [
-    796,
+    894,
     303,
     80,
     21
@@ -1569,7 +3587,7 @@
    "type": "plate",
    "name": "release_track",
    "rect": [
-    826,
+    924,
     324,
     20,
     173
@@ -1582,7 +3600,7 @@
    "type": "dial",
    "name": "release",
    "rect": [
-    815,
+    913,
     324,
     42,
     173
@@ -1599,7 +3617,7 @@
    "type": "number",
    "name": "release_value",
    "rect": [
-    806,
+    904,
     497,
     60,
     22
@@ -1623,80 +3641,272 @@
   },
   {
    "type": "plate",
-   "name": "vel_depth_label",
+   "name": "pitch_frame",
    "rect": [
-    886,
-    312,
-    80,
-    21
+    960,
+    51,
+    261,
+    221
    ],
-   "layer": 1,
-   "text": {
-    "text": "Vel Depth",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "vel_depth",
-   "rect": [
-    904,
-    333,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.vel_depth.{part}"
-  },
-  {
-   "type": "number",
-   "name": "vel_depth_value",
-   "rect": [
-    896,
-    378,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.vel_depth.{part}"
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
   },
   {
    "type": "plate",
-   "name": "vel_offset_label",
+   "name": "pitch_title",
    "rect": [
-    886,
-    404,
+    960,
+    31,
+    75,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Pitch",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "bend_up_label",
+   "rect": [
+    976,
+    68,
+    74,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Bend Up",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "bend_up",
+   "rect": [
+    976,
+    90,
+    74,
+    20
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.bend_up.{part}",
+   "tip": "How far the pitch wheel bends this part up, in semitones"
+  },
+  {
+   "type": "plate",
+   "name": "bend_down_label",
+   "rect": [
+    1056,
+    68,
+    74,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Bend Down",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "bend_down",
+   "rect": [
+    1056,
+    90,
+    74,
+    20
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.bend_down.{part}",
+   "tip": "How far the pitch wheel bends this part down, in semitones"
+  },
+  {
+   "type": "button",
+   "name": "porta",
+   "rect": [
+    976,
+    150,
+    128,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Portamento",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "part.porta.{part}",
+   "tip": "Glides from each note to the next"
+  },
+  {
+   "type": "button",
+   "name": "porta_mode_fulltime",
+   "rect": [
+    976,
+    174,
+    64,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Always",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "part.porta_mode.{part}",
+   "action": {
+    "value": 1
+   },
+   "enableIf": {
+    "param": "part.porta.{part}",
+    "equals": 1
+   }
+  },
+  {
+   "type": "button",
+   "name": "porta_mode_fingered",
+   "rect": [
+    1042,
+    174,
+    64,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Fingered",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "part.porta_mode.{part}",
+   "action": {
+    "value": 0
+   },
+   "enableIf": {
+    "param": "part.porta.{part}",
+    "equals": 1
+   }
+  },
+  {
+   "type": "plate",
+   "name": "porta_time_label",
+   "rect": [
+    1118,
+    141,
     80,
     21
    ],
    "layer": 1,
    "text": {
-    "text": "Vel Offset",
+    "text": "Time",
     "font": "caption_grey_12",
     "align": "center"
    },
@@ -1705,30 +3915,38 @@
     2,
     2,
     2
-   ]
+   ],
+   "enableIf": {
+    "param": "part.porta.{part}",
+    "equals": 1
+   }
   },
   {
    "type": "dial",
-   "name": "vel_offset",
+   "name": "porta_time",
    "rect": [
-    904,
-    425,
-    44,
-    44
+    1130,
+    162,
+    56,
+    56
    ],
-   "image": "knobs/rotary_small",
+   "image": "knobs/rotary_large",
    "sensitivity": 1.61111,
    "fine": 0.2,
    "wheel": 0.029,
    "reset": "default",
-   "param": "part.vel_offset.{part}"
+   "param": "part.porta_time.{part}",
+   "enableIf": {
+    "param": "part.porta.{part}",
+    "equals": 1
+   }
   },
   {
    "type": "number",
-   "name": "vel_offset_value",
+   "name": "porta_time_value",
    "rect": [
-    896,
-    470,
+    1128,
+    219,
     60,
     22
    ],
@@ -1747,7 +3965,146 @@
    "fine": 0.2,
    "reset": false,
    "editable": true,
-   "param": "part.vel_offset.{part}"
+   "param": "part.porta_time.{part}",
+   "enableIf": {
+    "param": "part.porta.{part}",
+    "equals": 1
+   }
+  },
+  {
+   "type": "plate",
+   "name": "pedals_frame",
+   "rect": [
+    999,
+    300,
+    222,
+    221
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "pedals_title",
+   "rect": [
+    999,
+    280,
+    86,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Pedals",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "button",
+   "name": "sustain",
+   "rect": [
+    1015,
+    316,
+    190,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Sustain",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "part.sustain.{part}",
+   "tip": "Receives the sustain pedal"
+  },
+  {
+   "type": "plate",
+   "name": "expr_label",
+   "rect": [
+    1073,
+    352,
+    74,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "text": "Exp Low"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "expr",
+   "rect": [
+    1088,
+    368,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "part.expr_low.{part}",
+   "tip": "Expression low limit"
+  },
+  {
+   "type": "number",
+   "name": "expr_value",
+   "rect": [
+    1073,
+    412,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "part.expr_low.{part}"
   }
  ]
 }

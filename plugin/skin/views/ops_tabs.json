@@ -19,10 +19,32 @@
    }
   },
   {
+   "type": "plate",
+   "name": "group_operators",
+   "rect": [
+    16,
+    11,
+    82,
+    23
+   ],
+   "text": {
+    "text": "Operators",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
    "type": "button",
    "name": "tab_all_ops",
    "rect": [
-    6,
+    102,
     8,
     110,
     29
@@ -57,7 +79,7 @@
    "type": "button",
    "name": "tab_operator",
    "rect": [
-    116,
+    212,
     8,
     110,
     29
@@ -71,7 +93,7 @@
     1
    ],
    "text": {
-    "text": "Operator",
+    "text": "Operator {op}",
     "font": "library_row_white_12",
     "align": "center",
     "valign": "middle"
@@ -82,7 +104,7 @@
     2,
     0
    ],
-   "tip": "Every setting of the currently focused operator",
+   "tip": "Every setting of operator {op}",
    "action": {
     "goto": "page_operator",
     "stack": "pages"
@@ -90,79 +112,9 @@
   },
   {
    "type": "button",
-   "name": "tab_filter",
-   "rect": [
-    226,
-    8,
-    90,
-    29
-   ],
-   "fill": {
-    "image": "buttons/library_blank_narrow"
-   },
-   "press": "up",
-   "pressOffset": [
-    1,
-    1
-   ],
-   "text": {
-    "text": "Filter",
-    "font": "library_row_white_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    0,
-    2,
-    0
-   ],
-   "tip": "Currently selected part's filter and its envelope",
-   "action": {
-    "goto": "page_filter",
-    "stack": "pages"
-   }
-  },
-  {
-   "type": "button",
-   "name": "tab_pitch",
-   "rect": [
-    316,
-    8,
-    90,
-    29
-   ],
-   "fill": {
-    "image": "buttons/library_blank_narrow"
-   },
-   "press": "up",
-   "pressOffset": [
-    1,
-    1
-   ],
-   "text": {
-    "text": "Pitch",
-    "font": "library_row_white_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    0,
-    2,
-    0
-   ],
-   "tip": "Tuning, portamento and pitch envelope",
-   "action": {
-    "goto": "page_pitch",
-    "stack": "pages"
-   }
-  },
-  {
-   "type": "button",
    "name": "tab_all_envs",
    "rect": [
-    406,
+    322,
     8,
     110,
     29
@@ -197,7 +149,7 @@
    "type": "button",
    "name": "tab_key_scaling",
    "rect": [
-    516,
+    432,
     8,
     120,
     29
@@ -229,10 +181,102 @@
    }
   },
   {
+   "type": "plate",
+   "name": "group_common",
+   "rect": [
+    578,
+    11,
+    70,
+    23
+   ],
+   "text": {
+    "text": "Common",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "button",
+   "name": "tab_filter",
+   "rect": [
+    652,
+    8,
+    90,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Filter",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Currently selected part's filter and its envelope",
+   "action": {
+    "goto": "page_filter",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_pitch",
+   "rect": [
+    742,
+    8,
+    90,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Pitch",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Tuning, portamento and pitch envelope",
+   "action": {
+    "goto": "page_pitch",
+    "stack": "pages"
+   }
+  },
+  {
    "type": "button",
    "name": "tab_mod_matrix",
    "rect": [
-    636,
+    832,
     8,
     120,
     29
@@ -257,11 +301,137 @@
     2,
     0
    ],
-   "tip": "LFOs, Formant and FM control, controller sets",
+   "tip": "The voice's LFOs and its Formant and FM control",
    "action": {
     "goto": "page_mod_matrix",
     "stack": "pages"
    }
+  },
+  {
+   "type": "plate",
+   "name": "whose_part_1",
+   "rect": [
+    978,
+    11,
+    52,
+    23
+   ],
+   "text": {
+    "text": "Part 1",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p1"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "whose_part_2",
+   "rect": [
+    978,
+    11,
+    52,
+    23
+   ],
+   "text": {
+    "text": "Part 2",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p2"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "whose_part_3",
+   "rect": [
+    978,
+    11,
+    52,
+    23
+   ],
+   "text": {
+    "text": "Part 3",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p3"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "whose_part_4",
+   "rect": [
+    978,
+    11,
+    52,
+    23
+   ],
+   "text": {
+    "text": "Part 4",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p4"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "whose_voice",
+   "rect": [
+    1034,
+    11,
+    180,
+    23
+   ],
+   "text": {
+    "text": "{data:part.voice.{part}|}",
+    "font": "library_row_white_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ]
   }
  ]
 }

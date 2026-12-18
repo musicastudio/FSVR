@@ -1027,16 +1027,120 @@
   },
   {
    "type": "plate",
-   "name": "part_title",
+   "name": "part_title_1",
    "rect": [
     20,
     246,
-    37,
+    52,
     21
    ],
    "layer": 1,
    "text": {
-    "text": "Part",
+    "text": "Part 1",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p1"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_2",
+   "rect": [
+    20,
+    246,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 2",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p2"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_3",
+   "rect": [
+    20,
+    246,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 3",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p3"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_4",
+   "rect": [
+    20,
+    246,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 4",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p4"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title2",
+   "rect": [
+    20,
+    264,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "offsets",
     "font": "caption_grey_12",
     "align": "left"
    },
@@ -1051,7 +1155,7 @@
    "type": "plate",
    "name": "mod_0_0_label",
    "rect": [
-    62,
+    76,
     197,
     64,
     18
@@ -1079,7 +1183,7 @@
    "type": "number",
    "name": "mod_0_0",
    "rect": [
-    62,
+    76,
     219,
     64,
     20
@@ -1112,7 +1216,7 @@
    "type": "plate",
    "name": "mod_0_1_label",
    "rect": [
-    130,
+    144,
     197,
     64,
     18
@@ -1140,7 +1244,7 @@
    "type": "number",
    "name": "mod_0_1",
    "rect": [
-    130,
+    144,
     219,
     64,
     20
@@ -1173,7 +1277,7 @@
    "type": "plate",
    "name": "mod_1_0_label",
    "rect": [
-    62,
+    76,
     246,
     64,
     18
@@ -1201,7 +1305,7 @@
    "type": "number",
    "name": "mod_1_0",
    "rect": [
-    62,
+    76,
     268,
     64,
     20
@@ -1234,7 +1338,7 @@
    "type": "plate",
    "name": "mod_1_1_label",
    "rect": [
-    130,
+    144,
     246,
     64,
     18
@@ -1262,7 +1366,7 @@
    "type": "number",
    "name": "mod_1_1",
    "rect": [
-    130,
+    144,
     268,
     64,
     20
@@ -1295,7 +1399,7 @@
    "type": "plate",
    "name": "mod_1_2_label",
    "rect": [
-    198,
+    212,
     246,
     64,
     18
@@ -1323,7 +1427,7 @@
    "type": "number",
    "name": "mod_1_2",
    "rect": [
-    198,
+    212,
     268,
     64,
     20

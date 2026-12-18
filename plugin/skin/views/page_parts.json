@@ -5,13 +5,437 @@
  ],
  "widgets": [
   {
+   "type": "embed",
+   "name": "perftabs",
+   "rect": [
+    0,
+    0,
+    1235,
+    38
+   ],
+   "view": "perf_tabs"
+  },
+  {
+   "type": "plate",
+   "name": "common_frame",
+   "rect": [
+    14,
+    46,
+    1207,
+    44
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "common_title",
+   "rect": [
+    30,
+    59,
+    70,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Common",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "perf_0_label",
+   "rect": [
+    130,
+    59,
+    64,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Category",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "perf_0",
+   "rect": [
+    198,
+    59,
+    140,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "--",
+     "value": 0
+    },
+    {
+     "label": "Piano",
+     "value": 1
+    },
+    {
+     "label": "Chromatic",
+     "value": 2
+    },
+    {
+     "label": "Organ",
+     "value": 3
+    },
+    {
+     "label": "Guitar",
+     "value": 4
+    },
+    {
+     "label": "Bass",
+     "value": 5
+    },
+    {
+     "label": "Strings",
+     "value": 6
+    },
+    {
+     "label": "Ensemble",
+     "value": 7
+    },
+    {
+     "label": "Brass",
+     "value": 8
+    },
+    {
+     "label": "Reed",
+     "value": 9
+    },
+    {
+     "label": "Pipe",
+     "value": 10
+    },
+    {
+     "label": "Synth Lead",
+     "value": 11
+    },
+    {
+     "label": "Synth Pad",
+     "value": 12
+    },
+    {
+     "label": "Synth FX",
+     "value": 13
+    },
+    {
+     "label": "Ethnic",
+     "value": 14
+    },
+    {
+     "label": "Percussive",
+     "value": 15
+    },
+    {
+     "label": "Sound FX",
+     "value": 16
+    },
+    {
+     "label": "Drums",
+     "value": 17
+    },
+    {
+     "label": "Synth Comp",
+     "value": 18
+    },
+    {
+     "label": "Vocal",
+     "value": 19
+    },
+    {
+     "label": "Combination",
+     "value": 20
+    },
+    {
+     "label": "Material Wave",
+     "value": 21
+    },
+    {
+     "label": "Sequence",
+     "value": 22
+    }
+   ],
+   "captionFromItem": true,
+   "param": "perf.category"
+  },
+  {
+   "type": "plate",
+   "name": "perf_volume_label",
+   "rect": [
+    396,
+    59,
+    56,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Volume",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "perf_volume",
+   "rect": [
+    456,
+    59,
+    74,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "perf.volume",
+   "tip": "The performance's volume, over its four parts'"
+  },
+  {
+   "type": "plate",
+   "name": "perf_pan_label",
+   "rect": [
+    588,
+    59,
+    36,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Pan",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "perf_pan",
+   "rect": [
+    628,
+    59,
+    74,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "perf.pan",
+   "tip": "The performance's pan, moving its four parts together"
+  },
+  {
+   "type": "plate",
+   "name": "perf_1_label",
+   "rect": [
+    760,
+    59,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Note Shift",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "perf_1",
+   "rect": [
+    836,
+    59,
+    74,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "perf.note_shift"
+  },
+  {
+   "type": "plate",
+   "name": "perf_2_label",
+   "rect": [
+    968,
+    59,
+    92,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Individual Out",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "perf_2",
+   "rect": [
+    1064,
+    59,
+    140,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Pre Insertion FX",
+     "value": 1
+    },
+    {
+     "label": "Post Insertion FX",
+     "value": 2
+    }
+   ],
+   "captionFromItem": true,
+   "param": "perf.indiv_out"
+  },
+  {
    "type": "plate",
    "name": "part_1_frame",
    "rect": [
     14,
-    36,
+    118,
     297,
-    520
+    438
    ],
    "layer": 0,
    "fill": {
@@ -51,7 +475,7 @@
    "name": "part_1_tab",
    "rect": [
     14,
-    16,
+    98,
     108,
     20
    ],
@@ -65,7 +489,7 @@
    "name": "part_1_select",
    "rect": [
     36,
-    17,
+    99,
     67,
     18
    ],
@@ -122,7 +546,7 @@
    "name": "part_1_level",
    "rect": [
     97,
-    20,
+    102,
     3,
     12
    ],
@@ -138,7 +562,7 @@
    "name": "voice_1_label",
    "rect": [
     24,
-    46,
+    128,
     52,
     18
    ],
@@ -162,7 +586,7 @@
    "name": "voice_1",
    "rect": [
     80,
-    46,
+    128,
     221,
     18
    ],
@@ -201,7 +625,7 @@
    "name": "rcv_1_label",
    "rect": [
     24,
-    70,
+    152,
     52,
     18
    ],
@@ -225,7 +649,7 @@
    "name": "rcv_1",
    "rect": [
     80,
-    70,
+    152,
     64,
     18
    ],
@@ -332,7 +756,7 @@
    "name": "rcv_max_1_label",
    "rect": [
     148,
-    70,
+    152,
     26,
     18
    ],
@@ -356,7 +780,7 @@
    "name": "rcv_max_1",
    "rect": [
     178,
-    70,
+    152,
     64,
     18
    ],
@@ -459,7 +883,7 @@
    "name": "keys_1",
    "rect": [
     24,
-    94,
+    176,
     277,
     50
    ],
@@ -481,7 +905,7 @@
    "name": "shift_1_label",
    "rect": [
     24,
-    94,
+    176,
     74,
     16
    ],
@@ -502,7 +926,7 @@
    "name": "note_low_1_label",
    "rect": [
     24,
-    148,
+    230,
     52,
     18
    ],
@@ -526,7 +950,7 @@
    "name": "note_low_1",
    "rect": [
     80,
-    148,
+    230,
     50,
     18
    ],
@@ -556,7 +980,7 @@
    "name": "note_high_1",
    "rect": [
     134,
-    148,
+    230,
     50,
     18
    ],
@@ -586,7 +1010,7 @@
    "name": "reserve_1_label",
    "rect": [
     200,
-    148,
+    230,
     60,
     18
    ],
@@ -610,7 +1034,7 @@
    "name": "reserve_1",
    "rect": [
     264,
-    148,
+    230,
     37,
     18
    ],
@@ -640,7 +1064,7 @@
    "name": "vel_title_1",
    "rect": [
     24,
-    170,
+    252,
     64,
     16
    ],
@@ -661,7 +1085,7 @@
    "name": "vel_rule_1",
    "rect": [
     88,
-    180,
+    262,
     213,
     1
    ],
@@ -674,7 +1098,7 @@
    "name": "velocity_1",
    "rect": [
     24,
-    190,
+    272,
     128,
     56
    ],
@@ -702,7 +1126,7 @@
    "name": "vel_range_1_label",
    "rect": [
     158,
-    190,
+    272,
     46,
     18
    ],
@@ -726,7 +1150,7 @@
    "name": "vel_low_1",
    "rect": [
     208,
-    190,
+    272,
     45,
     18
    ],
@@ -756,7 +1180,7 @@
    "name": "vel_high_1",
    "rect": [
     256,
-    190,
+    272,
     45,
     18
    ],
@@ -786,7 +1210,7 @@
    "name": "vel_depth_1_label",
    "rect": [
     158,
-    209,
+    291,
     46,
     18
    ],
@@ -810,7 +1234,7 @@
    "name": "vel_depth_1",
    "rect": [
     208,
-    209,
+    291,
     93,
     18
    ],
@@ -840,7 +1264,7 @@
    "name": "vel_offset_1_label",
    "rect": [
     158,
-    228,
+    310,
     46,
     18
    ],
@@ -864,7 +1288,7 @@
    "name": "vel_offset_1",
    "rect": [
     208,
-    228,
+    310,
     93,
     18
    ],
@@ -894,7 +1318,7 @@
    "name": "poly_1",
    "rect": [
     24,
-    252,
+    334,
     64,
     22
    ],
@@ -930,7 +1354,7 @@
    "name": "poly_1_icon",
    "rect": [
     27,
-    254,
+    336,
     22,
     18
    ],
@@ -948,7 +1372,7 @@
    "name": "mono_1",
    "rect": [
     92,
-    252,
+    334,
     64,
     22
    ],
@@ -984,7 +1408,7 @@
    "name": "mono_1_icon",
    "rect": [
     95,
-    254,
+    336,
     22,
     18
    ],
@@ -1002,7 +1426,7 @@
    "name": "prio_last_1",
    "rect": [
     162,
-    252,
+    334,
     34,
     22
    ],
@@ -1035,7 +1459,7 @@
    "name": "prio_last_1_icon",
    "rect": [
     168,
-    254,
+    336,
     22,
     18
    ],
@@ -1057,7 +1481,7 @@
    "name": "prio_top_1",
    "rect": [
     197,
-    252,
+    334,
     34,
     22
    ],
@@ -1090,7 +1514,7 @@
    "name": "prio_top_1_icon",
    "rect": [
     203,
-    254,
+    336,
     22,
     18
    ],
@@ -1112,7 +1536,7 @@
    "name": "prio_bottom_1",
    "rect": [
     232,
-    252,
+    334,
     34,
     22
    ],
@@ -1145,7 +1569,7 @@
    "name": "prio_bottom_1_icon",
    "rect": [
     238,
-    254,
+    336,
     22,
     18
    ],
@@ -1167,7 +1591,7 @@
    "name": "prio_first_1",
    "rect": [
     267,
-    252,
+    334,
     34,
     22
    ],
@@ -1200,7 +1624,7 @@
    "name": "prio_first_1_icon",
    "rect": [
     273,
-    254,
+    336,
     22,
     18
    ],
@@ -1222,7 +1646,7 @@
    "name": "ins_1",
    "rect": [
     24,
-    280,
+    362,
     136,
     18
    ],
@@ -1253,7 +1677,7 @@
    "name": "filter_1",
    "rect": [
     165,
-    280,
+    362,
     136,
     18
    ],
@@ -1279,72 +1703,11 @@
    "param": "part.filter_sw.p1"
   },
   {
-   "type": "button",
-   "name": "sustain_1",
-   "rect": [
-    24,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Sustain",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.sustain.p1",
-   "tip": "Receives the sustain pedal"
-  },
-  {
-   "type": "button",
-   "name": "porta_1",
-   "rect": [
-    165,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Portamento",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.porta.p1"
-  },
-  {
    "type": "plate",
    "name": "volume_1_label",
    "rect": [
     16,
-    324,
+    384,
     64,
     18
    ],
@@ -1366,12 +1729,12 @@
    "name": "volume_1_track",
    "rect": [
     38,
-    346,
+    404,
     20,
-    170
+    125
    ],
    "fill": {
-    "image": "faders/track_parts"
+    "image": "faders/track_short_narrow"
    }
   },
   {
@@ -1379,9 +1742,9 @@
    "name": "volume_1",
    "rect": [
     27,
-    342,
+    404,
     42,
-    178
+    125
    ],
    "image": "faders/pot_cap",
    "slider": true,
@@ -1396,7 +1759,7 @@
    "name": "volume_1_value",
    "rect": [
     16,
-    522,
+    533,
     64,
     16
    ],
@@ -1422,7 +1785,7 @@
    "name": "pan_1_label",
    "rect": [
     82,
-    324,
+    384,
     74,
     18
    ],
@@ -1444,7 +1807,7 @@
    "name": "pan_1",
    "rect": [
     97,
-    340,
+    400,
     44,
     44
    ],
@@ -1460,7 +1823,7 @@
    "name": "pan_1_value",
    "rect": [
     82,
-    384,
+    444,
     74,
     14
    ],
@@ -1486,7 +1849,7 @@
    "name": "rev_send_1_label",
    "rect": [
     156,
-    476,
+    468,
     74,
     18
    ],
@@ -1512,7 +1875,7 @@
    "name": "rev_send_1",
    "rect": [
     171,
-    492,
+    484,
     44,
     44
    ],
@@ -1532,7 +1895,7 @@
    "name": "rev_send_1_value",
    "rect": [
     156,
-    536,
+    528,
     74,
     14
    ],
@@ -1562,7 +1925,7 @@
    "name": "var_send_1_label",
    "rect": [
     230,
-    476,
+    468,
     74,
     18
    ],
@@ -1588,7 +1951,7 @@
    "name": "var_send_1",
    "rect": [
     245,
-    492,
+    484,
     44,
     44
    ],
@@ -1608,7 +1971,7 @@
    "name": "var_send_1_value",
    "rect": [
     230,
-    536,
+    528,
     74,
     14
    ],
@@ -1638,7 +2001,7 @@
    "name": "dry_1_label",
    "rect": [
     82,
-    476,
+    468,
     74,
     18
    ],
@@ -1664,7 +2027,7 @@
    "name": "dry_1",
    "rect": [
     97,
-    492,
+    484,
     44,
     44
    ],
@@ -1684,7 +2047,7 @@
    "name": "dry_1_value",
    "rect": [
     82,
-    536,
+    528,
     74,
     14
    ],
@@ -1711,138 +2074,10 @@
   },
   {
    "type": "plate",
-   "name": "vn_balance_1_label",
-   "rect": [
-    154,
-    400,
-    78,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "V/N Balance"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "vn_balance_1",
-   "rect": [
-    171,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.vn_balance.p1"
-  },
-  {
-   "type": "number",
-   "name": "vn_balance_1_value",
-   "rect": [
-    156,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.vn_balance.p1"
-  },
-  {
-   "type": "plate",
-   "name": "detune_1_label",
-   "rect": [
-    82,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Detune"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "detune_1",
-   "rect": [
-    97,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.detune.p1"
-  },
-  {
-   "type": "number",
-   "name": "detune_1_value",
-   "rect": [
-    82,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.detune.p1"
-  },
-  {
-   "type": "plate",
    "name": "pan_lfo_1_label",
    "rect": [
     156,
-    324,
+    384,
     74,
     18
    ],
@@ -1864,7 +2099,7 @@
    "name": "pan_lfo_1",
    "rect": [
     171,
-    340,
+    400,
     44,
     44
    ],
@@ -1881,7 +2116,7 @@
    "name": "pan_lfo_1_value",
    "rect": [
     156,
-    384,
+    444,
     74,
     14
    ],
@@ -1904,75 +2139,10 @@
   },
   {
    "type": "plate",
-   "name": "expr_1_label",
-   "rect": [
-    230,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Exp Low"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "expr_1",
-   "rect": [
-    245,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.expr_low.p1",
-   "tip": "Expression low limit"
-  },
-  {
-   "type": "number",
-   "name": "expr_1_value",
-   "rect": [
-    230,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.expr_low.p1"
-  },
-  {
-   "type": "plate",
    "name": "pan_scale_1_label",
    "rect": [
     230,
-    324,
+    384,
     74,
     18
    ],
@@ -1994,7 +2164,7 @@
    "name": "pan_scale_1",
    "rect": [
     245,
-    340,
+    400,
     44,
     44
    ],
@@ -2011,7 +2181,7 @@
    "name": "pan_scale_1_value",
    "rect": [
     230,
-    384,
+    444,
     74,
     14
    ],
@@ -2037,9 +2207,9 @@
    "name": "part_2_frame",
    "rect": [
     319,
-    36,
+    118,
     297,
-    520
+    438
    ],
    "layer": 0,
    "fill": {
@@ -2079,7 +2249,7 @@
    "name": "part_2_tab",
    "rect": [
     319,
-    16,
+    98,
     108,
     20
    ],
@@ -2093,7 +2263,7 @@
    "name": "part_2_select",
    "rect": [
     341,
-    17,
+    99,
     67,
     18
    ],
@@ -2150,7 +2320,7 @@
    "name": "part_2_level",
    "rect": [
     402,
-    20,
+    102,
     3,
     12
    ],
@@ -2166,7 +2336,7 @@
    "name": "voice_2_label",
    "rect": [
     329,
-    46,
+    128,
     52,
     18
    ],
@@ -2190,7 +2360,7 @@
    "name": "voice_2",
    "rect": [
     385,
-    46,
+    128,
     221,
     18
    ],
@@ -2229,7 +2399,7 @@
    "name": "rcv_2_label",
    "rect": [
     329,
-    70,
+    152,
     52,
     18
    ],
@@ -2253,7 +2423,7 @@
    "name": "rcv_2",
    "rect": [
     385,
-    70,
+    152,
     64,
     18
    ],
@@ -2360,7 +2530,7 @@
    "name": "rcv_max_2_label",
    "rect": [
     453,
-    70,
+    152,
     26,
     18
    ],
@@ -2384,7 +2554,7 @@
    "name": "rcv_max_2",
    "rect": [
     483,
-    70,
+    152,
     64,
     18
    ],
@@ -2487,7 +2657,7 @@
    "name": "keys_2",
    "rect": [
     329,
-    94,
+    176,
     277,
     50
    ],
@@ -2509,7 +2679,7 @@
    "name": "shift_2_label",
    "rect": [
     329,
-    94,
+    176,
     74,
     16
    ],
@@ -2530,7 +2700,7 @@
    "name": "note_low_2_label",
    "rect": [
     329,
-    148,
+    230,
     52,
     18
    ],
@@ -2554,7 +2724,7 @@
    "name": "note_low_2",
    "rect": [
     385,
-    148,
+    230,
     50,
     18
    ],
@@ -2584,7 +2754,7 @@
    "name": "note_high_2",
    "rect": [
     439,
-    148,
+    230,
     50,
     18
    ],
@@ -2614,7 +2784,7 @@
    "name": "reserve_2_label",
    "rect": [
     505,
-    148,
+    230,
     60,
     18
    ],
@@ -2638,7 +2808,7 @@
    "name": "reserve_2",
    "rect": [
     569,
-    148,
+    230,
     37,
     18
    ],
@@ -2668,7 +2838,7 @@
    "name": "vel_title_2",
    "rect": [
     329,
-    170,
+    252,
     64,
     16
    ],
@@ -2689,7 +2859,7 @@
    "name": "vel_rule_2",
    "rect": [
     393,
-    180,
+    262,
     213,
     1
    ],
@@ -2702,7 +2872,7 @@
    "name": "velocity_2",
    "rect": [
     329,
-    190,
+    272,
     128,
     56
    ],
@@ -2730,7 +2900,7 @@
    "name": "vel_range_2_label",
    "rect": [
     463,
-    190,
+    272,
     46,
     18
    ],
@@ -2754,7 +2924,7 @@
    "name": "vel_low_2",
    "rect": [
     513,
-    190,
+    272,
     45,
     18
    ],
@@ -2784,7 +2954,7 @@
    "name": "vel_high_2",
    "rect": [
     561,
-    190,
+    272,
     45,
     18
    ],
@@ -2814,7 +2984,7 @@
    "name": "vel_depth_2_label",
    "rect": [
     463,
-    209,
+    291,
     46,
     18
    ],
@@ -2838,7 +3008,7 @@
    "name": "vel_depth_2",
    "rect": [
     513,
-    209,
+    291,
     93,
     18
    ],
@@ -2868,7 +3038,7 @@
    "name": "vel_offset_2_label",
    "rect": [
     463,
-    228,
+    310,
     46,
     18
    ],
@@ -2892,7 +3062,7 @@
    "name": "vel_offset_2",
    "rect": [
     513,
-    228,
+    310,
     93,
     18
    ],
@@ -2922,7 +3092,7 @@
    "name": "poly_2",
    "rect": [
     329,
-    252,
+    334,
     64,
     22
    ],
@@ -2958,7 +3128,7 @@
    "name": "poly_2_icon",
    "rect": [
     332,
-    254,
+    336,
     22,
     18
    ],
@@ -2976,7 +3146,7 @@
    "name": "mono_2",
    "rect": [
     397,
-    252,
+    334,
     64,
     22
    ],
@@ -3012,7 +3182,7 @@
    "name": "mono_2_icon",
    "rect": [
     400,
-    254,
+    336,
     22,
     18
    ],
@@ -3030,7 +3200,7 @@
    "name": "prio_last_2",
    "rect": [
     467,
-    252,
+    334,
     34,
     22
    ],
@@ -3063,7 +3233,7 @@
    "name": "prio_last_2_icon",
    "rect": [
     473,
-    254,
+    336,
     22,
     18
    ],
@@ -3085,7 +3255,7 @@
    "name": "prio_top_2",
    "rect": [
     502,
-    252,
+    334,
     34,
     22
    ],
@@ -3118,7 +3288,7 @@
    "name": "prio_top_2_icon",
    "rect": [
     508,
-    254,
+    336,
     22,
     18
    ],
@@ -3140,7 +3310,7 @@
    "name": "prio_bottom_2",
    "rect": [
     537,
-    252,
+    334,
     34,
     22
    ],
@@ -3173,7 +3343,7 @@
    "name": "prio_bottom_2_icon",
    "rect": [
     543,
-    254,
+    336,
     22,
     18
    ],
@@ -3195,7 +3365,7 @@
    "name": "prio_first_2",
    "rect": [
     572,
-    252,
+    334,
     34,
     22
    ],
@@ -3228,7 +3398,7 @@
    "name": "prio_first_2_icon",
    "rect": [
     578,
-    254,
+    336,
     22,
     18
    ],
@@ -3250,7 +3420,7 @@
    "name": "ins_2",
    "rect": [
     329,
-    280,
+    362,
     136,
     18
    ],
@@ -3281,7 +3451,7 @@
    "name": "filter_2",
    "rect": [
     470,
-    280,
+    362,
     136,
     18
    ],
@@ -3307,72 +3477,11 @@
    "param": "part.filter_sw.p2"
   },
   {
-   "type": "button",
-   "name": "sustain_2",
-   "rect": [
-    329,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Sustain",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.sustain.p2",
-   "tip": "Receives the sustain pedal"
-  },
-  {
-   "type": "button",
-   "name": "porta_2",
-   "rect": [
-    470,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Portamento",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.porta.p2"
-  },
-  {
    "type": "plate",
    "name": "volume_2_label",
    "rect": [
     321,
-    324,
+    384,
     64,
     18
    ],
@@ -3394,12 +3503,12 @@
    "name": "volume_2_track",
    "rect": [
     343,
-    346,
+    404,
     20,
-    170
+    125
    ],
    "fill": {
-    "image": "faders/track_parts"
+    "image": "faders/track_short_narrow"
    }
   },
   {
@@ -3407,9 +3516,9 @@
    "name": "volume_2",
    "rect": [
     332,
-    342,
+    404,
     42,
-    178
+    125
    ],
    "image": "faders/pot_cap",
    "slider": true,
@@ -3424,7 +3533,7 @@
    "name": "volume_2_value",
    "rect": [
     321,
-    522,
+    533,
     64,
     16
    ],
@@ -3450,7 +3559,7 @@
    "name": "pan_2_label",
    "rect": [
     387,
-    324,
+    384,
     74,
     18
    ],
@@ -3472,7 +3581,7 @@
    "name": "pan_2",
    "rect": [
     402,
-    340,
+    400,
     44,
     44
    ],
@@ -3488,7 +3597,7 @@
    "name": "pan_2_value",
    "rect": [
     387,
-    384,
+    444,
     74,
     14
    ],
@@ -3514,7 +3623,7 @@
    "name": "rev_send_2_label",
    "rect": [
     461,
-    476,
+    468,
     74,
     18
    ],
@@ -3540,7 +3649,7 @@
    "name": "rev_send_2",
    "rect": [
     476,
-    492,
+    484,
     44,
     44
    ],
@@ -3560,7 +3669,7 @@
    "name": "rev_send_2_value",
    "rect": [
     461,
-    536,
+    528,
     74,
     14
    ],
@@ -3590,7 +3699,7 @@
    "name": "var_send_2_label",
    "rect": [
     535,
-    476,
+    468,
     74,
     18
    ],
@@ -3616,7 +3725,7 @@
    "name": "var_send_2",
    "rect": [
     550,
-    492,
+    484,
     44,
     44
    ],
@@ -3636,7 +3745,7 @@
    "name": "var_send_2_value",
    "rect": [
     535,
-    536,
+    528,
     74,
     14
    ],
@@ -3666,7 +3775,7 @@
    "name": "dry_2_label",
    "rect": [
     387,
-    476,
+    468,
     74,
     18
    ],
@@ -3692,7 +3801,7 @@
    "name": "dry_2",
    "rect": [
     402,
-    492,
+    484,
     44,
     44
    ],
@@ -3712,7 +3821,7 @@
    "name": "dry_2_value",
    "rect": [
     387,
-    536,
+    528,
     74,
     14
    ],
@@ -3739,138 +3848,10 @@
   },
   {
    "type": "plate",
-   "name": "vn_balance_2_label",
-   "rect": [
-    459,
-    400,
-    78,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "V/N Balance"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "vn_balance_2",
-   "rect": [
-    476,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.vn_balance.p2"
-  },
-  {
-   "type": "number",
-   "name": "vn_balance_2_value",
-   "rect": [
-    461,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.vn_balance.p2"
-  },
-  {
-   "type": "plate",
-   "name": "detune_2_label",
-   "rect": [
-    387,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Detune"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "detune_2",
-   "rect": [
-    402,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.detune.p2"
-  },
-  {
-   "type": "number",
-   "name": "detune_2_value",
-   "rect": [
-    387,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.detune.p2"
-  },
-  {
-   "type": "plate",
    "name": "pan_lfo_2_label",
    "rect": [
     461,
-    324,
+    384,
     74,
     18
    ],
@@ -3892,7 +3873,7 @@
    "name": "pan_lfo_2",
    "rect": [
     476,
-    340,
+    400,
     44,
     44
    ],
@@ -3909,7 +3890,7 @@
    "name": "pan_lfo_2_value",
    "rect": [
     461,
-    384,
+    444,
     74,
     14
    ],
@@ -3932,75 +3913,10 @@
   },
   {
    "type": "plate",
-   "name": "expr_2_label",
-   "rect": [
-    535,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Exp Low"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "expr_2",
-   "rect": [
-    550,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.expr_low.p2",
-   "tip": "Expression low limit"
-  },
-  {
-   "type": "number",
-   "name": "expr_2_value",
-   "rect": [
-    535,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.expr_low.p2"
-  },
-  {
-   "type": "plate",
    "name": "pan_scale_2_label",
    "rect": [
     535,
-    324,
+    384,
     74,
     18
    ],
@@ -4022,7 +3938,7 @@
    "name": "pan_scale_2",
    "rect": [
     550,
-    340,
+    400,
     44,
     44
    ],
@@ -4039,7 +3955,7 @@
    "name": "pan_scale_2_value",
    "rect": [
     535,
-    384,
+    444,
     74,
     14
    ],
@@ -4065,9 +3981,9 @@
    "name": "part_3_frame",
    "rect": [
     624,
-    36,
+    118,
     297,
-    520
+    438
    ],
    "layer": 0,
    "fill": {
@@ -4107,7 +4023,7 @@
    "name": "part_3_tab",
    "rect": [
     624,
-    16,
+    98,
     108,
     20
    ],
@@ -4121,7 +4037,7 @@
    "name": "part_3_select",
    "rect": [
     646,
-    17,
+    99,
     67,
     18
    ],
@@ -4178,7 +4094,7 @@
    "name": "part_3_level",
    "rect": [
     707,
-    20,
+    102,
     3,
     12
    ],
@@ -4194,7 +4110,7 @@
    "name": "voice_3_label",
    "rect": [
     634,
-    46,
+    128,
     52,
     18
    ],
@@ -4218,7 +4134,7 @@
    "name": "voice_3",
    "rect": [
     690,
-    46,
+    128,
     221,
     18
    ],
@@ -4257,7 +4173,7 @@
    "name": "rcv_3_label",
    "rect": [
     634,
-    70,
+    152,
     52,
     18
    ],
@@ -4281,7 +4197,7 @@
    "name": "rcv_3",
    "rect": [
     690,
-    70,
+    152,
     64,
     18
    ],
@@ -4388,7 +4304,7 @@
    "name": "keys_3",
    "rect": [
     634,
-    94,
+    176,
     277,
     50
    ],
@@ -4410,7 +4326,7 @@
    "name": "shift_3_label",
    "rect": [
     634,
-    94,
+    176,
     74,
     16
    ],
@@ -4431,7 +4347,7 @@
    "name": "note_low_3_label",
    "rect": [
     634,
-    148,
+    230,
     52,
     18
    ],
@@ -4455,7 +4371,7 @@
    "name": "note_low_3",
    "rect": [
     690,
-    148,
+    230,
     50,
     18
    ],
@@ -4485,7 +4401,7 @@
    "name": "note_high_3",
    "rect": [
     744,
-    148,
+    230,
     50,
     18
    ],
@@ -4515,7 +4431,7 @@
    "name": "reserve_3_label",
    "rect": [
     810,
-    148,
+    230,
     60,
     18
    ],
@@ -4539,7 +4455,7 @@
    "name": "reserve_3",
    "rect": [
     874,
-    148,
+    230,
     37,
     18
    ],
@@ -4569,7 +4485,7 @@
    "name": "vel_title_3",
    "rect": [
     634,
-    170,
+    252,
     64,
     16
    ],
@@ -4590,7 +4506,7 @@
    "name": "vel_rule_3",
    "rect": [
     698,
-    180,
+    262,
     213,
     1
    ],
@@ -4603,7 +4519,7 @@
    "name": "velocity_3",
    "rect": [
     634,
-    190,
+    272,
     128,
     56
    ],
@@ -4631,7 +4547,7 @@
    "name": "vel_range_3_label",
    "rect": [
     768,
-    190,
+    272,
     46,
     18
    ],
@@ -4655,7 +4571,7 @@
    "name": "vel_low_3",
    "rect": [
     818,
-    190,
+    272,
     45,
     18
    ],
@@ -4685,7 +4601,7 @@
    "name": "vel_high_3",
    "rect": [
     866,
-    190,
+    272,
     45,
     18
    ],
@@ -4715,7 +4631,7 @@
    "name": "vel_depth_3_label",
    "rect": [
     768,
-    209,
+    291,
     46,
     18
    ],
@@ -4739,7 +4655,7 @@
    "name": "vel_depth_3",
    "rect": [
     818,
-    209,
+    291,
     93,
     18
    ],
@@ -4769,7 +4685,7 @@
    "name": "vel_offset_3_label",
    "rect": [
     768,
-    228,
+    310,
     46,
     18
    ],
@@ -4793,7 +4709,7 @@
    "name": "vel_offset_3",
    "rect": [
     818,
-    228,
+    310,
     93,
     18
    ],
@@ -4823,7 +4739,7 @@
    "name": "poly_3",
    "rect": [
     634,
-    252,
+    334,
     64,
     22
    ],
@@ -4859,7 +4775,7 @@
    "name": "poly_3_icon",
    "rect": [
     637,
-    254,
+    336,
     22,
     18
    ],
@@ -4877,7 +4793,7 @@
    "name": "mono_3",
    "rect": [
     702,
-    252,
+    334,
     64,
     22
    ],
@@ -4913,7 +4829,7 @@
    "name": "mono_3_icon",
    "rect": [
     705,
-    254,
+    336,
     22,
     18
    ],
@@ -4931,7 +4847,7 @@
    "name": "prio_last_3",
    "rect": [
     772,
-    252,
+    334,
     34,
     22
    ],
@@ -4964,7 +4880,7 @@
    "name": "prio_last_3_icon",
    "rect": [
     778,
-    254,
+    336,
     22,
     18
    ],
@@ -4986,7 +4902,7 @@
    "name": "prio_top_3",
    "rect": [
     807,
-    252,
+    334,
     34,
     22
    ],
@@ -5019,7 +4935,7 @@
    "name": "prio_top_3_icon",
    "rect": [
     813,
-    254,
+    336,
     22,
     18
    ],
@@ -5041,7 +4957,7 @@
    "name": "prio_bottom_3",
    "rect": [
     842,
-    252,
+    334,
     34,
     22
    ],
@@ -5074,7 +4990,7 @@
    "name": "prio_bottom_3_icon",
    "rect": [
     848,
-    254,
+    336,
     22,
     18
    ],
@@ -5096,7 +5012,7 @@
    "name": "prio_first_3",
    "rect": [
     877,
-    252,
+    334,
     34,
     22
    ],
@@ -5129,7 +5045,7 @@
    "name": "prio_first_3_icon",
    "rect": [
     883,
-    254,
+    336,
     22,
     18
    ],
@@ -5151,7 +5067,7 @@
    "name": "ins_3",
    "rect": [
     634,
-    280,
+    362,
     136,
     18
    ],
@@ -5182,7 +5098,7 @@
    "name": "filter_3",
    "rect": [
     775,
-    280,
+    362,
     136,
     18
    ],
@@ -5208,72 +5124,11 @@
    "param": "part.filter_sw.p3"
   },
   {
-   "type": "button",
-   "name": "sustain_3",
-   "rect": [
-    634,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Sustain",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.sustain.p3",
-   "tip": "Receives the sustain pedal"
-  },
-  {
-   "type": "button",
-   "name": "porta_3",
-   "rect": [
-    775,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Portamento",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.porta.p3"
-  },
-  {
    "type": "plate",
    "name": "volume_3_label",
    "rect": [
     626,
-    324,
+    384,
     64,
     18
    ],
@@ -5295,12 +5150,12 @@
    "name": "volume_3_track",
    "rect": [
     648,
-    346,
+    404,
     20,
-    170
+    125
    ],
    "fill": {
-    "image": "faders/track_parts"
+    "image": "faders/track_short_narrow"
    }
   },
   {
@@ -5308,9 +5163,9 @@
    "name": "volume_3",
    "rect": [
     637,
-    342,
+    404,
     42,
-    178
+    125
    ],
    "image": "faders/pot_cap",
    "slider": true,
@@ -5325,7 +5180,7 @@
    "name": "volume_3_value",
    "rect": [
     626,
-    522,
+    533,
     64,
     16
    ],
@@ -5351,7 +5206,7 @@
    "name": "pan_3_label",
    "rect": [
     692,
-    324,
+    384,
     74,
     18
    ],
@@ -5373,7 +5228,7 @@
    "name": "pan_3",
    "rect": [
     707,
-    340,
+    400,
     44,
     44
    ],
@@ -5389,7 +5244,7 @@
    "name": "pan_3_value",
    "rect": [
     692,
-    384,
+    444,
     74,
     14
    ],
@@ -5415,7 +5270,7 @@
    "name": "rev_send_3_label",
    "rect": [
     766,
-    476,
+    468,
     74,
     18
    ],
@@ -5441,7 +5296,7 @@
    "name": "rev_send_3",
    "rect": [
     781,
-    492,
+    484,
     44,
     44
    ],
@@ -5461,7 +5316,7 @@
    "name": "rev_send_3_value",
    "rect": [
     766,
-    536,
+    528,
     74,
     14
    ],
@@ -5491,7 +5346,7 @@
    "name": "var_send_3_label",
    "rect": [
     840,
-    476,
+    468,
     74,
     18
    ],
@@ -5517,7 +5372,7 @@
    "name": "var_send_3",
    "rect": [
     855,
-    492,
+    484,
     44,
     44
    ],
@@ -5537,7 +5392,7 @@
    "name": "var_send_3_value",
    "rect": [
     840,
-    536,
+    528,
     74,
     14
    ],
@@ -5567,7 +5422,7 @@
    "name": "dry_3_label",
    "rect": [
     692,
-    476,
+    468,
     74,
     18
    ],
@@ -5593,7 +5448,7 @@
    "name": "dry_3",
    "rect": [
     707,
-    492,
+    484,
     44,
     44
    ],
@@ -5613,7 +5468,7 @@
    "name": "dry_3_value",
    "rect": [
     692,
-    536,
+    528,
     74,
     14
    ],
@@ -5640,138 +5495,10 @@
   },
   {
    "type": "plate",
-   "name": "vn_balance_3_label",
-   "rect": [
-    764,
-    400,
-    78,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "V/N Balance"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "vn_balance_3",
-   "rect": [
-    781,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.vn_balance.p3"
-  },
-  {
-   "type": "number",
-   "name": "vn_balance_3_value",
-   "rect": [
-    766,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.vn_balance.p3"
-  },
-  {
-   "type": "plate",
-   "name": "detune_3_label",
-   "rect": [
-    692,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Detune"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "detune_3",
-   "rect": [
-    707,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.detune.p3"
-  },
-  {
-   "type": "number",
-   "name": "detune_3_value",
-   "rect": [
-    692,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.detune.p3"
-  },
-  {
-   "type": "plate",
    "name": "pan_lfo_3_label",
    "rect": [
     766,
-    324,
+    384,
     74,
     18
    ],
@@ -5793,7 +5520,7 @@
    "name": "pan_lfo_3",
    "rect": [
     781,
-    340,
+    400,
     44,
     44
    ],
@@ -5810,7 +5537,7 @@
    "name": "pan_lfo_3_value",
    "rect": [
     766,
-    384,
+    444,
     74,
     14
    ],
@@ -5833,75 +5560,10 @@
   },
   {
    "type": "plate",
-   "name": "expr_3_label",
-   "rect": [
-    840,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Exp Low"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "expr_3",
-   "rect": [
-    855,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.expr_low.p3",
-   "tip": "Expression low limit"
-  },
-  {
-   "type": "number",
-   "name": "expr_3_value",
-   "rect": [
-    840,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.expr_low.p3"
-  },
-  {
-   "type": "plate",
    "name": "pan_scale_3_label",
    "rect": [
     840,
-    324,
+    384,
     74,
     18
    ],
@@ -5923,7 +5585,7 @@
    "name": "pan_scale_3",
    "rect": [
     855,
-    340,
+    400,
     44,
     44
    ],
@@ -5940,7 +5602,7 @@
    "name": "pan_scale_3_value",
    "rect": [
     840,
-    384,
+    444,
     74,
     14
    ],
@@ -5966,9 +5628,9 @@
    "name": "part_4_frame",
    "rect": [
     929,
-    36,
+    118,
     297,
-    520
+    438
    ],
    "layer": 0,
    "fill": {
@@ -6008,7 +5670,7 @@
    "name": "part_4_tab",
    "rect": [
     929,
-    16,
+    98,
     108,
     20
    ],
@@ -6022,7 +5684,7 @@
    "name": "part_4_select",
    "rect": [
     951,
-    17,
+    99,
     67,
     18
    ],
@@ -6079,7 +5741,7 @@
    "name": "part_4_level",
    "rect": [
     1012,
-    20,
+    102,
     3,
     12
    ],
@@ -6095,7 +5757,7 @@
    "name": "voice_4_label",
    "rect": [
     939,
-    46,
+    128,
     52,
     18
    ],
@@ -6119,7 +5781,7 @@
    "name": "voice_4",
    "rect": [
     995,
-    46,
+    128,
     221,
     18
    ],
@@ -6158,7 +5820,7 @@
    "name": "rcv_4_label",
    "rect": [
     939,
-    70,
+    152,
     52,
     18
    ],
@@ -6182,7 +5844,7 @@
    "name": "rcv_4",
    "rect": [
     995,
-    70,
+    152,
     64,
     18
    ],
@@ -6289,7 +5951,7 @@
    "name": "keys_4",
    "rect": [
     939,
-    94,
+    176,
     277,
     50
    ],
@@ -6311,7 +5973,7 @@
    "name": "shift_4_label",
    "rect": [
     939,
-    94,
+    176,
     74,
     16
    ],
@@ -6332,7 +5994,7 @@
    "name": "note_low_4_label",
    "rect": [
     939,
-    148,
+    230,
     52,
     18
    ],
@@ -6356,7 +6018,7 @@
    "name": "note_low_4",
    "rect": [
     995,
-    148,
+    230,
     50,
     18
    ],
@@ -6386,7 +6048,7 @@
    "name": "note_high_4",
    "rect": [
     1049,
-    148,
+    230,
     50,
     18
    ],
@@ -6416,7 +6078,7 @@
    "name": "reserve_4_label",
    "rect": [
     1115,
-    148,
+    230,
     60,
     18
    ],
@@ -6440,7 +6102,7 @@
    "name": "reserve_4",
    "rect": [
     1179,
-    148,
+    230,
     37,
     18
    ],
@@ -6470,7 +6132,7 @@
    "name": "vel_title_4",
    "rect": [
     939,
-    170,
+    252,
     64,
     16
    ],
@@ -6491,7 +6153,7 @@
    "name": "vel_rule_4",
    "rect": [
     1003,
-    180,
+    262,
     213,
     1
    ],
@@ -6504,7 +6166,7 @@
    "name": "velocity_4",
    "rect": [
     939,
-    190,
+    272,
     128,
     56
    ],
@@ -6532,7 +6194,7 @@
    "name": "vel_range_4_label",
    "rect": [
     1073,
-    190,
+    272,
     46,
     18
    ],
@@ -6556,7 +6218,7 @@
    "name": "vel_low_4",
    "rect": [
     1123,
-    190,
+    272,
     45,
     18
    ],
@@ -6586,7 +6248,7 @@
    "name": "vel_high_4",
    "rect": [
     1171,
-    190,
+    272,
     45,
     18
    ],
@@ -6616,7 +6278,7 @@
    "name": "vel_depth_4_label",
    "rect": [
     1073,
-    209,
+    291,
     46,
     18
    ],
@@ -6640,7 +6302,7 @@
    "name": "vel_depth_4",
    "rect": [
     1123,
-    209,
+    291,
     93,
     18
    ],
@@ -6670,7 +6332,7 @@
    "name": "vel_offset_4_label",
    "rect": [
     1073,
-    228,
+    310,
     46,
     18
    ],
@@ -6694,7 +6356,7 @@
    "name": "vel_offset_4",
    "rect": [
     1123,
-    228,
+    310,
     93,
     18
    ],
@@ -6724,7 +6386,7 @@
    "name": "poly_4",
    "rect": [
     939,
-    252,
+    334,
     64,
     22
    ],
@@ -6760,7 +6422,7 @@
    "name": "poly_4_icon",
    "rect": [
     942,
-    254,
+    336,
     22,
     18
    ],
@@ -6778,7 +6440,7 @@
    "name": "mono_4",
    "rect": [
     1007,
-    252,
+    334,
     64,
     22
    ],
@@ -6814,7 +6476,7 @@
    "name": "mono_4_icon",
    "rect": [
     1010,
-    254,
+    336,
     22,
     18
    ],
@@ -6832,7 +6494,7 @@
    "name": "prio_last_4",
    "rect": [
     1077,
-    252,
+    334,
     34,
     22
    ],
@@ -6865,7 +6527,7 @@
    "name": "prio_last_4_icon",
    "rect": [
     1083,
-    254,
+    336,
     22,
     18
    ],
@@ -6887,7 +6549,7 @@
    "name": "prio_top_4",
    "rect": [
     1112,
-    252,
+    334,
     34,
     22
    ],
@@ -6920,7 +6582,7 @@
    "name": "prio_top_4_icon",
    "rect": [
     1118,
-    254,
+    336,
     22,
     18
    ],
@@ -6942,7 +6604,7 @@
    "name": "prio_bottom_4",
    "rect": [
     1147,
-    252,
+    334,
     34,
     22
    ],
@@ -6975,7 +6637,7 @@
    "name": "prio_bottom_4_icon",
    "rect": [
     1153,
-    254,
+    336,
     22,
     18
    ],
@@ -6997,7 +6659,7 @@
    "name": "prio_first_4",
    "rect": [
     1182,
-    252,
+    334,
     34,
     22
    ],
@@ -7030,7 +6692,7 @@
    "name": "prio_first_4_icon",
    "rect": [
     1188,
-    254,
+    336,
     22,
     18
    ],
@@ -7052,7 +6714,7 @@
    "name": "ins_4",
    "rect": [
     939,
-    280,
+    362,
     136,
     18
    ],
@@ -7083,7 +6745,7 @@
    "name": "filter_4",
    "rect": [
     1080,
-    280,
+    362,
     136,
     18
    ],
@@ -7109,72 +6771,11 @@
    "param": "part.filter_sw.p4"
   },
   {
-   "type": "button",
-   "name": "sustain_4",
-   "rect": [
-    939,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Sustain",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.sustain.p4",
-   "tip": "Receives the sustain pedal"
-  },
-  {
-   "type": "button",
-   "name": "porta_4",
-   "rect": [
-    1080,
-    302,
-    136,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "Portamento",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.porta.p4"
-  },
-  {
    "type": "plate",
    "name": "volume_4_label",
    "rect": [
     931,
-    324,
+    384,
     64,
     18
    ],
@@ -7196,12 +6797,12 @@
    "name": "volume_4_track",
    "rect": [
     953,
-    346,
+    404,
     20,
-    170
+    125
    ],
    "fill": {
-    "image": "faders/track_parts"
+    "image": "faders/track_short_narrow"
    }
   },
   {
@@ -7209,9 +6810,9 @@
    "name": "volume_4",
    "rect": [
     942,
-    342,
+    404,
     42,
-    178
+    125
    ],
    "image": "faders/pot_cap",
    "slider": true,
@@ -7226,7 +6827,7 @@
    "name": "volume_4_value",
    "rect": [
     931,
-    522,
+    533,
     64,
     16
    ],
@@ -7252,7 +6853,7 @@
    "name": "pan_4_label",
    "rect": [
     997,
-    324,
+    384,
     74,
     18
    ],
@@ -7274,7 +6875,7 @@
    "name": "pan_4",
    "rect": [
     1012,
-    340,
+    400,
     44,
     44
    ],
@@ -7290,7 +6891,7 @@
    "name": "pan_4_value",
    "rect": [
     997,
-    384,
+    444,
     74,
     14
    ],
@@ -7316,7 +6917,7 @@
    "name": "rev_send_4_label",
    "rect": [
     1071,
-    476,
+    468,
     74,
     18
    ],
@@ -7342,7 +6943,7 @@
    "name": "rev_send_4",
    "rect": [
     1086,
-    492,
+    484,
     44,
     44
    ],
@@ -7362,7 +6963,7 @@
    "name": "rev_send_4_value",
    "rect": [
     1071,
-    536,
+    528,
     74,
     14
    ],
@@ -7392,7 +6993,7 @@
    "name": "var_send_4_label",
    "rect": [
     1145,
-    476,
+    468,
     74,
     18
    ],
@@ -7418,7 +7019,7 @@
    "name": "var_send_4",
    "rect": [
     1160,
-    492,
+    484,
     44,
     44
    ],
@@ -7438,7 +7039,7 @@
    "name": "var_send_4_value",
    "rect": [
     1145,
-    536,
+    528,
     74,
     14
    ],
@@ -7468,7 +7069,7 @@
    "name": "dry_4_label",
    "rect": [
     997,
-    476,
+    468,
     74,
     18
    ],
@@ -7494,7 +7095,7 @@
    "name": "dry_4",
    "rect": [
     1012,
-    492,
+    484,
     44,
     44
    ],
@@ -7514,7 +7115,7 @@
    "name": "dry_4_value",
    "rect": [
     997,
-    536,
+    528,
     74,
     14
    ],
@@ -7541,138 +7142,10 @@
   },
   {
    "type": "plate",
-   "name": "vn_balance_4_label",
-   "rect": [
-    1069,
-    400,
-    78,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "V/N Balance"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "vn_balance_4",
-   "rect": [
-    1086,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.vn_balance.p4"
-  },
-  {
-   "type": "number",
-   "name": "vn_balance_4_value",
-   "rect": [
-    1071,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.vn_balance.p4"
-  },
-  {
-   "type": "plate",
-   "name": "detune_4_label",
-   "rect": [
-    997,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Detune"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "detune_4",
-   "rect": [
-    1012,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.detune.p4"
-  },
-  {
-   "type": "number",
-   "name": "detune_4_value",
-   "rect": [
-    997,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.detune.p4"
-  },
-  {
-   "type": "plate",
    "name": "pan_lfo_4_label",
    "rect": [
     1071,
-    324,
+    384,
     74,
     18
    ],
@@ -7694,7 +7167,7 @@
    "name": "pan_lfo_4",
    "rect": [
     1086,
-    340,
+    400,
     44,
     44
    ],
@@ -7711,7 +7184,7 @@
    "name": "pan_lfo_4_value",
    "rect": [
     1071,
-    384,
+    444,
     74,
     14
    ],
@@ -7734,75 +7207,10 @@
   },
   {
    "type": "plate",
-   "name": "expr_4_label",
-   "rect": [
-    1145,
-    400,
-    74,
-    18
-   ],
-   "layer": 1,
-   "text": {
-    "font": "caption_grey_12",
-    "align": "center",
-    "text": "Exp Low"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "expr_4",
-   "rect": [
-    1160,
-    416,
-    44,
-    44
-   ],
-   "image": "knobs/rotary_small",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.expr_low.p4",
-   "tip": "Expression low limit"
-  },
-  {
-   "type": "number",
-   "name": "expr_4_value",
-   "rect": [
-    1145,
-    460,
-    74,
-    14
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.expr_low.p4"
-  },
-  {
-   "type": "plate",
    "name": "pan_scale_4_label",
    "rect": [
     1145,
-    324,
+    384,
     74,
     18
    ],
@@ -7824,7 +7232,7 @@
    "name": "pan_scale_4",
    "rect": [
     1160,
-    340,
+    400,
     44,
     44
    ],
@@ -7841,7 +7249,7 @@
    "name": "pan_scale_4_value",
    "rect": [
     1145,
-    384,
+    444,
     74,
     14
    ],

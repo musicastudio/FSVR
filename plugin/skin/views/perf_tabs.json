@@ -1,0 +1,92 @@
+{
+ "size": [
+  1235,
+  38
+ ],
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "header_bar",
+   "rect": [
+    5,
+    0,
+    1225,
+    38
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "library/toolbar_bar"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_parts",
+   "rect": [
+    16,
+    8,
+    110,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Parts",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "The performance's own settings and its four parts",
+   "action": {
+    "goto": "page_parts",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_controllers",
+   "rect": [
+    126,
+    8,
+    120,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Controllers",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "The performance's controller sets: what each knob, wheel and pedal moves",
+   "action": {
+    "goto": "page_controllers",
+    "stack": "pages"
+   }
+  }
+ ]
+}

@@ -17,16 +17,16 @@ OLD_W = 1422                     # the old window's width: the top bar's right-h
 TAB_Y, TAB_H, TAB_W, TAB_SLANT, TAB_GAP, TAB_X = 138, 34, 150, 0, 4, 8
 TABS = [   # name, caption, the page it shows
     ('browser', 'Browser', 'page_library'),
-    ('performance', 'Performance', 'page_master'),
-    ('parts', 'Parts', 'page_parts'),
-    ('quick', 'Quick Control', 'page_quick'),
-    ('operators', 'Operators', 'page_operator'),   # and the six other expert pages, its sub-tabs
+    ('performance', 'Performance', 'page_parts'),   # the performance's own settings and its four parts
+    ('part', 'Part 1', 'page_quick'),               # the part the pages edit, named by its number
+    ('voice', 'Voice', 'page_operator'),            # and the six other expert pages, its sub-tabs
     ('fseq', 'Fseq', 'page_fseq'),
     ('effects', 'Effects', 'page_fx'),
+    ('system', 'System', 'page_master'),
     ('options', 'Options', 'page_options'),
 ]
 CONTENT = (8, TAB_Y + TAB_H, 1235, 566)          # the pages embed, and the well around it
-SUBTABS = 30                                      # the Operators tab's sub-tabs over its pages
+SUBTABS = 30                                      # the Voice tab's sub-tabs over its pages
 OPCOL = (1251, TAB_Y, W - 8 - 1251, CONTENT[1] + CONTENT[3] - TAB_Y)   # the operator panel and the expert pages
 KEYWELL = (8, CONTENT[1] + CONTENT[3] + 6, W - 16, H - 4 - (CONTENT[1] + CONTENT[3] + 6))
 WHEEL_Y, WHEEL_H = KEYWELL[1] + DEPTH + 2, 26     # the pitch and mod wheels, lying across the strip over the keys

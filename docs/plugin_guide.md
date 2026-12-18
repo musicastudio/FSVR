@@ -46,11 +46,11 @@ The header is the unit's front panel: the Master Volume, the LCD, a pod of Save,
 - **Editor** and **Keys** hide the editor pages and the keyboard, and the window shrinks to what is left.
 - **The keyboard** along the bottom has 85 keys, C1 to C8, with the pitch and mod wheels standing at its left: drag up to raise them, and the pitch wheel springs back when you let go. Options > More Keys, move Mod/Pitch to top makes it 88 keys, A0 to C8, with the wheels lying on their sides above it, dragged right.
 
-The tabs across the top open the pages: Browser, Performance, Parts, Quick Control, Operators, Fseq, Effects and Options. The Operators tab holds the expert pages as sub-tabs along its top: Operators (all eight operators at once), Operator (one operator's every setting), Filter, Pitch, Envelopes (all eight at once), Key Scaling and Modulation (controller sets, LFOs, the Formant and FM routes). The operator column on the right is the operator panel: 1 to 8 pick an operator, V and N its voiced or unvoiced (noise generator) half, and it shows the operator's waveform as the engine makes it with its first 16 harmonics under it, under a header bar that names the spectral form and opens the forms, then its most used settings, its frequency (a ratio, or hertz in Fixed: drag it or step it) and its amplitude EG; Edit Operator opens its page on the Operators tab, and the buttons under it open the other expert pages there. Every number box has a down button at its left end and an up button at its right. Values read as the unit's display reads them: -24..+24, L63..R63, C-2..G8, the effect parameters in hertz, milliseconds or their named choices, an operator's frequency as a ratio or in hertz.
+The tabs across the top open the pages: Browser, Performance, Part, Voice, Fseq, Effects, System and Options. Performance, Part and Voice are the FS1R's three levels. A performance has its own settings, four parts and eight controller sets: the Performance tab shows them, as Parts and Controllers along its top. A part plays one voice on its own MIDI channel, key and velocity range, level, pan and sends, and adds its own offsets to that voice's LFOs, filter and envelopes: the Part tab, which reads the number of the part the top bar's Part 1 to 4 picked, shows that part. The Voice tab shows the voice the part plays, as sub-tabs along its top: for its operators, Overview (all eight at once), Operator (one operator's every setting), Envelopes (all eight at once) and Key Scaling; and for what the operators share, Filter, Pitch and Modulation (the LFOs, the Formant and FM routes). Where one of those shows what the part adds, the box reads Part 1 offsets. System holds the unit's own settings: master tune, MIDI and the controller numbers. The operator column on the right is the operator panel: 1 to 8 pick an operator, V and N its voiced or unvoiced (noise generator) half, and it shows the operator's waveform as the engine makes it with its first 16 harmonics under it, under a header bar that names the spectral form and opens the forms, then its most used settings, its frequency (a ratio, or hertz in Fixed: drag it or step it) and its amplitude EG; Edit Operator opens its page on the Voice tab, and the buttons under it open the other expert pages there. Every number box has a down button at its left end and an up button at its right. Values read as the unit's display reads them: -24..+24, L63..R63, C-2..G8, the effect parameters in hertz, milliseconds or their named choices, an operator's frequency as a ratio or in hertz.
 
 Each of the eight operators has a colour, the same everywhere it appears: its button, its box in the algorithm, its envelope and its row on the expert pages (1 blue, 2 green, 3 olive, 4 gold, 5 orange, 6 red, 7 magenta, 8 violet).
 
-On the Parts page the lamp beside each part's name turns the part on and off, and a click on its Voice opens the Browser on that voice.
+On the Performance page the lamp beside each part's name turns the part on and off, and a click on its Voice opens the Browser on that voice.
 
 **Copy and paste** are on the right-click menus. Right-click an operator's button, 1 to 8 in the operator column, to copy that operator or paste over it; it pastes onto the same half, voiced onto voiced and unvoiced onto unvoiced. Right-click an envelope (the operator panel's, the Operator page's, any of the eight on Envelopes, the Pitch page's or the Filter page's) to copy it or paste over it; an operator's envelope pastes between voiced and unvoiced operators. Right-click a part's button in the header, or its lamp on the Parts page, to copy the part or paste over it: the part takes the copied part's voice and every setting but the MIDI channels it receives on. Each instance keeps its own clipboard.
 
@@ -68,7 +68,7 @@ Every page has a chord, so you can get around without the mouse. Hover any butto
 | **Alt+O** / **Alt+E** | Ops / Env, all eight operators or envelopes at once |
 | **Alt+M** / **Alt+K** / **Alt+F** / **Alt+P** | Mod / KeySc / Filter / Pitch |
 | **Alt+X** / **Alt+S** | Effects / Fseq |
-| **Alt+B** / **Alt+Z** / **Alt+T** / **Alt+R** | Browser / Quick Control / Parts / Performance |
+| **Alt+B** / **Alt+Z** / **Alt+T** / **Alt+R** | Browser / Part / Performance / System |
 | **Alt+N** | Voiced and unvoiced, back and forth (the V and N switches) |
 | **Shift+1** to **Shift+4** | The part the edit pages show |
 | **Ctrl+Minus** / **Ctrl+Plus** | The window smaller / larger, 50% to 200% |
@@ -104,7 +104,7 @@ The Fseq page is a bank manager of its own: the 90 presets with a lock, then you
 
 ## The morph square
 
-The Quick Control page holds the part's quick edits and the morph square: four corner voices, A to D, blended into the voice the part plays.
+The Part page holds the part's quick edits and the morph square: four corner voices, A to D, blended into the voice the part plays.
 
 - With **Edit All** lit (a fresh part), a voice you load goes into all four corners and the edit pages edit all four, so the part plays as it always did.
 - Click a **corner** to edit it alone: a voice you load then goes into that corner only, and the edit pages show and edit it.

@@ -1,7 +1,7 @@
 // check_gui: the FSVR editor end to end without a window. The real skin and the real processor, one Hollow
 // Gui over them, driven as a mouse and a keyboard would drive it: widgets found by name, clicks, drags,
 // right-clicks and typing, then the params, text data, menus and modals checked. The top bar's menus and
-// toggles, the keyboard's lit keys, every page by its tab, the Operators tab's sub-tabs or the operator column's buttons, the operator panel,
+// toggles, the keyboard's lit keys, every page by its tab, the Voice tab's sub-tabs or the operator column's buttons, the operator panel,
 // the waveform the engine draws for it, its Form header and its frequency box, the skin's keyboard shortcuts and the tooltips that name them,
 // the focus (a press, Tab, the arrows, the Page keys, Home, End, Enter and Escape on a number, a knob, a dropdown, a list and a dialog's fields),
 // the Parts page's steppers, keyboard, velocity curve and Poly/Mono radios, copy and paste of an operator, an envelope and a part, the
@@ -346,7 +346,7 @@ int main() {
               u.gui.width(), u.gui.zoom(), u.gui.scale(), 2 * wide);
         CHECK(u.ui().find("\"scale\":2,") != std::string::npos, "the session does not keep 200%%");
         u.click("pages/list/display/scale_75");
-        CHECK(u.gui.zoom() == 0.75 && u.shows("tab_parts"), "75%% did not draw the window");
+        CHECK(u.gui.zoom() == 0.75 && u.shows("tab_performance"), "75%% did not draw the window");
         u.click("pages/list/display/scale_100");
         CHECK(u.gui.zoom() == 1 && u.gui.width() == wide, "100%% came back %d px wide, not %d", u.gui.width(), wide);
         // The standalone on a 150% display: 100% is drawn at 1.5x and is still 100%, saved and shown.
@@ -392,8 +392,9 @@ int main() {
 
         // ---- every page: the tabs, and the operator column's buttons ----------------------------------
         const std::pair<const char*, const char*> pages[] = {
-            {"tab_parts", "page_parts"}, {"tab_performance", "page_master"}, {"tab_effects", "page_fx"}, {"tab_fseq", "page_fseq"},
-            {"tab_quick", "page_quick"}, {"tab_operators", "page_operator"}, {"pages/subtabs/tab_all_ops", "page_all_ops"},
+            {"tab_performance", "page_parts"}, {"pages/perftabs/tab_controllers", "page_controllers"}, {"pages/perftabs/tab_parts", "page_parts"},
+            {"tab_system", "page_master"}, {"tab_effects", "page_fx"}, {"tab_fseq", "page_fseq"},
+            {"tab_part", "page_quick"}, {"tab_voice", "page_operator"}, {"pages/subtabs/tab_all_ops", "page_all_ops"},
             {"pages/subtabs/tab_all_envs", "page_all_envs"}, {"pages/subtabs/tab_mod_matrix", "page_mod_matrix"},
             {"pages/subtabs/tab_key_scaling", "page_key_scaling"}, {"pages/subtabs/tab_filter", "page_filter"}, {"pages/subtabs/tab_pitch", "page_pitch"},
             {"pages/subtabs/tab_operator", "page_operator"}, {"opcol/page_all_ops", "page_all_ops"}, {"opcol/page_all_envs", "page_all_envs"},
@@ -403,9 +404,12 @@ int main() {
             u.click(p.first);
             CHECK(u.ui().find(std::string("\"view\":\"") + p.second + "\"") != std::string::npos || (std::string(p.second) == "page_library" && u.shows("pages/library")),
                   "%s did not open %s", p.first, p.second);
-            // The Operators tab stands for all seven of its pages, and sinks into the well for any of them.
+            // The Voice tab stands for all seven of its pages, and sinks into the well for any of them.
             const bool expert = std::string(p.second) == "page_operator" || u.shows("pages/subtabs");
-            CHECK(u.tabLit("tab_operators") == expert, "%s: the Operators tab is %s", p.second, expert ? "not lit" : "lit");
+            CHECK(u.tabLit("tab_voice") == expert, "%s: the Voice tab is %s", p.second, expert ? "not lit" : "lit");
+            // and Performance for its two: the parts and the controller sets
+            const bool perf = u.shows("pages/perftabs");
+            CHECK(u.tabLit("tab_performance") == perf, "%s: the Performance tab is %s", p.second, perf ? "not lit" : "lit");
         }
 
         // ---- the Options page --------------------------------------------------------------------------
@@ -1359,7 +1363,7 @@ int main() {
             u.click("pages/voiced");
             for (size_t k = 0; k < std::size(keep); ++k) u.set(keep[k], was[k]);
             u.run(2);
-            if (u.click("tab_parts")) {   // a part through the insertion effect takes its dry level and sends from the effect
+            if (u.click("tab_performance")) {   // a part through the insertion effect takes its dry level and sends from the effect
                 const double ins = u.get("part.ins_sw.p1");
                 for (int sw : {0, 1}) {
                     u.set("part.ins_sw.p1", sw);
@@ -1369,7 +1373,7 @@ int main() {
                               sw ? "moves" : "does not move", sw ? "on" : "off");
                 }
                 u.set("part.ins_sw.p1", ins);
-                u.click("tab_operators");
+                u.click("tab_voice");
                 u.run(2);
             }
         }
@@ -1472,7 +1476,7 @@ int main() {
             // Every shortcut names itself in the tooltip of the control that does the same thing, so the chord
             // is never written out twice and never hides. The wording of a tip is the skin's to change, so
             // only the chord it ends with is checked here, and that it kept the words it had.
-            u.click("tab_quick");
+            u.click("tab_part");
             auto tipEnds = [&](const char* path, const char* chord) {
                 const std::string got = u.gui.tipOf(path), want = std::string(" (") + chord + ")";
                 CHECK(got.size() > want.size() && got.compare(got.size() - want.size(), want.size(), want) == 0,
@@ -1487,12 +1491,12 @@ int main() {
             tipEnds("opcol/page_keysc", "Alt+K");
             tipEnds("opcol/page_pitch", "Alt+P");
             tipEnds("tab_fseq", "Alt+S");
-            tipEnds("tab_parts", "Alt+T");
-            tipEnds("tab_performance", "Alt+R");
-            tipEnds("tab_quick", "Alt+Z");
+            tipEnds("tab_performance", "Alt+T");
+            tipEnds("tab_system", "Alt+R");
+            tipEnds("tab_part", "Alt+Z");
             tipEnds("topbar/part_2", "Shift+2");
             u.click("opcol/page_all_ops");
-            tipEnds("pages/subtabs/tab_filter", "Alt+F");   // the Operators tab's sub-tabs name the chords too
+            tipEnds("pages/subtabs/tab_filter", "Alt+F");   // the Voice tab's sub-tabs name the chords too
             tipEnds("pages/fm_matrix/op_3", "Alt+3");   // the matrix's box opens the operator's page, as Alt+3 does
             // Alt+N cycles the var, so both buttons that set one of its values own the chord.
             tipEnds("pages/voiced", "Alt+N");
@@ -2152,21 +2156,20 @@ int main() {
             CHECK(u.get("gui.edited") == 0, "Master Volume marked the performance edited");
             if (u.rect("topbar/volume", r)) u.clickAt(r.x + r.w / 2, r.y + r.h / 2, true);
             CHECK(u.get("master.volume") == 64, "a double-click did not reset Master Volume to 64 (%g)", u.get("master.volume"));
-            u.click("tab_performance");
+            u.click("tab_performance");   // the performance's own volume is a number in the Common strip over its parts
             const double v0 = u.get("perf.volume");
-            if (u.rect("pages/volume", r)) u.drag(r.x + r.w / 2, r.y + r.h / 2, 0, 40);
+            if (u.rect("pages/perf_volume", r)) u.drag(r.x + r.w / 2, r.y + r.h / 2, 0, 40);
             CHECK(u.get("perf.volume") < v0, "dragging Performance's Volume down left it at %g", u.get("perf.volume"));
             CHECK(u.until([&] { return u.get("gui.edited") == 1; }), "an edit did not mark the performance edited");
-            if (u.rect("pages/volume", r)) u.clickAt(r.x + r.w / 2, r.y + r.h / 2, true);
-            CHECK(u.get("perf.volume") == u.st->def((size_t)u.at("perf.volume")).def, "a double-click did not reset Volume (%g)", u.get("perf.volume"));
-            u.click("tab_quick");
+            u.set("perf.volume", v0);
+            u.click("tab_part");
             if (u.rect("pages/attack", r)) u.drag(r.x + r.w / 2, r.y + r.h / 2, 0, -300);
             CHECK(u.get("part.attack.p1") == 63, "Easy's Attack fader reached %g, not 63", u.get("part.attack.p1"));
         }
 
         // ---- the Parts page: the voice by name, the steppers, the keyboard, velocity and Poly/Mono ------
         {
-            u.click("tab_parts");
+            u.click("tab_performance");
             CHECK(u.until([&] { return !u.data("part.voice.p1").empty() && u.data("part.voice.p1") != "off"; }) && u.data("part.voice.p2") == "off",
                   "the parts' voices read \"%s\" and \"%s\"", u.data("part.voice.p1").c_str(), u.data("part.voice.p2").c_str());
             Rect r;
@@ -2250,8 +2253,28 @@ int main() {
                 CHECK(u.shows("pages/library") && u.ui().find("\"browse\":\"voice\"") != std::string::npos, "the voice did not open the Browser's voices");
                 CHECK(u.until([&] { return u.get("browse.focus") == 0 && u.get("browse.bank") == 0 && u.get("browse.category") == (cat == 18 ? 18 : 0); }),
                       "from category %g the voice opened the browser on bank %g, category %g", cat, u.get("browse.bank"), u.get("browse.category"));
-                u.click("tab_parts");
+                u.click("tab_performance");
             }
+            // the Part page draws the selected part's strip and what else it keeps: its lamp and its controls are that
+            // part's, and only parts 1 and 2 show a range of channels
+            u.click("tab_part");
+            u.click("topbar/part_3");
+            CHECK(u.shows("pages/part_select_3") && !u.shows("pages/part_select_1") && !u.shows("pages/rcv_max"),
+                  "with part 3 selected the Part page shows another part's lamp, or a channel range");
+            {
+                const double low = u.get("part.note_low.p3"), sus = u.get("part.sustain.p3"), up = u.get("part.bend_up.p3");
+                if (u.rect("pages/note_low", r)) u.clickAt(r.x + r.w - 3, r.y + r.h / 2);
+                CHECK(u.get("part.note_low.p3") == low + 1, "the Part page's Note Low stepper left part 3 at %g, from %g", u.get("part.note_low.p3"), low);
+                u.click("pages/sustain");
+                CHECK(u.get("part.sustain.p3") == 1 - sus, "Sustain left part 3's at %g", u.get("part.sustain.p3"));
+                if (u.rect("pages/bend_up", r)) u.clickAt(r.x + r.w - 3, r.y + r.h / 2);
+                CHECK(u.get("part.bend_up.p3") == up + 1, "Bend Up's stepper left part 3 at %g, from %g", u.get("part.bend_up.p3"), up);
+                u.set("part.note_low.p3", low);
+                u.set("part.sustain.p3", sus);
+                u.set("part.bend_up.p3", up);
+            }
+            u.click("topbar/part_1");
+            CHECK(u.shows("pages/part_select_1") && u.shows("pages/rcv_max"), "back on part 1 the Part page does not show its lamp and channel range");
             u.click("tab_browser");
             u.click("pages/library/tab_perf");   // back to the performances, where the browser's checks start
         }
@@ -2468,7 +2491,7 @@ int main() {
             CHECK(key(KeyF10, true), "Shift+F10 on T1 was left to the host");
             u.menuIs({"Operator 4 Envelope", "-", "Copy Envelope", "Paste Envelope"}, "Shift+F10 in the envelope box");
             key(KeyEscape);
-            u.click("tab_parts");
+            u.click("tab_performance");
             u.click("pages/note_low_3");
             CHECK(key(KeyF10, true), "Shift+F10 on part 3's Note Low was left to the host");
             u.menuIs({"Part 3", "-", "Copy Part", "Paste Part"}, "Shift+F10 in part 3's column");
@@ -3028,6 +3051,6 @@ int main() {
         u.proc.reset();
     }
     fs::remove_all(tmp, ec);
-    if (!fails) std::printf("check_gui: the top bar, its menus and toggles, every page and the Operators tab's sub-tabs, the keyboard shortcuts and their tooltips, the focus and its keys, the Parts page's steppers, keyboard, velocity curve and radios, copy and paste, the Fseq speed, the browser's right-click menus and ratings, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page and About all pass\n");
+    if (!fails) std::printf("check_gui: the top bar, its menus and toggles, every page and the Voice tab's sub-tabs, the keyboard shortcuts and their tooltips, the focus and its keys, the Parts page's steppers, keyboard, velocity curve and radios, copy and paste, the Fseq speed, the browser's right-click menus and ratings, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page and About all pass\n");
     return fails ? 1 : 0;
 }
