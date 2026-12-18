@@ -487,6 +487,27 @@ int main() {
         CHECK(a.until([&] { a.proc->transport.beats += 512 / 48000.0 * 2; return a.get("fseq.position") > still + 5; }),
               "an Fseq on MIDI clock stayed at %g while the host played (it stood at %g stopped)", a.get("fseq.position"), still);
         a.midi({0x80, 60, 0});
+        // Each of those clocks comes once, one on the edge of two blocks too: every eighth clock at 125 bpm, where a
+        // clock is every 960 frames and a block 512, and every sixteenth at 150 bpm, every 800. The host counts
+        // samples, and the Fseq counts clocks, a frame each from the one a note starts it at. A block that placed
+        // its clocks alone sent 98 for the first run's 96, two of them twice, and 47 for the second's 48.
+        const double first = a.get("fseq.start");
+        auto clocks = [&](double tempo, int from, int blocks, int count) {   // the host plays `blocks` blocks from its block `from`
+            a.proc->transport = {true, false, tempo, 0};
+            a.midi({0x90, 60, 100});
+            a.run();   // the note starts the Fseq, and a stopped block makes the next one a start
+            for (int n = 0; n < blocks; ++n) {
+                a.proc->transport = {true, true, tempo, (from + n) * 512 / 48000.0 * tempo / 60};
+                a.run();
+            }
+            a.proc->transport.playing = false;
+            a.midi({0x80, 60, 0});
+            a.until([] { return false; }, 400);   // past the frames the worker saw it at on its way
+            CHECK(a.until([&] { return a.get("fseq.position") == first + count; }), "%d clocks at %g bpm moved an Fseq on MIDI clock %g frames",
+                  count, tempo, a.get("fseq.position") - first);
+        };
+        clocks(125, 0, 180, 96);    // four quarter notes from the song's start
+        clocks(150, 525, 75, 48);   // two from its fifteenth
         a.proc->transport = {};
         a.set("fseq.speed", speed);
     }

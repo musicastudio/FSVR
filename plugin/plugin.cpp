@@ -504,14 +504,24 @@ public:
     // A host hands a plug-in its tempo and song position, not MIDI clock (VST3, CLAP, AU), so the transport
     // makes the clock a Formant Sequence on MIDI clock steps by: 24 a quarter note at the song position's own
     // quarter notes while the host plays, and a Start where it starts (#108).
+    // Each clock goes once. One on the edge of two blocks is the end of the first and the start of the second, two
+    // roundings of one number, and blocks that each placed their own clocks sent it twice or not at all. So the
+    // next clock's number is kept from block to block, and a clock within a thousandth of a frame of a frame is on
+    // that frame; one the position is already past, by that thousandth or by a host's wander, goes on the block's
+    // first. The song position gives the number anew where playing starts and where it is more than half a clock
+    // from where the last block ended: a loop, or another place in the song. A tempo of a clock a frame or more, a
+    // position of 2^52 clocks or more, where a double stops counting single clocks, and a NaN for either are a host
+    // that is not playing.
     void transportClock(int frames) {
-        const bool on = !hostClock && transport.valid && transport.playing && transport.tempo > 0;
+        const double perFrame = transport.tempo / 60.0 * 24.0 / hostRate, c0 = transport.beats * 24.0;
+        const bool on = !hostClock && transport.valid && transport.playing && perFrame > 0 && perFrame < 1 && std::fabs(c0) < 0x1p52, was = playing;
         if (on && !playing) { const uint8_t s = 0xFA; queue(0, &s, 1); }
         playing = on;
         if (!on) return;
-        const double perFrame = transport.tempo / 60.0 * 24.0 / hostRate, c0 = transport.beats * 24.0;
+        if (!was || std::fabs(c0 - clockEnd) > 0.5) nextClock = std::ceil(c0 - 1e-3 * perFrame);
+        clockEnd = c0 + perFrame * frames;
         const uint8_t c = 0xF8;
-        for (double k = std::ceil(c0); k < c0 + perFrame * frames; k += 1) queue((int)((k - c0) / perFrame), &c, 1);
+        for (double f; (f = std::floor((nextClock - c0) / perFrame + 1e-3)) < frames; nextClock += 1) queue((int)std::max(f, 0.0), &c, 1);
         std::stable_sort(ev, ev + events, [](const Event& a, const Event& b) { return a.frame < b.frame; });
     }
 
@@ -583,6 +593,7 @@ private:
     unsigned loadsSeen = 0;
     double hostRate = fsvr::ENGINE_RATE;
     bool hostClock = false, playing = false;   // transportClock
+    double nextClock = 0, clockEnd = 0;        // and its next clock's number, and where its last block ended, in clocks
 
     // params by id
     int P(const std::string& id) const { return st.indexOf(id); }
