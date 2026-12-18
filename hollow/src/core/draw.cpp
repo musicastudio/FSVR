@@ -1,6 +1,8 @@
 // Software renderer: alpha blending, tiles, nine-slice and picture-font text into a 32-bit canvas.
 #include "core.h"
 #include <algorithm>
+#include <cctype>
+#include <cstring>
 
 namespace hollow {
 
@@ -151,13 +153,23 @@ void bakeSurface(Image& img, int x, int y, const Surface& sf) {
     }
 }
 
-static unsigned nextCode(const std::string& s, size_t& i) {
+static unsigned nextCode(const std::string& s, size_t& i) {   // a UTF-8 code point; Font::glyph gives its cell
     unsigned char c = (unsigned char)s[i];
     int len = c < 0x80 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4;
     unsigned cp = len == 1 ? c : c & (0x3f >> (len - 1));
     for (int k = 1; k < len && i + k < s.size(); ++k) cp = cp << 6 | ((unsigned char)s[i + k] & 63);
     i += len;
-    return cp < 256 ? cp : '?';
+    return cp;
+}
+
+// One run of text in one font from the pen at x, its glyphs' tops at y.
+static void drawRun(Canvas& c, const Font& f, const std::string& s, int x0, int y) {
+    int pen = 0;   // in 1/64 px, so fractional advances add up
+    for (size_t i = 0; i < s.size() && x0 + (pen >> 6) < c.clip.x + c.clip.w;) {
+        const unsigned g = f.glyph(nextCode(s, i));
+        blit(c, f.img, {f.x[g], f.top, f.w[g], f.height}, {x0 + ((pen + 32) >> 6) + f.ox[g], y, f.w[g], f.height}, c.clip);
+        pen += f.adv[g];
+    }
 }
 
 int textTop(const Font& f, int h, int lines) {
@@ -165,7 +177,7 @@ int textTop(const Font& f, int h, int lines) {
     return (h - 1 - top - bottom) / 2;
 }
 
-void drawText(Canvas& c, const Font& f, const std::string& s, Rect r, int align, int valign, bool multiline) {
+std::vector<std::string> textLines(const Font& f, const std::string& s, int width, bool multiline, bool wrap) {
     std::vector<std::string> lines(1);
     for (size_t i = 0; i < s.size(); ++i) {
         bool br = s[i] == '\n' || (s[i] == '\\' && i + 1 < s.size() && s[i + 1] == 'n');
@@ -174,6 +186,29 @@ void drawText(Canvas& c, const Font& f, const std::string& s, Rect r, int align,
         if (!multiline) break;
         lines.emplace_back();
     }
+    if (!wrap) return lines;
+    // each line broken at its spaces where the next word would run past the width; a longer word keeps a line of its own
+    std::vector<std::string> out;
+    for (auto& line : lines) {
+        std::string cur;
+        for (size_t i = 0; i <= line.size();) {
+            const size_t e = std::min(line.find(' ', i), line.size());
+            const std::string word = line.substr(i, e - i), longer = cur.empty() ? word : cur + ' ' + word;
+            if (!cur.empty() && f.width(longer) > width) {
+                out.push_back(cur);
+                cur = word;
+            } else {
+                cur = longer;
+            }
+            i = e + 1;
+        }
+        out.push_back(cur);
+    }
+    return out;
+}
+
+void drawText(Canvas& c, const Font& f, const std::string& s, Rect r, int align, int valign, bool multiline, bool wrap) {
+    const std::vector<std::string> lines = textLines(f, s, r.w, multiline, wrap);
     // Middle and bottom go by the cap band rather than the glyph box: a picture font's blank rows
     // above the capitals and below the descenders are lopsided, and centring the box hands that
     // lopsidedness to every dropdown and value field. Top is left alone, since a skin that aligns to
@@ -189,14 +224,167 @@ void drawText(Canvas& c, const Font& f, const std::string& s, Rect r, int align,
         int tw = f.width(line);
         int dx = align == 1 ? (r.w - tw) / 2 : align == 2 ? r.w - tw : 0;
         c.clip = saved & Rect{r.x + dx, r.y + dy, r.w - dx, ymax - r.y - dy};
-        int x0 = r.x + dx, pen = 0;   // pen in 1/64 px, so fractional advances add up
-        for (size_t i = 0; i < line.size() && x0 + (pen >> 6) < c.clip.x + c.clip.w;) {
-            unsigned g = nextCode(line, i);
-            int x = x0 + ((pen + 32) >> 6) + f.ox[g];
-            blit(c, f.img, {f.x[g], f.top, f.w[g], f.height}, {x, r.y + dy, f.w[g], f.height}, c.clip);
-            pen += f.adv[g];
-        }
+        drawRun(c, f, line, r.x + dx, r.y + dy);
         dy += f.height;
+    }
+    c.clip = saved;
+}
+
+// ---- markdown --------------------------------------------------------------------------------------
+
+namespace {
+struct MdPiece { std::string text; bool bold = false; };
+
+bool mdWordChar(const std::string& s, size_t i) { return i < s.size() && (std::isalnum((unsigned char)s[i]) || (unsigned char)s[i] >= 0x80); }
+
+// A line's inline markdown as pieces, bold or not: **bold** and __bold__; *italic* and _italic_ (a marker at a
+// word's edge, not inside one: snake_case and 2*3 keep theirs) as plain text; [text](url) as its text; ![alt](src)
+// left out; `code` without its backticks; a backslash escapes the mark after it.
+std::vector<MdPiece> mdInline(const std::string& s) {
+    std::vector<MdPiece> out(1);
+    bool bold = false;
+    size_t linkEnd = std::string::npos, skipTo = 0;
+    auto put = [&](const std::string& t) {
+        if (out.back().bold != bold && !out.back().text.empty()) out.emplace_back();
+        out.back().bold = bold;
+        out.back().text += t;
+    };
+    for (size_t i = 0; i < s.size();) {
+        if (i == linkEnd) { i = skipTo, linkEnd = std::string::npos; continue; }   // a link's "](url)"
+        const char ch = s[i];
+        if (ch == '\\' && i + 1 < s.size() && std::strchr("\\`*_{}[]()#+-.!>|", s[i + 1])) { put(std::string(1, s[i + 1])); i += 2; continue; }
+        if ((ch == '*' || ch == '_') && i + 1 < s.size() && s[i + 1] == ch) { bold = !bold; i += 2; continue; }
+        if ((ch == '*' || ch == '_') && mdWordChar(s, i + 1) != (i > 0 && mdWordChar(s, i - 1))) { ++i; continue; }
+        if (ch == '`') { ++i; continue; }
+        if ((ch == '[' || (ch == '!' && i + 1 < s.size() && s[i + 1] == '[')) && linkEnd == std::string::npos) {
+            const size_t open = ch == '!' ? i + 1 : i, close = s.find("](", open + 1), end = close == std::string::npos ? close : s.find(')', close + 2);
+            if (end != std::string::npos) {
+                if (ch == '!') { i = end + 1; continue; }   // a picture: nothing to show
+                linkEnd = close, skipTo = end + 1;
+                ++i;
+                continue;
+            }
+        }
+        size_t n = 1;   // the whole UTF-8 sequence
+        while (i + n < s.size() && ((unsigned char)s[i + n] & 0xc0) == 0x80) ++n;
+        put(s.substr(i, n));
+        i += n;
+    }
+    return out;
+}
+}   // namespace
+
+std::vector<MdLine> markdownLines(const std::vector<Font>& fonts, const std::string& s, int width, int body, int heading, int bold) {
+    if (heading < 0) heading = body;
+    if (bold < 0) bold = body;
+    enum { Text, Heading, Bullet, Gap, Code };
+    struct Block { int kind; std::string text; };
+    std::vector<Block> blocks;
+    bool fence = false;
+    for (size_t p = 0; p <= s.size();) {
+        const size_t e = std::min(s.find('\n', p), s.size());
+        std::string t = s.substr(p, e - p);
+        p = e + 1;
+        while (!t.empty() && (t.back() == '\r' || t.back() == ' ' || t.back() == '\t')) t.pop_back();
+        const size_t lead = t.find_first_not_of(" \t");
+        if (lead != std::string::npos && t.compare(lead, 3, "```") == 0) { fence = !fence; continue; }
+        if (fence) { blocks.push_back({Code, t}); continue; }
+        if (lead == std::string::npos) {   // a blank line: one gap between paragraphs, none leading
+            if (!blocks.empty() && blocks.back().kind != Gap) blocks.push_back({Gap, ""});
+            continue;
+        }
+        std::string b = t.substr(lead);
+        const size_t h = b.find_first_not_of('#');
+        if (h >= 1 && h <= 6 && h < b.size() && b[h] == ' ') {
+            std::string text = b.substr(h + 1);
+            while (!text.empty() && (text.back() == '#' || text.back() == ' ')) text.pop_back();
+            blocks.push_back({Heading, text});
+            continue;
+        }
+        if (b.size() >= 3 && (b[0] == '-' || b[0] == '*' || b[0] == '_') && b.find_first_not_of(std::string(1, b[0]) + " ") == std::string::npos) {
+            if (!blocks.empty() && blocks.back().kind != Gap) blocks.push_back({Gap, ""});   // a rule: a gap
+            continue;
+        }
+        if ((b[0] == '-' || b[0] == '*' || b[0] == '+') && b.size() > 1 && b[1] == ' ') {
+            blocks.push_back({Bullet, b.substr(2)});
+            continue;
+        }
+        if (b[0] == '>') b = b.substr(b.find_first_not_of("> "));
+        if (lead >= 2 && !blocks.empty() && blocks.back().kind == Bullet) {   // a bullet's own next line
+            blocks.back().text += " " + b;
+            continue;
+        }
+        blocks.push_back({Text, b});
+    }
+    while (!blocks.empty() && blocks.back().kind == Gap) blocks.pop_back();
+
+    std::vector<MdLine> out;
+    const Font& fb = fonts[(size_t)body];
+    const std::string dot = "\xE2\x80\xA2";   // a bullet
+    for (const Block& b : blocks) {
+        if (b.kind == Gap) { out.push_back({{}, std::max(1, fb.height / 2)}); continue; }
+        const int base = b.kind == Heading ? heading : body;
+        struct Word { std::vector<MdRun> runs; int w = 0; };
+        std::vector<Word> words(1);
+        const std::vector<MdPiece> pieces = b.kind == Code ? std::vector<MdPiece>{{b.text, false}} : mdInline(b.text);
+        for (const MdPiece& piece : pieces) {
+            const int f = b.kind == Heading ? heading : piece.bold ? bold : body;
+            for (char ch : piece.text) {
+                if (ch == ' ' || ch == '\t') {
+                    if (!words.back().runs.empty()) words.emplace_back();
+                    continue;
+                }
+                if (words.back().runs.empty() || words.back().runs.back().font != f) words.back().runs.push_back({"", f, 0});
+                words.back().runs.back().text += ch;
+            }
+        }
+        if (words.back().runs.empty()) words.pop_back();
+        for (Word& w : words)
+            for (MdRun& r : w.runs) r.x = w.w, w.w += fonts[(size_t)r.font].width(r.text);
+        const int indent = b.kind == Bullet ? fb.width(dot + " ") : 0, space = fonts[(size_t)base].width(" ");
+        MdLine line;
+        if (b.kind == Bullet) line.runs.push_back({dot, body, 0});
+        int x = indent;
+        bool any = false;   // a word on the line yet
+        auto close = [&] {
+            line.height = fonts[(size_t)base].height;
+            for (const MdRun& r : line.runs) line.height = std::max(line.height, fonts[(size_t)r.font].height);
+            out.push_back(std::move(line));
+            line = MdLine();
+        };
+        for (const Word& w : words) {
+            int at = any ? x + space : x;
+            if (any && at + w.w > width) {   // on to the next line; a word too long keeps a line of its own
+                close();
+                at = indent;
+            }
+            for (const MdRun& r : w.runs) line.runs.push_back({r.text, r.font, at + r.x});
+            x = at + w.w;
+            any = true;
+        }
+        close();
+    }
+    return out;
+}
+
+int markdownHeight(const std::vector<MdLine>& lines) {
+    int h = 0;
+    for (const MdLine& l : lines) h += l.height;
+    return h;
+}
+
+void drawMarkdown(Canvas& c, const std::vector<Font>& fonts, const std::vector<MdLine>& lines, Rect r) {
+    const Rect saved = c.clip;
+    c.clip = saved & r;
+    int y = r.y;
+    for (const MdLine& l : lines) {
+        if (y >= c.clip.y + c.clip.h) break;
+        if (y + l.height > c.clip.y)
+            for (const MdRun& run : l.runs) {
+                const Font& f = fonts[(size_t)run.font];
+                drawRun(c, f, run.text, r.x + run.x, y + l.height - f.height);   // the line's fonts share their bottom
+            }
+        y += l.height;
     }
     c.clip = saved;
 }

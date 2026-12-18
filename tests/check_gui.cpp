@@ -2598,6 +2598,41 @@ int main() {
         u.row("pages/library/banks", bankRow);
         CHECK(u.altKey('B') && u.shows("pages/library"), "Alt+B did nothing while a browser row was selected");
 
+        // ---- a list of 10,000 rows scrolls as one of ten does: Hollow reads its rows once, not at every wheel notch
+        // and paint. The Banks column's rows are the text data bank.list, given 10,000 for a moment. ----
+        {
+            Rect L{};
+            CHECK(u.rect("pages/library/banks", L), "the Banks column is not on the page");
+            const std::string banks = u.data("bank.list");
+            std::string many;
+            for (int k = 1; k <= 10000; ++k) many += "Bank " + std::to_string(k) + "\n";
+            u.st->setData("bank.list", many);
+            u.gui.wheel(L.x + 80, L.y + 100, 1e6, false);   // the top
+            u.gui.pixels();
+            const int built = u.gui.listBuilds("bank.list");
+            const auto t0 = std::chrono::steady_clock::now();
+            for (int k = 0; k < 40; ++k) {
+                u.gui.wheel(L.x + 80, L.y + 100, -1, false);
+                u.gui.pixels();
+            }
+            const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+            std::printf("check_gui: 40 wheel notches over 10,000 rows: %.1f ms, the rows read %d times\n", ms, u.gui.listBuilds("bank.list") - built);
+            CHECK(u.gui.listBuilds("bank.list") == built, "40 wheel notches read the list's 10,000 rows %d times", u.gui.listBuilds("bank.list") - built);
+#ifdef NDEBUG
+            CHECK(ms < 1500, "40 wheel notches over 10,000 rows took %.0f ms", ms);
+#endif
+            // rows that change are read again, and then not at the next paint
+            const int before = u.gui.listBuilds("bank.list");
+            u.st->setData("bank.list", banks);
+            u.gui.wheel(L.x + 80, L.y + 100, 1e6, false);
+            u.settle();
+            u.gui.pixels();
+            const int after = u.gui.listBuilds("bank.list");
+            u.gui.pixels();
+            CHECK(after > before && u.gui.listBuilds("bank.list") == after, "the Banks column's own rows, put back, were read %d times and %d at a paint after",
+                  after - before, u.gui.listBuilds("bank.list") - after);
+        }
+
         // ---- a factory preset's right-click menu: read only, its attributes copy ----------------------
         u.row("pages/library/banks", 0);
         u.settle();

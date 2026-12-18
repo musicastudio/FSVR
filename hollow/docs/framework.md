@@ -88,7 +88,7 @@ Configure and build as in the README; the formats land in `build/<dir>/out/`. `-
 
 ## What the framework does for a processor
 
-- **Threads.** `Processor::process` and `midi` run on the audio thread; nothing else of the processor's is called there. A processor with slower work (files, patch loads) keeps a thread of its own, as FSVR's does, and reads what the GUI asks for out of State's text data.
+- **Threads.** `Processor::process` and `midi` run on the audio thread; nothing else of the processor's is called there. A processor with slower work (files, patch loads) keeps a thread of its own, as FSVR's does, and reads what the GUI asks for out of State's text data. `State::dataRevision(key)` changes whenever a key's text does, so the GUI keeps what it built from a text (a list's rows) until then.
 - **Saving.** `Processor::saving()` runs on the main thread just before the host saves the instance: put what State does not hold (FSVR: the engine's own bulk dumps) into text data there. `State::loads()` counts loads and is odd while one runs, so a processor that acts on param changes can tell a restored session from an edit.
 - **Telling the host.** A processor that changes many params itself (a patch load) calls `paramsChanged()`; CLAP hosts then re-read every value on the main thread, VST2 hosts redraw on the editor's next idle.
 - **The monitor.** The format layer measures every block's output peak into State (`peak`); a meter with `"source": "level_l"` or `"level_r"` shows it. A processor may publish up to 256 values for a plot with `"source": "scope"` (`setScope`), from any thread but the audio one.

@@ -22,6 +22,8 @@ struct State::Impl {
     mutable std::mutex uiLock;        // ui and data
     std::string ui;
     std::map<std::string, std::string> data;
+    std::map<std::string, uint64_t> revs;   // each key's dataRevision; revNext never goes back, so no two texts share one
+    uint64_t revNext = 0;
     // MIDI from the GUI: single producer (GUI thread), single consumer (audio thread). A full queue
     // drops messages, 256 is far more than a mouse can play between two audio blocks.
     struct Msg { uint8_t b[3]; uint8_t n; };
@@ -190,7 +192,14 @@ void State::setData(const std::string& key, const std::string& value) {
     auto it = impl_->data.find(key);
     if (it != impl_->data.end() && it->second == value) return;
     impl_->data[key] = value;
+    impl_->revs[key] = ++impl_->revNext;
     if (!isLive(key)) impl_->modified.store(true);
+}
+
+uint64_t State::dataRevision(const std::string& key) const {
+    std::lock_guard<std::mutex> g(impl_->uiLock);
+    auto it = impl_->revs.find(key);
+    return it == impl_->revs.end() ? 0 : it->second;
 }
 
 // ---- what the audio side knows ----------------------------------------------------------------
@@ -331,6 +340,7 @@ bool State::load(const std::string& blob) {
     {
         std::lock_guard<std::mutex> g(impl_->uiLock);
         impl_->data.clear();   // the blob holds the instance's whole text data and MIDI map
+        impl_->revs.clear();   // a key the blob sets again takes a number no key had before
     }
     for (int c = 0; c < 128; ++c) impl_->ccMap[c].store(-1);
     size_t pos = 15;

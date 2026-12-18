@@ -31,7 +31,8 @@ static void mouse(id self, NSEvent* e, int kind) {   // 0 down, 1 drag/move, 2 u
     int s = w->gui->scale();
     int x = (int)std::floor(p.x / s), y = (int)std::floor(p.y / s);
     bool shift = ([e modifierFlags] & NSEventModifierFlagShift) != 0;
-    if (kind == 0) w->gui->mouseDown(x, y, false, [e clickCount] == 2, shift);
+    bool cmd = ([e modifierFlags] & NSEventModifierFlagCommand) != 0;   // a Mac's Ctrl+click is a right-click: Cmd is the list's Ctrl
+    if (kind == 0) w->gui->mouseDown(x, y, false, [e clickCount] == 2, shift, cmd);
     else if (kind == 1) w->gui->mouseMove(x, y, shift);
     else if (kind == 2) w->gui->mouseUp(x, y, shift);
     else if (kind == 3) w->gui->mouseDown(x, y, true, false, shift);
@@ -167,7 +168,7 @@ static void keyDown(id self, SEL, NSEvent* e) {
         NSString* bare = [e charactersIgnoringModifiers];
         if ([bare length] == 1) {
             unichar c = [[bare uppercaseString] characterAtIndex:0];
-            if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '=' || c == '.' || c == ',') ch = c;
+            if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '=' || c == '.' || c == ',' || c == ' ') ch = c;
             else if (c == '+') ch = '=';   // the keypad's plus, which a chord names with the = key
         }
         if (!w->gui->keyDown(k, shift, cmd, alt, ch)) [[self nextResponder] keyDown:e];

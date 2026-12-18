@@ -293,6 +293,17 @@ Rect Image::tile(int i) const {
     return {0, i * (h / n), w, h / n};
 }
 
+// Windows-1252's characters at 0x80 to 0x9F, by their code points (0: none there).
+static const unsigned kCp1252[32] = {0x20AC, 0, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0, 0x017D, 0,
+                                     0, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0, 0x017E, 0x0178};
+
+unsigned Font::glyph(unsigned cp) const {
+    if (cp < 256) return cp;
+    for (unsigned k = 0; k < 32; ++k)
+        if (kCp1252[k] == cp) return cp1252 && adv[0x80 + k] > 0 ? 0x80 + k : '?';
+    return '?';
+}
+
 int Font::width(const std::string& s) const {
     int total = 0;
     for (size_t i = 0; i < s.size();) {
@@ -304,7 +315,7 @@ int Font::width(const std::string& s) const {
             for (int k = 1; k < len && i + k < s.size(); ++k) cp = cp << 6 | ((unsigned char)s[i + k] & 63);
         }
         i += len;
-        total += adv[cp < 256 ? cp : '?'];
+        total += adv[glyph(cp)];
     }
     return (total + 32) >> 6;
 }
@@ -383,6 +394,22 @@ void measureInk(Font& f) {
     if (last >= first) { f.ink0 = first; f.ink1 = last; }
 }
 
+} // namespace
+
+// Declared in core.h: the skin's art and a picture widget's file decode alike, and art with no render at a scale is resampled.
+bool decodePng(const std::string& bytes, Image& img) {
+    int w, h, n;
+    unsigned char* d = stbi_load_from_memory((const unsigned char*)bytes.data(), (int)bytes.size(), &w, &h, &n, 4);
+    if (!d) return false;
+    img.w = w;
+    img.h = h;
+    img.px.resize((size_t)w * h);
+    for (size_t i = 0; i < img.px.size(); ++i)
+        img.px[i] = (uint32_t)d[i * 4 + 3] << 24 | (uint32_t)d[i * 4] << 16 | (uint32_t)d[i * 4 + 1] << 8 | d[i * 4 + 2];
+    stbi_image_free(d);
+    return true;
+}
+
 // Image src drawn at s times its size, tile by tile so the tiles stay whole: each pixel the average of
 // 4 x 4 bilinear samples over its footprint, in premultiplied alpha. For art with no render at a scale.
 Image resampled(const Image& src, double s) {
@@ -426,6 +453,8 @@ Image resampled(const Image& src, double s) {
     return out;
 }
 
+namespace {
+
 struct Loader {
     const Files& files;
     Skin& skin;
@@ -445,15 +474,7 @@ struct Loader {
     bool decode(const std::string& path, Image& img) {
         auto f = files.find(path);
         if (f == files.end()) return false;
-        int w, h, n;
-        unsigned char* d = stbi_load_from_memory((const unsigned char*)f->second.data(), (int)f->second.size(), &w, &h, &n, 4);
-        if (!d) { err += "cannot decode " + path + "\n"; return false; }
-        img.w = w;
-        img.h = h;
-        img.px.resize((size_t)w * h);
-        for (size_t i = 0; i < img.px.size(); ++i)
-            img.px[i] = (uint32_t)d[i * 4 + 3] << 24 | (uint32_t)d[i * 4] << 16 | (uint32_t)d[i * 4 + 1] << 8 | d[i * 4 + 2];
-        stbi_image_free(d);
+        if (!decodePng(f->second, img)) { err += "cannot decode " + path + "\n"; return false; }
         return true;
     }
 
@@ -525,8 +546,11 @@ struct Loader {
         int total = 0;
         for (int c = 0; c < 256; ++c) {
             Glyph& g = gs[c];
-            if (c < 32 || (c >= 127 && c < 160)) continue;   // control codes: nothing, no advance
-            int gi = stbtt_FindGlyphIndex(&info, c);
+            // control codes: nothing, no advance; the C1 ones hold Windows-1252's characters (Font::glyph), where the font has them
+            const unsigned cp = c >= 0x80 && c < 0xa0 ? kCp1252[c - 0x80] : (unsigned)c;
+            if (c < 32 || c == 127 || !cp) continue;
+            int gi = stbtt_FindGlyphIndex(&info, (int)cp);
+            if (!gi && c >= 0x80 && c < 0xa0) continue;
             if (!gi) gi = stbtt_FindGlyphIndex(&info, '?');
             int adv, lsb, x1, y1;
             stbtt_GetGlyphHMetrics(&info, gi, &adv, &lsb);
@@ -550,6 +574,7 @@ struct Loader {
         f.img.w = std::max(total, 1);
         f.img.h = f.height;
         f.img.px.assign((size_t)f.img.w * f.img.h, 0);
+        f.cp1252 = true;
         auto over = [&](int x, int y, uint32_t col, unsigned cover) {   // straight alpha, source over the strip
             if (y < 0 || y >= f.img.h) return;
             uint32_t& d = f.img.px[(size_t)y * f.img.w + x];
@@ -643,6 +668,11 @@ struct Loader {
         std::string a = j["align"].str(), v = j["valign"].str();
         t.align = a == "center" ? 1 : a == "right" ? 2 : 0;
         t.valign = v == "middle" ? 1 : v == "bottom" ? 2 : 0;
+        t.wrap = j["wrap"].flag();
+        const Json& md = j["markdown"];   // true, or the fonts of its headings and bold: {"heading": font, "bold": font}
+        t.markdown = md.flag() || md.type == Json::Object;
+        t.headingFont = font(md["heading"].str());
+        t.boldFont = font(md["bold"].str());
         return t;
     }
 
@@ -655,7 +685,7 @@ struct Loader {
     }
 
     // "param.id" (true while above its minimum), { "param" | "var", "equals" | "notEquals" |
-    // "atLeast" | "atMost": value }, or { "stack", "view", "vars" }.
+    // "atLeast" | "atMost": value }, { "stack", "view", "vars" }, { "all" | "any": [...] } or { "not": cond }.
     static Cond cond(const Json& j) {
         Cond c;
         if (j.type == Json::String) { c.op = Cond::Set; c.param = j.s; return c; }
@@ -663,6 +693,11 @@ struct Loader {
         if (j.has("all") || j.has("any")) {
             c.op = j.has("all") ? Cond::All : Cond::Any;
             for (auto& part : j[j.has("all") ? "all" : "any"].items) c.parts.push_back(cond(part));
+            return c;
+        }
+        if (j.has("not")) {
+            c.op = Cond::Not;
+            c.parts.push_back(cond(j["not"]));
             return c;
         }
         if (j.has("stack")) {
@@ -707,6 +742,7 @@ struct Loader {
             else if (tok == "equals" || tok == "plus") b.ch = '=';
             else if (tok == "period") b.ch = '.';
             else if (tok == "comma") b.ch = ',';
+            else if (tok == "space") b.ch = ' ';
             else if (tok == "menu") b.key = KeyMenu;
             else if (tok.size() >= 2 && tok.size() <= 3 && tok[0] == 'f' && std::isdigit((unsigned char)tok[1]) &&
                      std::atoi(tok.c_str() + 1) >= 1 && std::atoi(tok.c_str() + 1) <= 12)
@@ -783,7 +819,7 @@ struct Loader {
         return r;
     }
 
-    static std::vector<Item> items(const Json& j, int depth = 0) {
+    std::vector<Item> items(const Json& j, int depth = 0) {
         std::vector<Item> out;
         for (auto& it : j.items) {
             Item item;
@@ -791,9 +827,13 @@ struct Loader {
             item.label = it["label"].str();
             item.shortLabel = it["short"].str(item.label);
             item.disabled = it["disabled"].flag();
+            item.optional = it["optional"].flag();
             item.value = it["value"].num();
             item.check = it["check"].flag();
             item.columnBreak = it["columnBreak"].flag();
+            item.icon = image(it["icon"].str());
+            item.tile = std::max(0, it["tile"].integer());
+            item.show = cond(it["showIf"]);
             const Json& keys = it["key"];   // "f2", or several: ["delete", "backspace"]
             for (size_t k = 0; k < (keys.type == Json::Array ? keys.size() : keys.type == Json::String ? 1 : 0); ++k) {
                 Binding b;
@@ -838,6 +878,7 @@ struct Loader {
         if (src != sources.end()) w.source = src->second;
         w.param = j["param"].str();
         w.tip = j["tip"].str();
+        w.rowTip = j["rowTip"].str();
         w.value = j["value"].num();
         w.fill = fill(j["fill"]);
         w.text = text(j["text"]);
@@ -852,6 +893,13 @@ struct Loader {
         w.pressOffset[0] = px(j["pressOffset"][0].num());
         w.pressOffset[1] = px(j["pressOffset"][1].num());
         w.action = action(j["action"]);
+        if (const Json& d = j["drop"]; d.type == Json::Object) {
+            w.dropKey = d["key"].str();
+            w.dropCell = (int)d["cell"].integer(0) - 1;   // {1} is the first, as in dataRows
+            w.dropId = d["id"].str();
+            w.dropLabel = d["label"].str();
+            w.dropAction = action(d["action"]);
+        }
         w.items = items(j["items"]);
         w.context = items(j["context"]);
         w.itemsData = j["itemsData"].str();
@@ -905,10 +953,36 @@ struct Loader {
         w.rowHeight = px(j["rowHeight"].num());
         w.rowGap = px(j["rowGap"].num());
         w.colGap = px(j["colGap"].num());
+        w.wheelRows = std::max(1, (int)j["wheelRows"].integer(1));
+        if (const Json& g = j["grid"]; g["cell"].items.size() == 2) {
+            w.gridW = std::max(1, px(g["cell"].items[0].num()));
+            w.gridH = std::max(1, px(g["cell"].items[1].num()));
+            w.gridGap = px(g["gap"].num());
+        }
+        w.listClick = j["click"].str();
+        w.picked = j["picked"].str();
+        w.chosen = j["chosen"].str();
+        w.dragLabel = j["drag"].str();
+        w.dragFixedCell = (int)j["dragFixed"].integer(0) - 1;   // {1} is the first, as in dataRows
+        w.rowFontCell = (int)j["rowFont"]["cell"].integer(0) - 1;   // {1} is the first, as in dataRows
+        for (auto& m : j["rowFont"]["fonts"].members) w.rowFonts[m.first] = font(m.second.str());
+        if (const Json& t = j["tree"]; t.has("cell")) {
+            w.treeCell = (int)t["cell"].integer(1) - 1;   // {1} is the first, as in dataRows
+            w.treeSpaces = std::max(1, (int)t["spaces"].integer(2));
+            w.treeIndent = px(t["indent"].num());
+            w.treeImage = image(t["image"].str());
+            w.treeFolded = (int)t["tiles"][0].integer(0);
+            w.treeOpen = (int)t["tiles"][1].integer(1);
+        }
         for (auto& c : j["columns"].items) {
             std::string a = c["align"].str();
             w.columns.push_back({px(c["width"].num()), a == "center" ? 1 : a == "right" ? 2 : 0, c["edit"].str() == "int", image(c["image"].str()), c["tileCell"].flag(),
                                  c["lookup"].str(), c["click"].str(), (int)c["steps"].integer(1), c["min"].str()});
+            w.columns.back().font = font(c["font"].str());
+            if (const Json& at = c["at"]; at.items.size() == 4) {
+                w.columns.back().hasAt = true;
+                w.columns.back().at = {px(at.items[0].num()), px(at.items[1].num()), px(at.items[2].num()), px(at.items[3].num())};
+            }
         }
         for (auto& f : j["fixed"].items) w.fixed.push_back({f["param"].str(), f["label"].str(), f["ccParam"].str()});
         for (auto& row : j["rows"].items) {
@@ -922,6 +996,7 @@ struct Loader {
         optColour("gapFill", w.hasGapFill, w.gapFill);
         optColour("rowFill", w.hasRowFill, w.rowFill);
         optColour("selectFill", w.hasSelectFill, w.selectFill);
+        optColour("pickFill", w.hasPickFill, w.pickFill);
         if (w.row.valign == 0 && j["valign"].str() == "middle") w.row.valign = 1;
         w.view = j["view"].str();
         w.vars = vars(j["vars"]);
@@ -1124,6 +1199,7 @@ std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* e
         Binding b;
         if (!Loader::chord(kj["chord"].str(), b)) continue;   // an unreadable chord is dropped, not fatal
         b.action = Loader::action(kj);
+        b.when = Loader::cond(kj["when"]);   // { "stack": "pages", "view": "page_library" }: only while that shows
         if (b.action.type != Action::None) skin->keys.push_back(std::move(b));
     }
     for (auto& dj : sj["drop"].items) {   // "drop": [ { "types": "wav", "key": "audio.import" }, { "types": "*", "key": "patch.import" } ]

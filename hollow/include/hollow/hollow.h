@@ -90,6 +90,9 @@ public:
     std::string data(const std::string& key) const;
     bool hasData(const std::string& key) const;   // true once set, even to ""
     void setData(const std::string& key, const std::string& value);
+    // A number that changes whenever the text under key does (0 while it has none), so a reader can tell
+    // its copy is current without comparing the text.
+    uint64_t dataRevision(const std::string& key) const;
 
     // MIDI the GUI plays (on-screen keys, wheels): the editor pushes on the GUI thread, the format
     // layer pops on the audio thread and hands each message to Processor::midi at offset 0.

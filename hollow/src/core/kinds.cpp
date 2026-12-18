@@ -6,6 +6,9 @@
 #include <array>
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <functional>
 #include <map>
 
@@ -3849,6 +3852,78 @@ static void messageBoxDraw(Gui& g, Canvas& c, const Hit& h, Rect r) {
     drawText(c, f, s, {b.x + pad, b.y, b.w - 2 * pad, b.h}, 0, 1, false);
 }
 
+// ---- picture ------------------------------------------------------------------------------------------
+
+// The PNG file the text data under "key" names, fitted to the rect ("fit": "cover" fills it and crops the middle,
+// "contain" shows it whole), made once for its path and size. With no file, or one that does not decode, a card:
+// "card": { "colour", "text", "pad" } fills the rect with the colour ("#...", "@name" or "{data:...}") and draws the
+// text centred and wrapped in the widget's text style.
+struct PictureState : KindState {
+    std::string path, sig;
+    int w = -1, h = -1;
+    Image src, img;   // the file decoded, kept for another size; and fitted to the rect, empty when there is none
+};
+
+static void pictureMake(PictureState& st, const std::string& path, Rect r, bool cover) {
+    if (path != st.path) {   // a size alone does not read the file again
+        st.src = Image();
+        std::ifstream in(std::filesystem::u8path(path), std::ios::binary | std::ios::ate);
+        if (!path.empty() && in) {
+            std::string bytes((size_t)std::max<std::streamoff>(0, in.tellg()), '\0');
+            if (!in.seekg(0).read(bytes.data(), (std::streamsize)bytes.size()) || !decodePng(bytes, st.src)) st.src = Image();
+        }
+    }
+    st.path = path;
+    st.w = r.w;
+    st.h = r.h;
+    st.img = Image();
+    const Image& src = st.src;
+    if (src.w <= 0 || src.h <= 0 || r.w <= 0 || r.h <= 0) return;
+    const double sx = (double)r.w / src.w, sy = (double)r.h / src.h;
+    Image big = resampled(src, cover ? std::max(sx, sy) : std::min(sx, sy));
+    if (cover && (big.w > r.w || big.h > r.h)) {   // the middle of it, the rect's size
+        const int w = std::min(r.w, big.w), h = std::min(r.h, big.h), x0 = (big.w - w) / 2, y0 = (big.h - h) / 2;
+        Image mid;
+        mid.w = w;
+        mid.h = h;
+        mid.px.resize((size_t)w * h);
+        for (int y = 0; y < h; ++y) std::copy_n(&big.px[(size_t)(y + y0) * big.w + x0], w, &mid.px[(size_t)y * w]);
+        big = std::move(mid);
+    }
+    st.img = std::move(big);
+}
+
+static void pictureDraw(Gui& g, Canvas& c, const Hit& h, Rect r) {
+    const Widget& w = g.wid(h);
+    const std::string& key = g.inst(h).key;
+    const std::string path = key.empty() ? std::string() : g.state().data(key);
+    PictureState& st = kindState<PictureState>(g, h);
+    if (path != st.path || r.w != st.w || r.h != st.h) pictureMake(st, path, r, w.json["fit"].str() != "contain");
+    if (st.img.w > 0) {
+        drawImage(c, st.img, 0, {r.x + (r.w - st.img.w) / 2, r.y + (r.h - st.img.h) / 2, st.img.w, st.img.h});
+        return;
+    }
+    const Json& card = w.json["card"];
+    if (card.type != Json::Object) return;
+    fillRect(c, r, g.colour(*h.node, g.withData(*h.node, card["colour"].str()), 0xff3a4546));
+    const std::string text = g.withData(*h.node, g.subst(*h.node, card["text"].str()));
+    if (text.empty() || w.text.font < 0) return;
+    const int pad = (int)std::lround(card["pad"].num(10) * g.skin().scale);
+    drawText(c, g.skin().fonts[(size_t)w.text.font], text, {r.x + pad, r.y + pad, r.w - 2 * pad, r.h - 2 * pad}, 1, 1, true, true);
+}
+
+static void pictureTick(Gui& g, const Hit& h, Rect r) {   // another file, or the card's colour or text: drawn again
+    const Json& card = g.wid(h).json["card"];
+    const std::string& key = g.inst(h).key;
+    const std::string sig = (key.empty() ? std::string() : g.state().data(key)) + '\n' + g.withData(*h.node, card["colour"].str()) + '\n' +
+                            g.withData(*h.node, g.subst(*h.node, card["text"].str()));
+    PictureState& st = kindState<PictureState>(g, h);
+    if (sig != st.sig) {
+        st.sig = sig;
+        g.invalidate(r);
+    }
+}
+
 // ---- taps: a delay's taps and repeats over time, a lane a channel, each tap dragged by its dot --------
 
 // Fields: "lanes", each { "label", "colour" }, from the top; "taps", each { "lane" (or a list), "label", "time", "level" }, and "loops",
@@ -4863,6 +4938,7 @@ const KindOps* findKind(const std::string& kind) {
     static const KindOps velocity     = {velDrawn,         velDown,   velDrag,   velUp,   nullptr,    nullptr, nullptr,  sigTick<VelState>};
     static const KindOps rating       = {ratingDraw,       ratingDown, nullptr,  nullptr, ratingDbl,  nullptr, ratingRight, nullptr};
     static const KindOps messageBox   = {messageBoxDraw,   nullptr,   nullptr,   nullptr, nullptr,    nullptr, nullptr,  nullptr};
+    static const KindOps picture      = {pictureDraw,      nullptr,   nullptr,   nullptr, nullptr,    nullptr, nullptr,  pictureTick};
     static const KindOps eq           = {eqDrawn,          eqDown,    eqDrag,    eqUp,    eqDbl,      eqHover, nullptr,  sigTick<EqState>, eqWheel};
     static const KindOps taps         = {tapsDrawn,        tapsDown,  tapsDrag,  tapsUp,  nullptr,    tapsHover, nullptr, tapsTick, tapsWheel};
     static const KindOps sweep        = {sweepDrawn,       sweepDown, sweepDrag, sweepUp, nullptr,    sweepHover, nullptr, sweepTick, sweepWheel};
@@ -4885,6 +4961,7 @@ const KindOps* findKind(const std::string& kind) {
     if (kind == "velocity") return &velocity;
     if (kind == "rating") return &rating;
     if (kind == "message_box") return &messageBox;
+    if (kind == "picture") return &picture;
     if (kind == "eq") return &eq;
     if (kind == "taps") return &taps;
     if (kind == "sweep") return &sweep;
