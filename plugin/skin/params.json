@@ -37648,5 +37648,82 @@
   "default": 0,
   "steps": 5,
   "host": false
+ },
+ {
+  "id": "midi.link",
+  "name": "FS1R Link",
+  "min": 0,
+  "max": 1,
+  "default": 0,
+  "steps": 1,
+  "labels": [
+   "Off",
+   "On"
+  ],
+  "host": false
+ },
+ {
+  "id": "midi.out",
+  "name": "FS1R Link Output",
+  "min": 0,
+  "max": 256,
+  "steps": 256,
+  "host": false
+ },
+ {
+  "id": "midi.in",
+  "name": "FS1R Link Input",
+  "min": 0,
+  "max": 256,
+  "steps": 256,
+  "host": false
+ },
+ {
+  "id": "midi.device",
+  "name": "FS1R Link Device Number",
+  "min": 1,
+  "max": 16,
+  "default": 1,
+  "steps": 15,
+  "host": false
+ },
+ {
+  "id": "midi.thru",
+  "name": "FS1R Link Thru",
+  "min": 0,
+  "max": 1,
+  "default": 1,
+  "steps": 1,
+  "labels": [
+   "Off",
+   "On"
+  ],
+  "host": false
+ },
+ {
+  "id": "midi.sync",
+  "name": "FS1R Link Sync",
+  "min": 0,
+  "max": 1,
+  "default": 1,
+  "steps": 1,
+  "labels": [
+   "Off",
+   "On"
+  ],
+  "host": false
+ },
+ {
+  "id": "midi.local",
+  "name": "FS1R Link Local",
+  "min": 0,
+  "max": 1,
+  "default": 1,
+  "steps": 1,
+  "labels": [
+   "Off",
+   "On"
+  ],
+  "host": false
  }
 ]

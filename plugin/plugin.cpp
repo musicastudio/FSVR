@@ -11,6 +11,7 @@
 #include "display/egview.h"
 #include "engine/tuning.h"
 #include "library.h"
+#include "midi_link.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -173,6 +174,16 @@ struct Field {
         else if (h >= 0x60 && h <= 0x63 && m < 8) { area = Voice; part = h - 0x60; off = 112 + 62 * m + l; }
         else return false;
         return off + (wide ? 1 : 0) < (area == System ? 76 : area == Performance ? 400 : 608);
+    }
+    static Field at(int area, int part, int off) {   // locate() backwards: the one-byte field at an offset
+        Field f;
+        f.area = area; f.part = part; f.off = off;
+        if (area == System) f.l = off;
+        else if (area == Performance && off < 192) { f.h = 0x10; f.m = off / 128; f.l = off % 128; }
+        else if (area == Performance) { f.h = 0x30 + (off - 192) / 52; f.l = (off - 192) % 52; }
+        else if (off < 112) { f.h = 0x40 + part; f.l = off; }
+        else { f.h = 0x60 + part; f.m = (off - 112) / 62; f.l = (off - 112) % 62; }
+        return f;
     }
 };
 
@@ -544,6 +555,8 @@ public:
         used = 0;
         if (at < frames) dev.process(out[0] + at, out[1] + at, frames - at);
         lk = {};
+        if (link.sends() && get(midiLocal) == 0)   // Local off: the FS1R is what sounds
+            for (int c = 0; c < 2; ++c) std::fill(out[c], out[c] + frames, 0.0f);
         const size_t r = ringAt;
         for (int i = 0; i < frames; ++i) ring[(r + (size_t)i) % ring.size()] = 0.5f * (out[0][i] + out[1][i]);
         ringAt = (r + (size_t)frames) % ring.size();
@@ -650,6 +663,18 @@ private:
     int levelShown[4][17] = {};        // each part's levels as last published, in hundredths: 16 operators, then the part
     std::atomic<int> userPerfs{0};     // lib.perfs.size() for the audio thread, which never touches the library itself
 
+    fsvr::MidiLink link;               // to a real FS1R, on two ports of its own
+    Model unit;                        // what that FS1R holds, as far as the link has told it
+    std::atomic<bool> apart{false};    // the engine took a message the FS1R did not, and the worker has yet to read it back
+    std::atomic<bool> linkStale{true}; // the switch or a port choice changed: the worker looks at the ports again
+    int midiLink = -1, midiOut = -1, midiIn = -1, midiDevice = -1, midiThru = -1, midiSync = -1, midiLocal = -1;
+    int fxAt[3] = {-1, -1, -1};        // the three effect types' bytes in the performance
+    bool widePerf[400] = {};           // the performance's bytes that start a two-byte parameter
+    std::vector<std::string> outPorts, inPorts;   // the two port menus' rows after Off
+    int linkTicks = 0, noteTicks = 0, sentLamp = 0, heardLamp = 0;
+    unsigned sentSeen = 0, heardSeen = 0;
+    std::string linkStands, linkNote;  // the status line: how the link stands, and what it last did
+
     // ---- setup -----------------------------------------------------------------------------------
 
     void buildFields() {
@@ -670,6 +695,7 @@ private:
                 f.morph = !choice;
                 voiceParams[f.part].push_back(i);
             }
+            if (f.area == Performance && f.wide) widePerf[f.off] = true;
             fields[(size_t)i] = f;
             fieldParams.push_back(i);
         }
@@ -693,6 +719,10 @@ private:
             knob[p] = P("knob." + std::to_string(p + 1));
         }
         for (int c = 0; c < 16; ++c) bankMsb[c] = bankLsb[c] = -1;
+        midiLink = P("midi.link"); midiOut = P("midi.out"); midiIn = P("midi.in"); midiDevice = P("midi.device");
+        midiThru = P("midi.thru"); midiSync = P("midi.sync"); midiLocal = P("midi.local");
+        for (int k = 0; k < 3; ++k)
+            if (fxType[k] >= 0) fxAt[k] = fields[(size_t)fxType[k]].off;
     }
 
     double get(int i) const { return i >= 0 ? st.get((size_t)i) : 0; }
@@ -719,11 +749,11 @@ private:
 
     // dev_ is the FS1R's device number, its own or 16 for all: the one the engine has, which for a change of the device number itself is the old one, since the engine refuses a message addressed to the new.
     void send(const Field& f, const uint8_t* bytes) { send(f, bytes, model.sys[0x49]); }
-    void send(const Field& f, const uint8_t* bytes, int dev_) {
+    void send(const Field& f, const uint8_t* bytes, int dev_) { dev.sendMidi(change(f, bytes, dev_ < 16 ? dev_ : 0).data(), 10); }
+    // The parameter change that writes the field's value in these bytes, under a device number.
+    static std::array<uint8_t, 10> change(const Field& f, const uint8_t* bytes, int number) {
         const int v = f.wide ? bytes[f.off] << 7 | bytes[f.off + 1] : bytes[f.off];
-        const uint8_t m[10] = {0xF0, 0x43, (uint8_t)(0x10 | (dev_ < 16 ? dev_ : 0)), 0x5E, (uint8_t)f.h, (uint8_t)f.m, (uint8_t)f.l,
-                               (uint8_t)(v >> 7 & 0x7F), (uint8_t)(v & 0x7F), 0xF7};
-        dev.sendMidi(m, 10);
+        return {{0xF0, 0x43, (uint8_t)(0x10 | number), 0x5E, (uint8_t)f.h, (uint8_t)f.m, (uint8_t)f.l, (uint8_t)(v >> 7 & 0x7F), (uint8_t)(v & 0x7F), 0xF7}};
     }
 
     void sendVoice(int p, const uint8_t* v) {   // one bulk to the part's voice: the engine decodes it once
@@ -791,7 +821,8 @@ private:
                 f.set(b, raw);
                 send(f, b, heard);
                 // A new effect type brings its own parameters, which the engine puts into the performance
-                // when it renders, before the worker's next step reads them back
+                // when it renders, before the worker's next step reads them back. An FS1R on the link sets
+                // them itself when the type reaches it, so its copy follows them as it does a host's change.
                 if (i == fxType[0] || i == fxType[1] || i == fxType[2]) adoptWanted = true;
                 continue;
             }
@@ -825,6 +856,7 @@ private:
                 for (int ch : listeningChannels()) {
                     const uint8_t m[3] = {(uint8_t)(0xB0 | ch), (uint8_t)cc, (uint8_t)v};
                     dev.sendMidi(m, 3);
+                    if (get(midiSync) != 0) link.play(m, 3);
                 }
             }
         }
@@ -849,6 +881,8 @@ private:
     }
 
     void handle(const uint8_t* b, int n, bool live) {
+        if (link.probe(b, (size_t)n)) return;   // a search for the FS1R, overheard
+        const bool passed = pass(b, n);
         const int st8 = b[0] & 0xF0, ch = b[0] & 0x0F;
         if (b[0] == 0xF0) {                       // a patch or parameter change from an editor
             if (n >= 9 && b[1] == 0x43 && b[3] == 0x5E) {   // a part's voice, bulk or parameter change, at address high 40..43
@@ -856,7 +890,7 @@ private:
                 if (ah >= 0x40 && ah <= 0x43) hostVoices.fetch_or(1 << (ah - 0x40));
             }
             dev.sendMidi(b, (size_t)n);
-            adoptWanted = true;
+            reread(passed);
             return;
         }
         if (st8 == 0x90 && n >= 3 && b[2]) {
@@ -874,11 +908,11 @@ private:
                         if (v <= 0x0B && listens(p, ch)) st.set((size_t)partBank[p], v + 1);
                 }
             }
-            if (cc != 64 && cc != 11) adoptWanted = true;   // most write a part byte; the wheel moves the bytes its sets edit
+            if (cc != 64 && cc != 11) reread(passed);   // most write a part byte; the wheel moves the bytes its sets edit
         }
         // A controller source moves the part bytes its sets edit (destinations 17 to 33, Synth::ctrl_write), which
         // the editor then shows: the wheel above, and the bend and aftertouch here.
-        if (st8 == 0xE0 || st8 == 0xD0 || st8 == 0xA0) adoptWanted = true;
+        if (st8 == 0xE0 || st8 == 0xD0 || st8 == 0xA0) reread(passed);
         if (st8 == 0xC0 && n >= 2) {
             programChange(ch, b[1]);
             return;                               // the engine loads programs only out of an EPROM
@@ -941,6 +975,7 @@ private:
                 step();
             }
             requests();
+            linkPorts();
             if (fseqPos >= 0) st.set((size_t)fseqPos, dev.fseqPosition());   // the Fseq page's playback line
             if (++n % 30 == 0) {   // under ctl: a rescan rebuilds the banks a host's save reads
                 std::lock_guard<std::mutex> g(ctl);
@@ -975,8 +1010,13 @@ private:
             if (!chosen) playInit(startup);
             startup.clear();
         }
-        if (adoptWanted.exchange(false)) adopt(true);
+        if (adoptWanted.exchange(false)) adopt(Host);
+        hearUnit();
         selectors();
+        if (moved(midiLink)) linkStale = true;
+        picked(midiOut, "midi.out", outPorts);
+        picked(midiIn, "midi.in", inPorts);
+        syncUnit();
         voiceNames();
         lcdPerf();
     }
@@ -1041,6 +1081,7 @@ private:
         // ponytail: "as it starts" is the first restore within 3 s of our construction
         const bool reopened = standalone && !restoredOnce && std::chrono::steady_clock::now() - created < std::chrono::seconds(3);
         restoredOnce = true;
+        linkStale = true;   // the session's own ports, and the live. text the load cleared
         for (auto& v : voiceShown) v.assign(1, '\0');   // the session brought back the names it saved, maybe stale: publish ours again
         lcdShown.assign(1, '\0');                       // State::load cleared live.lcd.perf: publish it again
         const std::vector<uint8_t> eng = unb64(st.data("fsvr.engine"));
@@ -1075,14 +1116,18 @@ private:
     // What the engine holds, back into the params: every field whose bytes changed under us (a load, a
     // bulk from the host, a controller that writes a part byte). A changed voice goes into the morph
     // corners the part edits (all four with Edit All) and the part plays the blend again.
-    void adopt(bool fromHost = false) {
+    // Whose change it reads: FSVR's own, the host's MIDI or the FS1R's (hearUnit). The last two the FS1R has
+    // too, having heard the same MIDI or made the change itself, unless something reached only the engine.
+    enum From { Own, Host, Unit };
+    void adopt(From from = Own) {
         std::vector<uint8_t> dump, fseq;
         dev.getState(dump);
         Model now;
         if (!now.parse(dump, &fseq)) return;
         showFseq(fseq);
         // A part whose bank or number the host changed with no voice behind it: a performance bulk or parameter change, or a bank select. The FS1R loads that voice from its memory, and the engine only from an EPROM, which the plug-in has not got. The plug-in's own loads bring their voices themselves.
-        const int sent = fromHost ? hostVoices.exchange(0) : ~0;
+        const int sent = from == Host ? hostVoices.exchange(0) : ~0;
+        const bool same = from == Host ? !apart.exchange(false) : from == Unit && !apart.load();
         bool bare[4] = {};
         for (int p = 0; p < 4; ++p) {
             const int at = 192 + 52 * p;
@@ -1095,6 +1140,7 @@ private:
             const int was = f.word(model.area(f.area, 0)), is = f.word(now.area(f.area, 0));
             if (was != is) put(i, f.toPlain(is));
         }
+        if (same) track(unit.perf, model.perf, now.perf, 400);
         std::memcpy(model.sys, now.sys, 76);
         std::memcpy(model.perf, now.perf, 400);
         bool loaded = false;
@@ -1120,6 +1166,7 @@ private:
             const int e = edit(p);
             for (int c = 0; c < 4; ++c)
                 if (e == 4 || e == c) std::memcpy(corners[p][c].data(), now.voice[p], 608);
+            if (same) track(unit.voice[p], model.voice[p], now.voice[p], 608);
             std::memcpy(model.voice[p], now.voice[p], 608);
             remorph(p);
             show(p);
@@ -1513,6 +1560,275 @@ private:
         set(browseFseq, get(fseqBank) == 0 ? row(2, userFseq) : 0);
     }
 
+    // ---- the link to a real FS1R -------------------------------------------------------------------
+    // docs/editor.md, The link to a real FS1R. The audio thread only plays into it (pass); the rest is the
+    // worker's, and nothing here renders or waits for the cable.
+
+    static constexpr int kDeviceByte = 0x49;    // the system's device number, which stays each one's own
+    static constexpr size_t kChangeBytes = 10;  // a parameter change, and what a bulk carries around its data
+    static constexpr size_t kBulkFrame = 11;
+    static constexpr int kListTicks = 30;       // worker ticks between two looks at the system's ports: a second
+    static constexpr int kLampTicks = 4;        // and an activity lamp's, an eighth of a second
+    static constexpr int kNoteTicks = 180;      // and a note on the status line's, six seconds
+
+    // A field's parameter change for the FS1R, whose device number the link puts on it.
+    void toUnit(const Field& f, const uint8_t* bytes) {
+        const auto m = change(f, bytes, 0);
+        link.send(std::vector<uint8_t>(m.begin(), m.end()));
+    }
+    static std::vector<uint8_t> dumpRequest(int h, int m, int l) { return {0xF0, 0x43, 0x20, 0x5E, (uint8_t)h, (uint8_t)m, (uint8_t)l, 0xF7}; }
+    // A parameter change of a part's voice bank or number, which has an FS1R load that voice from its own memory.
+    static bool picksVoice(const uint8_t* b) { return b[4] >= 0x30 && b[4] <= 0x33 && b[5] == 0 && (b[6] == 1 || b[6] == 2); }
+
+    // Audio thread: what FSVR hears goes on to the FS1R, but for what asks for an answer, which the engine
+    // gives, and, while the FS1R follows FSVR, what picks a patch: a program change, a bank select, a part's
+    // voice bank or number, a whole performance. The FS1R would load voices of its own memory where FSVR loads
+    // its library's, and it gets FSVR's instead. True when it went.
+    bool pass(const uint8_t* b, int n) {
+        const int kind = b[0] & 0xF0, sysex = fs1rKind(b, (size_t)n);
+        const bool asks = sysex >= 0x20;
+        const bool picks = kind == 0xC0 || (kind == 0xB0 && n >= 3 && (b[1] == 0 || b[1] == 32)) || (sysex == 0x00 && n > (int)kBulkFrame && b[6] == 0x10) ||
+                           (sysex == 0x10 && n == (int)kChangeBytes && picksVoice(b));
+        const bool goes = link.sends() && get(midiThru) != 0 && !asks && !(picks && get(midiSync) != 0);
+        if (goes) link.play(b, (size_t)n);
+        return goes;
+    }
+
+    // Audio thread: a message may have moved the engine's memory, and the worker reads it back (adopt). Unless
+    // the FS1R got the message too, the change is one only the engine has.
+    void reread(bool passed) {
+        if (!passed) apart.store(true, std::memory_order_relaxed);
+        adoptWanted = true;
+    }
+
+    // The FS1R made this change itself: its copy moves with it, and nothing is sent.
+    static void track(uint8_t* held, const uint8_t* was, const uint8_t* is, size_t n) {
+        for (size_t i = 0; i < n; ++i)
+            if (was[i] != is[i]) held[i] = is[i];
+    }
+
+    // Under ctl: what the FS1R sent goes into the engine as an editor's would: its bulks and parameter changes,
+    // and the controllers its knobs send. It picks no program here and plays no note.
+    void hearUnit() {
+        std::vector<uint8_t> m;
+        bool any = false;
+        while (link.heard(m)) {
+            const int kind = m.size() >= kChangeBytes ? fs1rKind(m.data(), m.size()) : -1;
+            if (kind == 0x00 || kind == 0x10) {   // it spoke under its device number: that is the one to address it by
+                if (const int said = (m[2] & 15) + 1; said != (int)get(midiDevice)) {
+                    put(midiDevice, said);
+                    link.setDevice(said - 1);
+                }
+            }
+            if (kind == 0x00 && m[6] == 0x00) {
+                // the engine takes no system bulk: a byte at a time
+                for (int l = 0; l < 76 && m.size() == 76 + kBulkFrame; ++l)
+                    if (l != kDeviceByte) send(Field::at(System, 0, l), m.data() + 9);
+            } else if (kind == 0x00) {
+                dev.sendMidi(m.data(), m.size());
+            } else if (kind == 0x10) {
+                if (m[4] == 0 && m[5] == 0 && m[6] == kDeviceByte) continue;
+                m[2] = (uint8_t)(0x10 | (model.sys[kDeviceByte] < 16 ? model.sys[kDeviceByte] : 0));   // the engine refuses a change under another's number
+                dev.sendMidi(m.data(), m.size());
+                if (picksVoice(m.data())) link.send(dumpRequest(0x40 + m[4] - 0x30, 0, 0));   // and FSVR asks for the voice it loaded
+            } else if ((m[0] & 0xF0) == 0xB0 && m.size() == 3 && m[1] != 0 && m[1] != 32) {
+                dev.sendMidi(m.data(), m.size());
+            } else {
+                continue;
+            }
+            any = true;
+        }
+        if (any) adopt(Unit);
+    }
+
+    // Under ctl: the FS1R's performance and voices follow FSVR's. What differs from what the FS1R was last told
+    // goes out, as parameter changes while those are fewer bytes than the bulk. A performance bulk has the FS1R
+    // load its own four voices, and a part's new voice bank or number that part's: FSVR's voice goes after it.
+    // The system and the Fseq move when asked to (linkRequest).
+    void syncUnit() {
+        if (!link.sends() || get(midiSync) == 0) {   // nothing was told: only what changes while the link is up goes out
+            unit = model;
+            return;
+        }
+        bool whole[4] = {};
+        std::vector<int> at;   // the performance's bytes that differ, a two-byte parameter by its first
+        for (int o = 0; o < 400; o += widePerf[o] ? 2 : 1)
+            if (unit.perf[o] != model.perf[o] || (widePerf[o] && unit.perf[o + 1] != model.perf[o + 1])) at.push_back(o);
+        if (at.size() * kChangeBytes >= 400 + kBulkFrame) {
+            link.send(bulk(0x10, 0, 0, model.perf, 400));
+            std::fill(whole, whole + 4, true);
+        } else {
+            // a new effect type has the FS1R reset that effect's parameters, so the type goes ahead of them
+            std::stable_partition(at.begin(), at.end(), [&](int o) { return o == fxAt[0] || o == fxAt[1] || o == fxAt[2]; });
+            for (int o : at) {
+                Field f = Field::at(Performance, 0, o);
+                f.wide = widePerf[o];
+                toUnit(f, model.perf);
+                if (f.h >= 0x30 && (f.l == 1 || f.l == 2)) whole[f.h - 0x30] = true;
+            }
+        }
+        std::memcpy(unit.perf, model.perf, 400);
+        for (int p = 0; p < 4; ++p) {
+            const uint8_t *was = unit.voice[p], *is = model.voice[p];
+            size_t n = 0;
+            for (int o = 0; o < 608; ++o) n += was[o] != is[o];
+            if (whole[p] || n * kChangeBytes >= 608 + kBulkFrame) link.send(bulk(0x40 + p, 0, 0, is, 608));
+            else
+                for (int o = 0; o < 608 && n; ++o)
+                    if (was[o] != is[o]) toUnit(Field::at(Voice, p, o), is);
+            std::memcpy(unit.voice[p], is, 608);
+        }
+    }
+
+    // Under ctl: a port chosen in its menu becomes the name the session keeps.
+    void picked(int param, const std::string& key, const std::vector<std::string>& shown) {
+        if (!moved(param)) return;
+        const int at = (int)get(param);
+        st.setData(key + ".name", at >= 1 && at <= (int)shown.size() ? shown[(size_t)at - 1] : "");
+        linkStale = true;
+    }
+
+    // Under ctl: one of the two port menus, which is Off, the system's ports and the chosen one though it is
+    // not there. The chosen port's name when the system has it.
+    std::string portMenu(int param, const std::string& key, std::vector<std::string> ports, std::vector<std::string>& shown, bool on) {
+        picked(param, key, shown);
+        const std::string chosen = st.data(key + ".name");
+        const bool there = std::find(ports.begin(), ports.end(), chosen) != ports.end();
+        std::string items = "Off";
+        for (auto& p : ports) items += "\n" + p;
+        if (!chosen.empty() && !there) {
+            items += "\n" + chosen + (on ? " (not connected)" : "");
+            ports.push_back(chosen);
+        }
+        shown = std::move(ports);
+        st.setData("live." + key + ".items", items);
+        const int at = chosen.empty() ? 0 : 1 + (int)(std::find(shown.begin(), shown.end(), chosen) - shown.begin());
+        if (at != (int)get(param)) put(param, at);
+        return there ? chosen : std::string();
+    }
+
+    // The status line: what the link last did for a few seconds, then how it stands.
+    void say(const std::string& s) {
+        linkNote = s;
+        noteTicks = kNoteTicks;
+        showStatus();
+    }
+    void showStatus() { st.setData("live.midi.status", noteTicks > 0 ? linkNote : linkStands); }
+
+    void flash(const char* key, unsigned count, unsigned& seen, int& lit) {
+        if (count != seen) {
+            seen = count;
+            if (lit == 0) st.setData(key, "1");
+            lit = kLampTicks;
+        } else if (lit > 0 && --lit == 0) {
+            st.setData(key, "0");
+        }
+    }
+
+    // Under ctl: a search's answer into the two ports and the device number.
+    void linkFound(const fsvr::MidiLink::Search& f) {
+        linkStale = true;
+        if (f.out.empty()) return say(f.outputs ? "No FS1R answered on " + std::to_string(f.outputs) + (f.outputs == 1 ? " output" : " outputs") : "No MIDI output to ask");
+        st.setData("midi.out.name", f.out);
+        if (!f.in.empty()) st.setData("midi.in.name", f.in);
+        put(midiDevice, f.device + 1);
+        say(f.in.empty() ? "FS1R found, but the port from it is open as FSVR's own MIDI input"
+                         : "FS1R found, device number " + std::to_string(f.device + 1));
+    }
+
+    // Worker, every tick, outside ctl since a port can take its time to open or close: the switch and the two
+    // port choices into open ports, the status line and the lamps.
+    void linkPorts() {
+        flash("live.midi.tx", link.sent(), sentSeen, sentLamp);
+        flash("live.midi.rx", link.received(), heardSeen, heardLamp);
+        if (noteTicks > 0 && --noteTicks == 0) showStatus();
+        if (fsvr::MidiLink::Search found; link.searched(found)) {
+            std::lock_guard<std::mutex> g(ctl);
+            linkFound(found);
+        }
+        link.setDevice((int)get(midiDevice) - 1);
+        if (link.searching()) return;
+        const bool on = get(midiLink) != 0;
+        if (on && ++linkTicks >= kListTicks) linkStale = true;
+        if (!linkStale.exchange(false)) return;
+        linkTicks = 0;
+        if (!on) {
+            link.close();
+            noteTicks = 0;
+        }
+        std::vector<std::string> outs = on ? link.outputs() : std::vector<std::string>(), ins = on ? link.inputs() : std::vector<std::string>();
+        std::string out, in;
+        {
+            std::lock_guard<std::mutex> g(ctl);
+            out = portMenu(midiOut, "midi.out", std::move(outs), outPorts, on);
+            in = portMenu(midiIn, "midi.in", std::move(ins), inPorts, on);
+        }
+        const std::string failed = on ? link.open(out, in) : std::string();
+        const std::string wantOut = st.data("midi.out.name"), wantIn = st.data("midi.in.name");
+        if (!on) linkStands = "Not connected";
+        else if (wantOut.empty() && wantIn.empty()) linkStands = "Choose the FS1R's two ports, or press Detect";
+        else if (!failed.empty()) linkStands = "Cannot open " + failed + (standalone && failed == in ? ": untick it under Audio and MIDI" : ": another program has it");
+        else if (out != wantOut || in != wantIn) linkStands = (out != wantOut ? wantOut : wantIn) + " is not connected";
+        else linkStands = link.sends() && link.hears() ? "Connected both ways" : link.sends() ? "Connected to the FS1R, with no port from it" : "Hearing the FS1R, with no port to it";
+        showStatus();
+    }
+
+    // The Options page's buttons, as text data midi.request.
+    void linkRequest(const std::string& r) {
+        if (r == "detect") {
+            {
+                std::lock_guard<std::mutex> g(ctl);
+                put(midiLink, 1);
+            }
+            link.search();
+            linkStands = "Looking for an FS1R on every port";
+            noteTicks = 0;
+            return showStatus();
+        }
+        std::lock_guard<std::mutex> g(ctl);
+        if (!link.sends()) return say("No port to the FS1R is open");
+        if (r.rfind("get.", 0) == 0 && !link.hears()) return say("No port from the FS1R is open");
+        const int p = selectedPart(), fseq = model.perf[0x17];
+        const std::string part = "part " + std::to_string(p + 1), slot = "internal Fseq " + std::to_string(fseq + 1);
+        const bool preset = model.perf[0x16] & 1;   // the performance's Fseq bank
+        if (r == "send.perf") {
+            link.send(bulk(0x10, 0, 0, model.perf, 400));
+            for (int k = 0; k < 4; ++k) link.send(bulk(0x40 + k, 0, 0, model.voice[k], 608));
+            std::memcpy(unit.perf, model.perf, 400);
+            std::memcpy(unit.voice, model.voice, sizeof unit.voice);
+            say("Sent the performance and its four voices");
+        } else if (r == "send.voice") {
+            link.send(bulk(0x40 + p, 0, 0, model.voice[p], 608));
+            std::memcpy(unit.voice[p], model.voice[p], 608);
+            say("Sent the voice of " + part);
+        } else if (r == "send.fseq") {
+            std::vector<uint8_t> dump, held;
+            dev.getState(dump);
+            Model().parse(dump, &held);
+            if (held.empty()) return say("No Fseq is loaded");
+            if (preset) return say("The performance plays a preset Fseq, which the FS1R has");
+            link.send(bulk(0x60, 0, fseq, held.data(), held.size()));
+            say("Sent the Fseq to the FS1R's " + slot);
+        } else if (r == "send.system") {   // a byte at a time, as the engine takes them: the FS1R's loader takes no system bulk
+            for (int l = 0; l < 76; ++l)
+                if (l != kDeviceByte) toUnit(Field::at(System, 0, l), model.sys);
+            say("Sent the system settings");
+        } else if (r == "get.perf") {
+            link.send(dumpRequest(0x10, 0, 0));
+            for (int k = 0; k < 4; ++k) link.send(dumpRequest(0x40 + k, 0, 0));
+            say("Asked the FS1R for its performance and voices");
+        } else if (r == "get.voice") {
+            link.send(dumpRequest(0x40 + p, 0, 0));
+            say("Asked the FS1R for the voice of " + part);
+        } else if (r == "get.fseq") {
+            link.send(dumpRequest(0x60 | (preset ? 1 : 0), 0, fseq));
+            say(preset ? "Asked the FS1R for preset Fseq " + std::to_string(fseq + 1) : "Asked the FS1R for its " + slot);
+        } else if (r == "get.system") {
+            link.send(dumpRequest(0x00, 0, 0));
+            say("Asked the FS1R for its system settings");
+        }
+    }
+
     // ---- requests from the GUI ---------------------------------------------------------------------
 
     std::string take(const std::string& key) {
@@ -1559,6 +1875,7 @@ private:
         if (std::string path = take("fseq.import_audio"); !path.empty()) importAudio(path);
         if (std::string r = take("opt.request"); !r.empty()) optionRequest(r);
         if (std::string r = take("clip.request"); !r.empty()) clipRequest(r);
+        if (std::string r = take("midi.request"); !r.empty()) linkRequest(r);
         for (int p = 0; p < 4; ++p)
             if (take("morph.request.p" + std::to_string(p + 1)) == "normalize") {
                 std::lock_guard<std::mutex> g(ctl);

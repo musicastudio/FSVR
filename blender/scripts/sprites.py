@@ -526,6 +526,8 @@ DISPLAYS = {
     'displays/op_screen': (231, 84, plate(231, 84, 'screen', 5, inset=True), {'slice': [6, 6, 6, 6]}),   # the graphs' dark glass
     'displays/lcd_edit': (12, 16, lcd_mark(12, 16, 'edit'), {}),
     'displays/lcd_midi': (12, 16, lcd_mark(12, 16, 'note'), {}),
+    'displays/lcd_send': (12, 16, lcd_mark(12, 16, 'send'), {}),
+    'displays/lcd_receive': (12, 16, lcd_mark(12, 16, 'receive'), {}),
     'meters/lcd_level': (8, 52, meter(8, 52), {}),
     'displays/amount_tag': (40, 29, tag(40, 29), {}),
 }

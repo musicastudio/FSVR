@@ -81,7 +81,7 @@ cmake --build build/cmake --config Release
 ctest --test-dir build/cmake -C Release   # the self checks
 ```
 
-The plug-in adds one flag. Its first configure downloads the CLAP SDK and [clap-wrapper](https://github.com/free-audio/clap-wrapper), which fetches the VST3 and AU SDKs, RtAudio and RtMidi, and Import Audio's decoders ([dr_libs](https://github.com/mackron/dr_libs) and [stb_vorbis](https://github.com/nothings/stb)), so it needs the network once:
+The plug-in adds one flag. Its first configure downloads the CLAP SDK and [clap-wrapper](https://github.com/free-audio/clap-wrapper), which fetches the VST3 and AU SDKs, RtAudio and RtMidi, [RtMidi](https://github.com/thestk/rtmidi) for the plug-in's own link to a real FS1R, and Import Audio's decoders ([dr_libs](https://github.com/mackron/dr_libs) and [stb_vorbis](https://github.com/nothings/stb)), so it needs the network once:
 
 ```bash
 cmake -B build/plugin -S . -DFSVR_BUILD_PLUGIN=ON

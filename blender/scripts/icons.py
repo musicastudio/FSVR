@@ -63,6 +63,9 @@ ICONS = {
     'arrow': {'width': 0, 'fill': [(8, 5), (17, 12), (8, 19)]},
     'note': {'width': 1.8, 'lines': [[(13, 18), (13, 4), (18, 7)]], 'dots': [(10, 18, 3)]},
     'edit': {'width': 0, 'fill': [(6, 4), (16, 4), (16, 20), (6, 20)]},
+    # the link to a real FS1R: a message to it, and one from it
+    'send': {'width': 0, 'fill': [(11, 4), (17, 11), (13, 11), (13, 20), (9, 20), (9, 11), (5, 11)]},
+    'receive': {'width': 0, 'fill': [(11, 20), (5, 13), (9, 13), (9, 4), (13, 4), (13, 13), (17, 13)]},
     # the Parts page's Poly and Mono, and the mono priorities: which held key sounds
     'kbd_poly': keyboard(sounds=[0, 2, 4]),
     'kbd_mono': keyboard(sounds=2),

@@ -1,10 +1,12 @@
 // check_plugin: the FSVR processor end to end, as a host drives it but without one: its State (the skin's
 // params and text data), its worker and its audio, a block at a time. The factory banks, a sysex param
 // round trip through a saved session, Import into the bank manager, a pick from a user bank, the
-// morph square, Import Audio, program change, panic and the monitor, Save to Bank, .fsvr presets and the
-// browser's right-click menus. Exits non-zero on any failure.
+// morph square, Import Audio, program change, panic and the monitor, Save to Bank, .fsvr presets, the
+// browser's right-click menus and the link to a real FS1R. Exits non-zero on any failure.
 //   build/<dir>/Release/check_plugin      (ctest runs it as "plugin")
 #include <hollow/hollow.h>
+#include "fsvr.h"
+#include "midi_ports.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -13,6 +15,9 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <functional>
+#include <map>
+#include <mutex>
 #include <string>
 #include <thread>
 #include <vector>
@@ -58,6 +63,97 @@ struct Rig {   // one instance, run a block at a time
     void midi(std::initializer_list<uint8_t> b) { proc->midi(0, b.begin(), (int)b.size()); }
     std::string data(const char* key) const { return st->data(key); }
     int lines(const char* key) const { std::string d = st->data(key); return (int)std::count(d.begin(), d.end(), '\n'); }
+};
+
+// The link's check has no cable. These ports are wires to an FS1R made of FSVR's own engine, its MIDI IN on one
+// output and its MIDI OUT on one input, an interface each, which hands a long sysex over a kilobyte at a time
+// as WinMM does.
+struct Studio {
+    std::vector<std::string> outs = {"Keyboard", "Interface 1", "Interface 2", "Interface 3"}, ins = {"Keyboard", "Interface 1", "Interface 2"};
+    std::string unitIn = "Interface 2", unitOut = "Interface 1";
+    std::string busy;                          // a port another program has
+    fsvr::Device unit;
+    std::mutex lock;
+    std::map<std::string, fsvr::MidiPorts::Heard> open;   // the inputs open now
+    int outsOpen = 0;
+    std::vector<std::vector<uint8_t>> got;     // what reached the unit's MIDI IN
+    int strays = 0;                            // what went to another output and was not a search's question
+    bool viaHost = false;                      // the unit's MIDI OUT is on a port only the host has open
+    std::vector<std::vector<uint8_t>> host;    // what it sent there, for the check to play in as the host does
+
+    void emit(const std::vector<uint8_t>& m) {   // the unit's MIDI OUT, under lock
+        if (viaHost) { host.push_back(m); return; }
+        const auto it = open.find(unitOut);
+        for (size_t at = 0; it != open.end() && at < m.size(); at += 1024) it->second(m.data() + at, std::min<size_t>(1024, m.size() - at));
+    }
+    void take(const std::string& port, const uint8_t* b, size_t n) {   // a message on an output
+        std::lock_guard<std::mutex> g(lock);
+        if (port != unitIn) { strays += !(n == 8 && b[0] == 0xF0 && (b[2] & 0xF0) == 0x30); return; }
+        got.emplace_back(b, b + n);
+        unit.sendMidi(b, n);
+        float l[64], r[64];
+        unit.process(l, r, 64);   // a new effect type's parameters reach the performance as the engine renders
+        std::vector<uint8_t> m;
+        while (unit.nextMidiOut(m)) emit(m);
+    }
+    // The unit's panel: a change it makes to itself and sends, as its knobs and keys do, or keeps to itself.
+    void panel(std::vector<uint8_t> m, bool sends = true) {
+        std::lock_guard<std::mutex> g(lock);
+        unit.sendMidi(m.data(), m.size());
+        if (sends) emit(m);
+    }
+    int count(int kind) {   // the sysex of a kind the unit got: 0x00 bulks, 0x10 parameter changes, 0x20 dump requests; -1 everything
+        std::lock_guard<std::mutex> g(lock);
+        if (kind < 0) return (int)got.size();
+        return (int)std::count_if(got.begin(), got.end(), [&](const std::vector<uint8_t>& m) { return m.size() > 3 && m[0] == 0xF0 && (m[2] & 0xF0) == kind; });
+    }
+    std::string last() {   // the last bulk or parameter change the unit got, its first ten bytes
+        std::lock_guard<std::mutex> g(lock);
+        for (auto m = got.rbegin(); m != got.rend(); ++m) {
+            if (m->size() < 10 || (*m)[0] != 0xF0 || ((*m)[2] & 0xF0) > 0x10) continue;
+            char hex[40];
+            std::snprintf(hex, sizeof hex, "%02X %02X %02X %02X %02X %02X %02X %02X %02X %02X", (*m)[0], (*m)[1], (*m)[2], (*m)[3], (*m)[4], (*m)[5], (*m)[6], (*m)[7], (*m)[8], (*m)[9]);
+            return hex;
+        }
+        return "nothing";
+    }
+    bool has(std::initializer_list<uint8_t> m) {
+        std::lock_guard<std::mutex> g(lock);
+        return std::find(got.begin(), got.end(), std::vector<uint8_t>(m)) != got.end();
+    }
+    bool ports(int outsWanted, size_t insWanted) {
+        std::lock_guard<std::mutex> g(lock);
+        return outsOpen == outsWanted && open.size() == insWanted;
+    }
+};
+
+struct Wires final : fsvr::MidiPorts {
+    Studio& s;
+    explicit Wires(Studio& studio) : s(studio) {}
+    struct In final : fsvr::MidiPorts::In {
+        Studio& s;
+        std::string name;
+        In(Studio& studio, std::string n, Heard h) : s(studio), name(std::move(n)) { s.open[name] = std::move(h); }
+        ~In() override { std::lock_guard<std::mutex> g(s.lock); s.open.erase(name); }
+    };
+    struct Out final : fsvr::MidiPorts::Out {
+        Studio& s;
+        std::string name;
+        Out(Studio& studio, std::string n) : s(studio), name(std::move(n)) { ++s.outsOpen; }
+        ~Out() override { std::lock_guard<std::mutex> g(s.lock); --s.outsOpen; }
+        void send(const uint8_t* b, size_t n) override { s.take(name, b, n); }
+    };
+    bool has(const std::vector<std::string>& list, const std::string& name) const { return name != s.busy && std::find(list.begin(), list.end(), name) != list.end(); }
+    std::vector<std::string> inputs() override { std::lock_guard<std::mutex> g(s.lock); return s.ins; }
+    std::vector<std::string> outputs() override { std::lock_guard<std::mutex> g(s.lock); return s.outs; }
+    std::unique_ptr<fsvr::MidiPorts::In> openIn(const std::string& name, Heard heard) override {
+        std::lock_guard<std::mutex> g(s.lock);
+        return has(s.ins, name) ? std::make_unique<In>(s, name, std::move(heard)) : nullptr;
+    }
+    std::unique_ptr<fsvr::MidiPorts::Out> openOut(const std::string& name) override {
+        std::lock_guard<std::mutex> g(s.lock);
+        return has(s.outs, name) ? std::make_unique<Out>(s, name) : nullptr;
+    }
 };
 
 static void writeBytes(const fs::path& p, const std::vector<uint8_t>& b) {
@@ -202,6 +298,10 @@ int main() {
 #else
     setenv("FSVR_LIBRARY", (tmp / "Library").u8string().c_str(), 1);
 #endif
+
+    // No instance here opens a port of this machine: the system's MIDI is the Studio's wires.
+    Studio studio;
+    fsvr::makeMidiPorts = [&studio]() -> std::unique_ptr<fsvr::MidiPorts> { return std::make_unique<Wires>(studio); };
 
     Rig a;
     CHECK(a.st->size() > 3000, "the skin's params did not load (%zu)", a.st->size());
@@ -1228,6 +1328,213 @@ int main() {
         }
     }
 
+    // The link to a real FS1R, the FS1R being FSVR's own engine at the far end of the Studio's wires: Detect finds
+    // its two ports and its device number, edits and loads reach it, Receive brings its memory back, and what it
+    // sends of its own accord is taken without going back to it.
+    {
+        Studio& s = studio;
+        const auto status = [](Rig& x) { return x.data("live.midi.status"); };
+        const auto sent = [&] { return s.count(0x00) + s.count(0x10); };
+        const auto idle = [&](Rig& x) {   // until the cable has been quiet for half a second: the link sends at MIDI's pace
+            for (int was = -1, now = s.count(-1); now != was; was = now, now = s.count(-1)) x.until([] { return false; }, 500);
+        };
+        s.panel({0xF0, 0x43, 0x10, 0x5E, 0x00, 0x00, 0x49, 0x00, 0x05, 0xF7}, false);   // the unit answers to device number 6
+
+        Rig x;
+        // An engine's performance and four voices, which is all the link keeps in step: FSVR's, and the unit's.
+        const auto memoryOf = [&](const std::vector<uint8_t>& dump) {
+            auto m = bulks(dump);
+            m.erase(std::remove_if(m.begin(), m.end(), [](const auto& b) { return b.first == 0x60; }), m.end());
+            return m;
+        };
+        const auto memory = [&] { x.run(2); x.proc->saving(); return memoryOf(unb64(x.data("fsvr.engine"))); };
+        const auto unitMemory = [&] { std::vector<uint8_t> d; s.unit.getState(d); return memoryOf(d); };
+        const auto agree = [&] { return x.until([&] { return memory() == unitMemory(); }); };
+        const auto follows = [&](const std::function<void()>& act) {   // what act changes here reaches the unit
+            const auto was = memory();
+            act();
+            return x.until([&] { return memory() != was; }) && agree();
+        };
+        const auto nudge = [&](const char* id) {
+            const double v = x.get(id);
+            x.set(id, v < x.st->def((size_t)x.at(id)).max ? v + 1 : v - 1);
+        };
+        CHECK(x.until([&] { return x.data("live.midi.out.items") == "Off" && x.data("live.midi.in.items") == "Off"; }),
+              "a link that is off lists \"%s\" and \"%s\"", x.data("live.midi.out.items").c_str(), x.data("live.midi.in.items").c_str());
+        CHECK(s.ports(0, 0), "a link that is off opened a port");
+
+        x.st->setData("midi.request", "detect");
+        CHECK(x.until([&] { return x.data("midi.out.name") == "Interface 2" && x.data("midi.in.name") == "Interface 1"; }),
+              "Detect found \"%s\" and \"%s\" (%s)", x.data("midi.out.name").c_str(), x.data("midi.in.name").c_str(), status(x).c_str());
+        CHECK(x.is("midi.device", 6) && x.is("midi.link", 1), "Detect left device number %g and the switch at %g", x.get("midi.device"), x.get("midi.link"));
+        CHECK(status(x) == "FS1R found, device number 6", "Detect said \"%s\"", status(x).c_str());
+        CHECK(x.until([&] { return x.is("midi.out", 3) && x.is("midi.in", 2) && s.ports(1, 1); }), "the link did not open the ports it found (rows %g and %g)",
+              x.get("midi.out"), x.get("midi.in"));
+        CHECK(x.data("live.midi.out.items") == "Off\nKeyboard\nInterface 1\nInterface 2\nInterface 3", "the outputs list \"%s\"", x.data("live.midi.out.items").c_str());
+        CHECK(s.strays == 0, "the search sent %d messages that were not its question", s.strays);
+        idle(x);
+        CHECK(sent() == 0, "connecting sent the FS1R %d bulks and %d parameter changes", s.count(0x00), s.count(0x10));
+
+        // an edit made while connected goes as it is made; Send takes the rest
+        x.set("part.volume.p1", 77);
+        CHECK(x.until([&] { return s.has({0xF0, 0x43, 0x15, 0x5E, 0x30, 0x00, 0x0B, 0x00, 77, 0xF7}); }), "part 1's volume did not go as a parameter change under device number 6");
+        CHECK(memory() != unitMemory(), "one edit made the FS1R's performance FSVR's");
+        x.st->setData("midi.request", "send.perf");
+        CHECK(agree(), "Send Performance left the FS1R with another performance or voice (%s)", status(x).c_str());
+
+        // edits go as parameter changes, a two-byte one whole, and a new effect type ahead of the parameters it resets
+        const int bulksThen = s.count(0x00);
+        CHECK(follows([&] { nudge("part.pan.p2"); nudge("fx.rev.p1"); nudge("op.2.v.eg_l3.p1"); }), "a part's, an effect's and a voice's edit did not reach the FS1R");
+        CHECK(follows([&] { nudge("fx.ins.type"); }), "a new insertion type left the FS1R with other parameters");
+        CHECK(s.count(0x00) == bulksThen, "%d edits went as bulks", s.count(0x00) - bulksThen);
+        // a load goes as bulks: a performance, a part's voice, and a program change the FS1R never hears
+        CHECK(follows([&] { x.set("perf.program", 2); }), "a performance loaded here did not reach the FS1R");
+        CHECK(follows([&] { nudge("part.program.p1"); }), "a part's new voice did not reach the FS1R");
+        CHECK(follows([&] { x.midi({0xC0, 7}); }), "a program change's performance did not reach the FS1R");
+        CHECK(!s.has({0xC0, 7}), "the FS1R heard the program change, and would load a performance of its own");
+        CHECK(follows([&] { x.midi({0xF0, 0x43, 0x10, 0x5E, 0x31, 0x00, 0x02, 0x00, 0x09, 0xF7}); }), "a part's voice number from the host's sysex did not reach the FS1R");
+        CHECK(s.count(0x00) > bulksThen, "three loads sent no bulk");
+
+        // what FSVR is played with goes on, while Thru is on
+        x.midi({0x90, 60, 100});
+        x.midi({0x80, 60, 0});
+        CHECK(x.until([&] { return s.has({0x90, 60, 100}) && s.has({0x80, 60, 0}); }), "a note did not reach the FS1R");
+        x.set("midi.thru", 0);
+        x.run(2);
+        x.midi({0x90, 62, 100});
+        x.midi({0x80, 62, 0});
+        idle(x);
+        CHECK(!s.has({0x90, 62, 100}), "a note reached the FS1R with Thru off");
+        x.set("midi.thru", 1);
+
+        // Receive brings the FS1R's memory, and none of it goes back
+        s.panel({0xF0, 0x43, 0x15, 0x5E, 0x31, 0x00, 0x0B, 0x00, 33, 0xF7}, false);   // part 2's volume, set at the unit and not sent
+        idle(x);
+        int sentThen = sent();
+        x.st->setData("midi.request", "get.perf");
+        CHECK(x.until([&] { return x.is("part.volume.p2", 33); }) && agree(), "Receive Performance left part 2's volume at %g", x.get("part.volume.p2"));
+        idle(x);
+        CHECK(sent() == sentThen, "Receive sent the FS1R %d messages of its own memory back, the last %s", sent() - sentThen, s.last().c_str());
+
+        // the unit's own panel: FSVR follows, and says nothing back
+        s.panel({0xF0, 0x43, 0x15, 0x5E, 0x32, 0x00, 0x0B, 0x00, 44, 0xF7});
+        CHECK(x.until([&] { return x.is("part.volume.p3", 44); }) && agree(), "an edit at the FS1R left part 3's volume at %g", x.get("part.volume.p3"));
+        idle(x);
+        CHECK(sent() == sentThen, "an edit at the FS1R went back to it (%s)", s.last().c_str());
+
+        // the unit moved to device number 9: whatever it sends says so, and FSVR addresses it by that
+        s.panel({0xF0, 0x43, 0x15, 0x5E, 0x00, 0x00, 0x49, 0x00, 0x08, 0xF7}, false);
+        s.panel({0xF0, 0x43, 0x18, 0x5E, 0x33, 0x00, 0x0B, 0x00, 55, 0xF7});
+        CHECK(x.until([&] { return x.is("midi.device", 9) && x.is("part.volume.p4", 55); }), "the FS1R's new device number left ours at %g", x.get("midi.device"));
+        CHECK(follows([&] { nudge("part.pan.p1"); }), "an edit did not reach the FS1R under its new device number");
+
+        // the system goes when sent, and keeps the unit's own device number
+        nudge("sys.tune");
+        x.st->setData("midi.request", "send.system");
+        const auto systemOf = [](const std::vector<uint8_t>& dump) { return std::vector<uint8_t>(dump.begin() + 9, dump.begin() + 9 + 76); };
+        const auto sameSystem = [&] {   // but for the device number, which stays each one's own
+            return x.until([&] {
+                std::vector<uint8_t> d;
+                s.unit.getState(d);
+                x.proc->saving();
+                std::vector<uint8_t> ours = systemOf(unb64(x.data("fsvr.engine"))), theirs = systemOf(d);
+                const bool number = theirs[0x49] == 8 && ours[0x49] != 8;
+                ours[0x49] = theirs[0x49] = 0;
+                return number && ours == theirs;
+            });
+        };
+        CHECK(sameSystem(), "Send System left the FS1R with other system settings, or another device number");
+        {
+            std::vector<uint8_t> d;
+            s.unit.getState(d);
+            s.panel({0xF0, 0x43, 0x18, 0x5E, 0x00, 0x00, 0x12, 0x00, (uint8_t)!d[9 + 0x12], 0xF7}, false);   // bank select receive, set at the unit
+        }
+        x.st->setData("midi.request", "get.system");
+        CHECK(sameSystem(), "Receive System left FSVR with other system settings, or the FS1R's device number");
+
+        // Local off: FSVR plays the FS1R and is silent itself
+        x.set("midi.local", 0);
+        x.run(4);
+        x.peak = 0;
+        x.midi({0x90, 60, 100});
+        x.run(20);
+        CHECK(x.peak == 0, "Local off left FSVR sounding (%g)", x.peak);
+        x.set("midi.local", 1);
+        x.run(20);
+        CHECK(x.peak > 0, "Local on, FSVR is silent");
+        x.midi({0x80, 60, 0});
+        x.run(4);
+
+        // a port that goes and comes back
+        {
+            std::lock_guard<std::mutex> g(s.lock);
+            s.outs.erase(s.outs.begin() + 2);
+        }
+        CHECK(x.until([&] { return status(x) == "Interface 2 is not connected"; }), "an unplugged output reads \"%s\"", status(x).c_str());
+        CHECK(x.data("live.midi.out.items") == "Off\nKeyboard\nInterface 1\nInterface 3\nInterface 2 (not connected)" && x.is("midi.out", 4),
+              "an unplugged output lists as \"%s\", row %g", x.data("live.midi.out.items").c_str(), x.get("midi.out"));
+        CHECK(s.ports(0, 1), "the unplugged output is still open");
+        {
+            std::lock_guard<std::mutex> g(s.lock);
+            s.outs.insert(s.outs.begin() + 2, "Interface 2");
+        }
+        CHECK(x.until([&] { return status(x) == "Connected both ways" && s.ports(1, 1) && x.is("midi.out", 3); }), "the output came back as \"%s\"", status(x).c_str());
+
+        // a port another program has, and has no more
+        x.set("midi.link", 0);
+        CHECK(x.until([&] { return s.ports(0, 0) && status(x) == "Not connected"; }), "the switch off left a port open (\"%s\")", status(x).c_str());
+        s.busy = "Interface 1";
+        x.set("midi.link", 1);
+        CHECK(x.until([&] { return status(x) == "Cannot open Interface 1: another program has it"; }), "a port in use reads \"%s\"", status(x).c_str());
+        CHECK(s.ports(1, 0), "the output did not open beside an input in use");
+        s.busy.clear();
+        CHECK(x.until([&] { return status(x) == "Connected both ways" && s.ports(1, 1); }), "the freed port reads \"%s\"", status(x).c_str());
+
+        // a session brings the link back, and sends the FS1R nothing
+        x.proc->saving();
+        const std::string session = x.st->save();
+        x.set("midi.link", 0);
+        CHECK(x.until([&] { return s.ports(0, 0); }), "the switch off left a port open");
+        sentThen = sent();
+        {
+            Rig y;
+            y.st->load(session);
+            CHECK(y.until([&] { return status(y) == "Connected both ways" && s.ports(1, 1); }), "the session's link came back as \"%s\"", status(y).c_str());
+            CHECK(y.is("midi.out", 3) && y.is("midi.in", 2) && y.is("midi.device", 9), "the session's ports came back as rows %g and %g, device number %g",
+                  y.get("midi.out"), y.get("midi.in"), y.get("midi.device"));
+            idle(y);
+            CHECK(sent() == sentThen, "a session coming back sent the FS1R %d messages", sent() - sentThen);
+        }
+        CHECK(s.ports(0, 0), "an instance that went left a port open");
+
+        // the FS1R answers on a port only the host has open: the search hears it with the host's MIDI
+        {
+            Rig z;
+            const auto cable = [&](bool viaHost, const char* unitIn) {
+                std::lock_guard<std::mutex> g(s.lock);
+                s.viaHost = viaHost;
+                s.unitIn = unitIn;
+            };
+            cable(true, "Interface 2");
+            z.st->setData("midi.request", "detect");
+            CHECK(z.until([&] {
+                std::vector<std::vector<uint8_t>> in;
+                {
+                    std::lock_guard<std::mutex> g(s.lock);
+                    in.swap(s.host);
+                }
+                for (auto& m : in) z.proc->midi(0, m.data(), (int)m.size());
+                return z.data("midi.out.name") == "Interface 2";
+            }), "an answer through the host's MIDI found \"%s\" (%s)", z.data("midi.out.name").c_str(), status(z).c_str());
+            CHECK(z.data("midi.in.name").empty() && status(z) == "FS1R found, but the port from it is open as FSVR's own MIDI input",
+                  "an answer through the host's MIDI said \"%s\"", status(z).c_str());
+            cable(false, "nowhere");   // and no FS1R at all
+            z.st->setData("midi.request", "detect");
+            CHECK(z.until([&] { return status(z) == "No FS1R answered on 4 outputs"; }), "a search with no FS1R said \"%s\"", status(z).c_str());
+            cable(false, "Interface 2");
+        }
+    }
+
     // A library the instance cannot read says so on the status line, rather than every bank just vanishing:
     // macOS refuses ~/Documents to an app it has no grant for, and the import then wrote a file nobody saw.
     {
@@ -1249,6 +1556,6 @@ int main() {
     }
 
     fs::remove_all(tmp, ec);
-    if (!fails) std::printf("check_plugin: factory banks, sessions, Import (files, several, a folder), the bank browser, morph (off), Import Audio, program change, panic, the monitor, Save to Bank, .fsvr presets, the right-click menus, a preset's Fseq after a reopen, a host's performance bulk, the part lamp, the Init and last patches, ratings, and an unreadable library all pass\n");
+    if (!fails) std::printf("check_plugin: factory banks, sessions, Import (files, several, a folder), the bank browser, morph (off), Import Audio, program change, panic, the monitor, Save to Bank, .fsvr presets, the right-click menus, a preset's Fseq after a reopen, a host's performance bulk, the part lamp, the Init and last patches, ratings, the link to a real FS1R, and an unreadable library all pass\n");
     return fails ? 1 : 0;
 }

@@ -1,0 +1,816 @@
+{
+ "size": [
+  740,
+  342
+ ],
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "frame",
+   "rect": [
+    0,
+    20,
+    740,
+    322
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "title",
+   "rect": [
+    0,
+    0,
+    152,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "FS1R Hardware",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "button",
+   "name": "link",
+   "rect": [
+    16,
+    38,
+    708,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Connect to a real FS1R",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "midi.link",
+   "tip": "FSVR opens two MIDI ports of its own to an FS1R, and plays and edits it as well as itself"
+  },
+  {
+   "type": "plate",
+   "name": "out_label",
+   "rect": [
+    16,
+    68,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "To FS1R",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "out",
+   "rect": [
+    246,
+    68,
+    478,
+    18
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "captionFromItem": true,
+   "param": "midi.out",
+   "itemsData": "live.midi.out.items",
+   "tip": "The MIDI output the FS1R's MIDI IN is on"
+  },
+  {
+   "type": "plate",
+   "name": "in_label",
+   "rect": [
+    16,
+    98,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "From FS1R",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "in",
+   "rect": [
+    246,
+    98,
+    478,
+    18
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "captionFromItem": true,
+   "param": "midi.in",
+   "itemsData": "live.midi.in.items",
+   "tip": "The MIDI input the FS1R's MIDI OUT is on, which FSVR is not also played from"
+  },
+  {
+   "type": "plate",
+   "name": "device_label",
+   "rect": [
+    16,
+    128,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Device Number",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "device",
+   "rect": [
+    246,
+    128,
+    130,
+    18
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "captionFromItem": true,
+   "param": "midi.device",
+   "items": [
+    {
+     "label": "1",
+     "value": 1
+    },
+    {
+     "label": "2",
+     "value": 2
+    },
+    {
+     "label": "3",
+     "value": 3
+    },
+    {
+     "label": "4",
+     "value": 4
+    },
+    {
+     "label": "5",
+     "value": 5
+    },
+    {
+     "label": "6",
+     "value": 6
+    },
+    {
+     "label": "7",
+     "value": 7
+    },
+    {
+     "label": "8",
+     "value": 8
+    },
+    {
+     "label": "9",
+     "value": 9,
+     "columnBreak": true
+    },
+    {
+     "label": "10",
+     "value": 10
+    },
+    {
+     "label": "11",
+     "value": 11
+    },
+    {
+     "label": "12",
+     "value": 12
+    },
+    {
+     "label": "13",
+     "value": 13
+    },
+    {
+     "label": "14",
+     "value": 14
+    },
+    {
+     "label": "15",
+     "value": 15
+    },
+    {
+     "label": "16",
+     "value": 16
+    }
+   ],
+   "tip": "The FS1R's own device number: its sysex goes out under it"
+  },
+  {
+   "type": "button",
+   "name": "detect",
+   "rect": [
+    612,
+    126,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Detect",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "detect"
+    }
+   },
+   "tip": "Asks every MIDI output for an FS1R under every device number, and sets the two ports and the number from where it answers"
+  },
+  {
+   "type": "textbox",
+   "name": "status",
+   "rect": [
+    16,
+    158,
+    708,
+    18
+   ],
+   "key": "live.midi.status",
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    2
+   ],
+   "tip": "How the link stands, and what it last did"
+  },
+  {
+   "type": "button",
+   "name": "thru",
+   "rect": [
+    16,
+    188,
+    708,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Pass MIDI input on to the FS1R",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "midi.thru",
+   "tip": "What FSVR is played with goes on to the FS1R: notes, controllers, clock and an editor's sysex"
+  },
+  {
+   "type": "button",
+   "name": "sync",
+   "rect": [
+    16,
+    218,
+    708,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Send edits and loads to the FS1R",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "midi.sync",
+   "tip": "Every edit, and every performance or voice loaded, reaches the FS1R as it happens here. The system settings and the Fseq go when sent below"
+  },
+  {
+   "type": "button",
+   "name": "local",
+   "rect": [
+    16,
+    248,
+    708,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FSVR sounds too",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "midi.local",
+   "tip": "Off, FSVR is silent while the port to the FS1R is open: the FS1R is what plays"
+  },
+  {
+   "type": "plate",
+   "name": "send_label",
+   "rect": [
+    16,
+    278,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Send to FS1R",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "send_perf",
+   "rect": [
+    246,
+    276,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Performance",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "send.perf"
+    }
+   },
+   "tip": "The performance and its four voices, into the FS1R's edit buffers"
+  },
+  {
+   "type": "button",
+   "name": "send_voice",
+   "rect": [
+    368,
+    276,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Voice",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "send.voice"
+    }
+   },
+   "tip": "The selected part's voice, into that part's edit buffer"
+  },
+  {
+   "type": "button",
+   "name": "send_fseq",
+   "rect": [
+    490,
+    276,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Fseq",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "send.fseq"
+    }
+   },
+   "tip": "The Fseq, into the FS1R's internal Fseq of the number the performance plays, over what that memory holds"
+  },
+  {
+   "type": "button",
+   "name": "send_system",
+   "rect": [
+    612,
+    276,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "System",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "send.system"
+    }
+   },
+   "tip": "The system settings, but for the device number"
+  },
+  {
+   "type": "plate",
+   "name": "get_label",
+   "rect": [
+    16,
+    308,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Receive from FS1R",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "get_perf",
+   "rect": [
+    246,
+    306,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Performance",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "get.perf"
+    }
+   },
+   "tip": "The FS1R's performance and its four voices, in place of FSVR's"
+  },
+  {
+   "type": "button",
+   "name": "get_voice",
+   "rect": [
+    368,
+    306,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Voice",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "get.voice"
+    }
+   },
+   "tip": "The FS1R's voice of the selected part"
+  },
+  {
+   "type": "button",
+   "name": "get_fseq",
+   "rect": [
+    490,
+    306,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Fseq",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "get.fseq"
+    }
+   },
+   "tip": "The FS1R's Fseq of the bank and number the performance plays"
+  },
+  {
+   "type": "button",
+   "name": "get_system",
+   "rect": [
+    612,
+    306,
+    112,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "System",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "midi.request": "get.system"
+    }
+   },
+   "tip": "The FS1R's system settings, but for the device number"
+  }
+ ]
+}
