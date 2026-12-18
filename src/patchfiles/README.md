@@ -6,12 +6,12 @@ One entry point, `readPatches(bytes, name, report, pending)`. A file is sniffed 
 
 | File | What |
 |---|---|
-| `patchfiles.h` | `Item`, `Bank`, `Report`, `Pending`; `readPatches`; `vmemRenamed` and `vmemBlanked`, a VMEM voice edited in its slot |
+| `patchfiles.h` | `Item`, `Bank`, `Report`, `Pending`; `readPatches`; `vmemRenamed` and `vmemBlanked`, a VMEM voice edited in its slot; `Meta`, what a patch file says beyond its sysex |
 | `reading.h` | what the dispatcher, containers and formats share: `Message`, `Reading`, each container's and format's entry |
-| `read.cpp` | `readPatches`: the containers in order (SMF, `.fsvr`, MiniDexed, headerless, sysex), then the formats on each message; why a message nobody took was skipped |
+| `read.cpp` | `readPatches`: the containers in order (SMF, `.synp` and `.fsvr`, MiniDexed, headerless, sysex), then the formats on each message; why a message nobody took was skipped |
 | `dx7.h`, `dx7.cpp` | DX7 voice data: VCED and ACED messages, the VMEM record packed and unpacked, clamping to the DX7's ranges, INIT VOICE, an AMEM slot as an ACED |
 | `container_sysex.cpp` | a sysex stream: a `.syx`, and an `.fs1`, which is the same messages; a stream whose bulks lost an F7 or a checksum, mended |
-| `container_fsvr.cpp` | FSVR's own `.fsvr` preset: XML whose `<sysex>` is the stream in base64 |
+| `container_fsvr.cpp` | a patch file: a `.synp` (synp's `synp/synp.h`, from the submodule `synp/`), whose sysex payloads are the stream, and FSVR's older `.fsvr`, XML whose `<sysex>` is the stream in base64. A zip synp does not read as a `.synp` is not read |
 | `container_minidexed.cpp` | a MiniDexed `performance.ini`: its first four tone generators with voice data as one FS1R performance and their VCEDs; the rest reported |
 | `container_smf.cpp` | a Standard MIDI File's sysex events, in order |
 | `container_headerless.cpp` | a 4096-byte VMEM with no frame (or one within 256 bytes of header or tail, or several), and bare 155- or 156-byte VCEDs |

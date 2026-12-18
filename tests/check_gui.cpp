@@ -301,7 +301,7 @@ int main() {
                 for (auto& t : a->vars) types += ";" + t.second;
             types += ";";
             CHECK(a && a->type == Action::File && a->target == "open" && a->key == "patch.import" && a->multiple, "Import... is not an open of several files to patch.import");
-            for (const char* t : {"syx", "fs1", "fsvr", "mid", "ini", "bin", "dat", "dx7voice", "*"})
+            for (const char* t : {"syx", "fs1", "synp", "fsvr", "mid", "ini", "bin", "dat", "dx7voice", "*"})
                 CHECK(types.find(";" + std::string(t) + ";") != std::string::npos, "Import...'s dialog does not list %s (%s)", t, types.c_str());
         }
         // With nothing of ours open, Escape is nobody's: the platform forwards exactly what keyDown refuses,
@@ -1117,10 +1117,10 @@ int main() {
             u.set("perf.program", 4);
             CHECK(u.until([&] { return u.data("perf.name") == "Snow Decay"; }), "A005 did not load");
             u.click("pages/list/startup/init_set");
-            CHECK(u.until([&] { return there(dir / "Init.fsvr") && u.data("opt.init_name") == "Snow Decay"; }),
+            CHECK(u.until([&] { return there(dir / "Init.synp") && u.data("opt.init_name") == "Snow Decay"; }),
                   "Use Current did not make Snow Decay the Init Patch (\"%s\")", u.data("opt.init_name").c_str());
             u.click("pages/list/startup/init_clear");
-            CHECK(u.until([&] { return !there(dir / "Init.fsvr") && u.data("opt.init_name") == "A001 Zap ! (factory)"; }), "Use Factory left the Init Patch");
+            CHECK(u.until([&] { return !there(dir / "Init.synp") && u.data("opt.init_name") == "A001 Zap ! (factory)"; }), "Use Factory left the Init Patch");
             // Init Current Patch asks first, then loads the Init Patch and leaves the system settings alone
             u.set("sys.pgm_mode", 1);
             u.set("perf.program", 2);

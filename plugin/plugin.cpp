@@ -11,6 +11,7 @@
 #include "display/egview.h"
 #include "engine/tuning.h"
 #include "library.h"
+#include "patchfile.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -469,7 +470,7 @@ public:
         // What the LCD and the browser name is what plays: the worker's first look loads the Init Patch (Options), else
         // that factory performance (A001), unless a session arrives first. The standalone's app brings back the state
         // it closed with as a session: Load Last Patch keeps it, and otherwise the Init Patch plays over it (restore).
-        if (std::filesystem::exists(std::filesystem::u8path(optionsFile("Init.fsvr")))) startup = optionsFile("Init.fsvr");
+        if (const std::string init = initFile(); !init.empty()) startup = init;
         else sel[(size_t)perfProgram] = std::nan("");
         st.setData("library.dir", (std::filesystem::u8path(lib.dir) / "").u8string());
         st.setData("fsvr.version", FSVR_VERSION);   // the About box's header
@@ -608,7 +609,7 @@ private:
     int speedSent = -1, filter32Sent = -1, polySent = -1;   // the audio thread's: the speed, filter voices and polyphony the engine has
     double gainSent = -1;                                    // and the Master Volume it has
     bool standalone = st.data("live.standalone") == "1";   // the format layer says so before we start
-    std::string startup;               // the .fsvr a fresh instance plays first, if not A001
+    std::string startup;               // the patch file a fresh instance plays first, if not A001
     bool restoredOnce = false;         // a session has come back since we started
     const std::chrono::steady_clock::time_point created = std::chrono::steady_clock::now();
 
@@ -1569,7 +1570,7 @@ private:
             }
     }
 
-    // Import, a pick or a drop of any patch files: one .fsvr alone plays and opens Save (importPreset). Else a
+    // Import, a pick or a drop of any patch files: one .synp or .fsvr alone plays and opens Save (importPreset). Else a
     // file becomes a bank of the library, named after it, and what it holds first loads (its first performance,
     // else its first voice into the selected part, else its first Fseq). Several files, one path a line, or a
     // folder walked through its subfolders, share one bank, named after the folder.
@@ -1762,29 +1763,8 @@ private:
         return e;
     }
 
-    static std::string xmlEscape(const std::string& s) {
-        std::string o;
-        for (char c : s) o += c == '&' ? "&amp;" : c == '<' ? "&lt;" : c == '>' ? "&gt;" : c == '"' ? "&quot;" : std::string(1, c);
-        return o;
-    }
-
-    static std::string xmlText(const std::string& doc, const std::string& tag) {   // the first <tag ...>text</tag>
-        size_t a = doc.find("<" + tag), e = std::string::npos;
-        if (a != std::string::npos) a = doc.find('>', a);
-        if (a != std::string::npos) e = doc.find("</" + tag + ">", ++a);
-        if (e == std::string::npos) return {};
-        std::string s = doc.substr(a, e - a), o;
-        static const std::pair<const char*, char> ents[] = {{"&amp;", '&'}, {"&lt;", '<'}, {"&gt;", '>'}, {"&quot;", '"'}, {"&apos;", '\''}};
-        for (size_t i = 0; i < s.size(); ++i) {
-            bool hit = false;
-            for (auto& en : ents)
-                if (s.compare(i, std::strlen(en.first), en.first) == 0) { o += en.second; i += std::strlen(en.first) - 1; hit = true; break; }
-            if (!hit) o += s[i];
-        }
-        return o;
-    }
-
-    // Export Preset: FSVR's own .fsvr, XML so it can carry more than the FS1R's bytes later on. Version 1 holds the name, the category and the sysex a performance and its voices and Fseq load from.
+    // Export Preset: a patch file, .synp (patchfile.h): the sysex a performance and its voices and Fseq load from, and
+    // meta.json with its name and category. FSVR's older .fsvr presets, XML, still import.
     void exportPreset(const std::string& path) {
         bool ok;
         {
@@ -1796,17 +1776,24 @@ private:
     }
 
     bool writePreset(const std::string& path) {   // under ctl
-        const std::string name = perfName();
-        const std::vector<uint8_t> bytes = presetBytes(name);
-        const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<fsvr version=\"1\" type=\"performance\">\n  <name>" + xmlEscape(name) +
-                                "</name>\n  <category>" + xmlEscape(kCategories[std::clamp((int)model.perf[14], 0, 22)]) +
-                                "</category>\n  <sysex encoding=\"base64\">" + b64(bytes.data(), bytes.size()) + "</sysex>\n</fsvr>\n";
-        return writeFile(path, std::vector<uint8_t>(xml.begin(), xml.end()));
+        PatchFile f;
+        f.kind = "performance";
+        f.name = perfName();
+        f.category = std::clamp((int)model.perf[14], 0, 22);
+        f.syx = presetBytes(f.name);
+        // Over a file of the same patch, the same sysex, it stays that patch: its uid and what its file says are
+        // kept, and a save that would not change its content writes nothing.
+        std::vector<uint8_t> was;
+        PatchFile old;
+        const bool same = readFile(path, was) && readPatchFile(was, old) && old.kind == f.kind && old.syx == f.syx;
+        if (same) f.file = std::move(old.file);
+        const std::vector<uint8_t> bytes = writePatchFile(f, same ? was : std::vector<uint8_t>{});
+        return bytes.empty() || writeFile(path, bytes);
     }
 
     // ---- options: the Options page, kept for every instance ---------------------------------------
 
-    // <Documents>/FSVR (the library's folder's parent), where Settings.json and Init.fsvr live.
+    // <Documents>/FSVR (the library's folder's parent), where Settings.json and Init.synp live.
     std::string optionsFile(const char* name) const { return (std::filesystem::u8path(lib.dir).parent_path() / name).u8string(); }
 
     static const char* optionKey(size_t k) { return k < kScale ? kOptions[k].first : "scale"; }
@@ -1943,14 +1930,26 @@ private:
         writeRatings();
     }
 
+    // The Init Patch's file: Init.synp, else an Init.fsvr as FSVR wrote it before patch files (XML); "" for none.
+    static constexpr const char* kInit = "Init.synp";
+    static constexpr const char* kInitOld = "Init.fsvr";
+    std::string initFile() const {
+        std::error_code ec;
+        for (const char* name : {kInit, kInitOld})
+            if (std::filesystem::exists(std::filesystem::u8path(optionsFile(name)), ec)) return optionsFile(name);
+        return {};
+    }
+
     std::string initName() {
         std::vector<uint8_t> raw;
-        if (!readFile(optionsFile("Init.fsvr"), raw)) return "A001 Zap ! (factory)";
-        const std::string name = trimmed(xmlText(std::string(raw.begin(), raw.end()), "name"));
+        const std::string init = initFile();
+        if (init.empty() || !readFile(init, raw)) return "A001 Zap ! (factory)";
+        PatchFile f;
+        const std::string name = readPatchFile(raw, f) ? trimmed(f.name) : std::string();
         return name.empty() ? "Untitled" : name;
     }
 
-    // A .fsvr as the Init Patch, under ctl: it plays under its own name, in no bank.
+    // A patch file as the Init Patch, under ctl: it plays under its own name, in no bank.
     void playInit(const std::string& path) {
         const std::string name = playPreset(path);
         if (name.empty()) return;
@@ -1963,8 +1962,7 @@ private:
 
     // The Init Patch, or the factory's A001 when none is set: under ctl.
     void playInitPatch() {
-        const std::string init = optionsFile("Init.fsvr");
-        if (std::filesystem::exists(std::filesystem::u8path(init))) return playInit(init);
+        if (const std::string init = initFile(); !init.empty()) return playInit(init);
         put(perfProgram, 0);
         loadFactoryPerf(0);
     }
@@ -1977,12 +1975,14 @@ private:
         } else if (r == "init_set") {
             std::error_code ec;
             std::filesystem::create_directories(std::filesystem::u8path(optionsFile("")), ec);
-            if (!writePreset(optionsFile("Init.fsvr"))) { message("Cannot write " + optionsFile("Init.fsvr")); return; }
-            st.setData("opt.init_name", initName());
-            message("The Init Patch is now \"" + initName() + "\"");
+            if (!writePreset(optionsFile(kInit))) { message("Cannot write " + optionsFile(kInit)); return; }
+            std::filesystem::remove(std::filesystem::u8path(optionsFile(kInitOld)), ec);   // an older one would play again when this one goes
+            const std::string name = initName();
+            st.setData("opt.init_name", name);
+            message("The Init Patch is now \"" + name + "\"");
         } else if (r == "init_clear") {
             std::error_code ec;
-            std::filesystem::remove(std::filesystem::u8path(optionsFile("Init.fsvr")), ec);
+            for (const char* name : {kInit, kInitOld}) std::filesystem::remove(std::filesystem::u8path(optionsFile(name)), ec);
             st.setData("opt.init_name", initName());
             message("The Init Patch is the factory's A001 Zap ! again");
         } else if (r == "init_patch") {   // the Init Patch, the system settings left alone
@@ -1996,16 +1996,16 @@ private:
         }
     }
 
-    // A .fsvr file's performance, its voices and its Fseq into the engine, under ctl. Its name, or "" with a
-    // message when it is not one.
+    // A patch file's performance (a .synp, or an older XML .fsvr), its voices and its Fseq into the engine, under
+    // ctl. Its name, or "" with a message when it is not one.
     std::string playPreset(const std::string& path) {
         std::vector<uint8_t> raw;
         if (!readFile(path, raw)) { message("Cannot read " + path); return {}; }
-        const std::string doc(raw.begin(), raw.end());
-        if (doc.find("<fsvr") == std::string::npos) { message(std::filesystem::u8path(path).filename().u8string() + " is not an FSVR preset"); return {}; }
-        const Bank b = readPatches(raw, "");
+        PatchFile file;
+        if (!readPatchFile(raw, file)) { message(std::filesystem::u8path(path).filename().u8string() + " is not an FSVR preset"); return {}; }
+        const Bank b = readPatches(file.syx, "");
         if (b.perfs.empty()) { message("No performance in " + std::filesystem::u8path(path).filename().u8string()); return {}; }
-        std::string name = trimmed(xmlText(doc, "name")).substr(0, 12);
+        std::string name = trimmed(file.name).substr(0, 12);
         if (name.empty()) name = b.perfs[0].name;
         dev.allNotesOff();
         dev.loadSyx(b.perfs[0].syx.data(), b.perfs[0].syx.size(), 0, 0);
@@ -2014,15 +2014,13 @@ private:
         return name;
     }
 
-    static bool isPreset(const std::string& path) {   // a .fsvr, by its content
+    static bool isPreset(const std::string& path) {   // a .synp or an XML .fsvr holding a performance, by its content
         std::vector<uint8_t> raw;
-        if (!readFile(path, raw)) return false;
-        const std::string doc(raw.begin(), raw.begin() + (long)std::min<size_t>(raw.size(), 4096));
-        const size_t at = doc.find_first_not_of(" \t\r\n\xEF\xBB\xBF");
-        return at != std::string::npos && doc[at] == '<' && doc.find("<fsvr") != std::string::npos;
+        PatchFile f;
+        return readFile(path, raw) && readPatchFile(raw, f) && !readPatches(f.syx, "").perfs.empty();   // a voice or an Fseq alone is a bank of one
     }
 
-    // One .fsvr imported: the preset plays at once, and the Save modal opens on its name.
+    // One patch file imported: the preset plays at once, and the Save modal opens on its name.
     void importPreset(const std::string& path) {
         std::lock_guard<std::mutex> g(ctl);
         const std::string name = playPreset(path);

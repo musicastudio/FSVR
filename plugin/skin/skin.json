@@ -1117,7 +1117,7 @@
   {"chord": "f4", "set": {"part": "p4"}},
   {"chord": "shift+f1", "modal": "dialog_about"},
   {"chord": "ctrl+s", "modal": "dialog_save", "data": {"save.open": "1", "save.then_close": ""}},
-  {"chord": "ctrl+o", "file": "open", "key": "patch.import", "multiple": true, "types": {"Patch files": "syx;fs1;fsvr;mid;midi;ini;bin;dat;dx7;dx7voice", "All files": "*"}, "title": "Import"},
+  {"chord": "ctrl+o", "file": "open", "key": "patch.import", "multiple": true, "types": {"Patch files": "syx;fs1;synp;fsvr;mid;midi;ini;bin;dat;dx7;dx7voice", "All files": "*"}, "title": "Import"},
   {"chord": "ctrl+comma", "goto": "page_options", "stack": "pages"}
  ],
  "steppers": {

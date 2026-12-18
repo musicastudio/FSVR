@@ -2709,7 +2709,7 @@
       "key": "patch.import",
       "multiple": true,
       "types": {
-       "Patch files": "syx;fs1;fsvr;mid;midi;ini;bin;dat;dx7;dx7voice",
+       "Patch files": "syx;fs1;synp;fsvr;mid;midi;ini;bin;dat;dx7;dx7voice",
        "All files": "*"
       },
       "title": "Import"
@@ -2779,9 +2779,9 @@
       "file": "save",
       "key": "fsvr.export",
       "types": {
-       "FSVR preset": "fsvr"
+       "Patch file": "synp"
       },
-      "name": "{data:perf.name|Preset}.fsvr",
+      "name": "{data:perf.name|Preset}.synp",
       "title": "Export Preset"
      }
     },

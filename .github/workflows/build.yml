@@ -26,6 +26,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true   # synp/, the patch file format
       # Comments describe what the code does: no firmware addresses, decompiler labels or research trail (AGENTS.md, The rules).
       - name: No firmware labels
         if: matrix.os == 'ubuntu-latest'
@@ -64,6 +66,8 @@ jobs:
     runs-on: ${{ startsWith(matrix.name, 'windows') && 'windows-latest' || matrix.name == 'linux' && 'ubuntu-24.04' || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true   # synp/, the patch file format
       # The editor is an X11 window. The standalone's audio is clap-wrapper's PipeWire and JACK backends and
       # its MIDI the ALSA sequencer, each built only when its headers are there: without libpipewire-0.3-dev
       # the app has JACK alone, and a PipeWire desktop never sees it (FSVR#57).

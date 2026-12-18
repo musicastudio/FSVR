@@ -16,14 +16,20 @@ pushd "%~dp0"
 call "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 if not exist build mkdir build
 if not exist bin mkdir bin
+rem Patch files are .synp, read and written by synp's C++ library: synp\, a git submodule, its format's sources.
+if not exist synp\cpp\src\synp.cpp (
+  echo synp\ is a git submodule and is not checked out: git submodule update --init
+  exit /b 1
+)
+set SYNP=synp\cpp\src\json.cpp synp\cpp\src\zip.cpp synp\cpp\src\synp.cpp synp\cpp\src\riff.cpp
 set MATHDEF=
 rem The two hosts and the filters and effects are bit-exact only without FMA contraction, so they are compiled apart.
 rem VS 2022 does not contract under /fp:precise (tools\dsp_bench.cpp writes the same bytes as under /fp:strict).
 set VOP3FLAGS=/nologo /O2 /EHsc /W3 /std:c++20 /fp:precise /I src
 rem The engine too: its lane kernels replay the scalar arithmetic operation for operation (fm::selfcheck tests it).
-set ENGINEFLAGS=/nologo /O2 /EHsc /W3 /std:c++17 /fp:precise
+set ENGINEFLAGS=/nologo /O2 /EHsc /W3 /std:c++17 /fp:precise /I synp\cpp\include
 set VOP3OBJ=build\vop3host\*.obj build\vop3host\isa0\*.obj build\vop3host\isa1\*.obj build\vop3host\isa2\*.obj
-set ENGINE=src\tonegen\*.cpp src\engine\render.cpp src\engine\controllers.cpp src\engine\fseq.cpp src\engine\midi.cpp src\engine\notes.cpp src\presets\patch.cpp src\presets\rom.cpp src\math\fastmath.cpp src\kernel\tonegen.cpp src\patchfiles\*.cpp
+set ENGINE=src\tonegen\*.cpp src\engine\render.cpp src\engine\controllers.cpp src\engine\fseq.cpp src\engine\midi.cpp src\engine\notes.cpp src\presets\patch.cpp src\presets\rom.cpp src\math\fastmath.cpp src\kernel\tonegen.cpp src\patchfiles\*.cpp %SYNP%
 rem The tone generator's lane kernel, once per instruction set (src\kernel\README.md), linked with the engine.
 set TGOBJ=build\kernel\isa0\*.obj build\kernel\isa1\*.obj build\kernel\isa2\*.obj
 if defined FSVR_MATH set MATHDEF=/DFSVR_MATH=%FSVR_MATH%

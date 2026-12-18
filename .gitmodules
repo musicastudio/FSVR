@@ -1,0 +1,3 @@
+[submodule "synp"]
+	path = synp
+	url = https://github.com/WouterVanNifterick/synp.git

@@ -1,10 +1,11 @@
 // check_plugin: the FSVR processor end to end, as a host drives it but without one: its State (the skin's
 // params and text data), its worker and its audio, a block at a time. The factory banks, a sysex param
 // round trip through a saved session, Import into the bank manager, a pick from a user bank, the
-// morph square, Import Audio, program change, panic and the monitor, Save to Bank, .fsvr presets and the
+// morph square, Import Audio, program change, panic and the monitor, Save to Bank, .synp and .fsvr presets and the
 // browser's right-click menus. Exits non-zero on any failure.
 //   build/<dir>/Release/check_plugin      (ctest runs it as "plugin")
 #include <hollow/hollow.h>
+#include "patchfile.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -542,6 +543,13 @@ int main() {
         }
         return o;
     };
+    // A .fsvr as FSVR exported it before the .synp: XML whose <sysex> is the stream in base64.
+    auto oldPreset = [&](const std::string& name, const std::vector<uint8_t>& syx) {
+        const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<fsvr version=\"1\" type=\"performance\">\n  <name>" + name +
+                                "</name>\n  <sysex encoding=\"base64\">" + synp::json::base64(syx) + "</sysex>\n</fsvr>\n";
+        return std::vector<uint8_t>(xml.begin(), xml.end());
+    };
+    auto bytesOf = [](const fs::path& p) { std::ifstream f(p, std::ios::binary); return std::vector<uint8_t>((std::istreambuf_iterator<char>(f)), {}); };
     auto bulks = [](const std::vector<uint8_t>& d) {   // address high and data of each bulk but the system's
         std::vector<std::pair<int, std::vector<uint8_t>>> out;
         for (size_t i = 0; i + 11 < d.size();) {
@@ -689,24 +697,45 @@ int main() {
               a.data("live.browse.filter").c_str());
     }
 
-    // Export Preset writes .fsvr XML; importing it loads it and opens the Save modal on its name.
-    const fs::path preset = tmp / "Int Perf.fsvr";
+    // Export Preset writes a .synp, a patch file; importing it loads it and opens the Save modal on its name.
+    const fs::path preset = tmp / "Int Perf.synp";
     request("fsvr.export", preset.u8string());
-    CHECK(a.until([&] { std::vector<uint8_t> b; std::ifstream f(preset, std::ios::binary); std::string x((std::istreambuf_iterator<char>(f)), {});
-                        return x.find("<name>Int Perf</name>") != std::string::npos && x.find("<sysex") != std::string::npos; }), "Export Preset wrote no .fsvr");
-    a.st->setData("hollow.modal", "");
-    request("patch.import", preset.u8string());
-    CHECK(a.until([&] { return a.data("hollow.modal") == "dialog_save" && a.data("save.name") == "Int Perf"; }), "one .fsvr did not open the Save modal (%s)",
-          a.data("live.message").c_str());
+    fsvr::PatchFile exported;
+    CHECK(a.until([&] { return fsvr::readPatchFile(bytesOf(preset), exported) && exported.kind == "performance" && exported.name == "Int Perf" &&
+                               bulks(exported.syx).size() >= 5; }), "Export Preset wrote no .synp");
+    // Its sysex is split by what each file holds, the performance and each part's voice, as its payload list names
+    // them, and deflated; exported again as it is, the file is not written again.
+    {
+        const std::vector<uint8_t> first = bytesOf(preset);
+        std::string files;
+        for (auto& pl : synp::payloads(exported.file)) files += (files.empty() ? "" : ",") + pl.file + (pl.holds.empty() ? "" : "=" + pl.holds[0]);
+        const size_t stored = synp::writeStored(exported.file).size();
+        CHECK(files.rfind("data/performance.syx=performance,data/voice-1.syx=voice,", 0) == 0 && !exported.file.entry("patch.syx") && first.size() < stored,
+              "the exported .synp holds %s, %zu bytes (stored %zu)", files.c_str(), first.size(), stored);
+        const auto when = fs::last_write_time(preset);
+        a.st->setData("live.message", "");
+        request("fsvr.export", preset.u8string());
+        CHECK(a.until([&] { return a.data("live.message").rfind("Exported", 0) == 0; }), "the second Export Preset said \"%s\"", a.data("live.message").c_str());
+        CHECK(bytesOf(preset) == first && fs::last_write_time(preset) == when, "Export Preset of the same patch wrote its file again");
+    }
+    // A .fsvr exported before the .synp imports the same way, on the name its XML gives.
+    writeBytes(tmp / "Old Perf.fsvr", oldPreset("Old Perf", exported.syx));
+    for (const auto& one : {std::pair<fs::path, std::string>{preset, "Int Perf"}, {tmp / "Old Perf.fsvr", "Old Perf"}}) {
+        const fs::path& file = one.first;
+        const std::string& name = one.second;
+        a.st->setData("hollow.modal", "");
+        request("patch.import", file.u8string());
+        CHECK(a.until([&] { return a.data("hollow.modal") == "dialog_save" && a.data("save.name") == name; }), "one %s did not open the Save modal (%s)",
+              file.extension().u8string().c_str(), a.data("live.message").c_str());
+    }
     a.st->setData("hollow.modal", "");
 
-    // The one Import takes anything, picked or dropped: several .fsvr, a mix, a folder walked through its
+    // The one Import takes anything, picked or dropped: several .synp, a mix, a folder walked through its
     // subfolders. Each becomes one bank named after its folder, its first performance plays, and no Save opens.
     // A file nothing can be read in is named on the status line with the reason.
     {
         auto file = [&](const fs::path& p, const std::vector<uint8_t>& b) { fs::create_directories(p.parent_path(), ec); writeBytes(p, b); };
-        std::vector<uint8_t> presetBytes;
-        { std::ifstream f(preset, std::ios::binary); presetBytes.assign(std::istreambuf_iterator<char>(f), {}); }
+        const std::vector<uint8_t> presetBytes = bytesOf(preset);
         const std::string junkText = "Not a patch, just words.\n";
         const std::vector<uint8_t> junk(junkText.begin(), junkText.end());
         auto imported = [&](const char* bank, int perfs, int voices) {
@@ -715,13 +744,13 @@ int main() {
                                         a.lines("browse.voice.list") == voices && a.data("perf.user.name") == "Int Perf"; });
         };
 
-        file(tmp / "Presets" / "One.fsvr", presetBytes);
-        file(tmp / "Presets" / "Two.fsvr", presetBytes);
-        request("patch.import", (tmp / "Presets" / "One.fsvr").u8string() + "\n" + (tmp / "Presets" / "Two.fsvr").u8string());
-        CHECK(imported("Presets", 2, 8), "two .fsvr made no bank \"Presets\" of 2 performances (%d, %s)", a.lines("browse.perf.list"), a.data("live.message").c_str());
-        CHECK(a.data("hollow.modal").empty(), "two .fsvr opened %s", a.data("hollow.modal").c_str());
+        file(tmp / "Presets" / "One.synp", presetBytes);
+        file(tmp / "Presets" / "Two.synp", presetBytes);
+        request("patch.import", (tmp / "Presets" / "One.synp").u8string() + "\n" + (tmp / "Presets" / "Two.synp").u8string());
+        CHECK(imported("Presets", 2, 8), "two .synp made no bank \"Presets\" of 2 performances (%d, %s)", a.lines("browse.perf.list"), a.data("live.message").c_str());
+        CHECK(a.data("hollow.modal").empty(), "two .synp opened %s", a.data("hollow.modal").c_str());
 
-        file(tmp / "Mixed" / "One.fsvr", presetBytes);
+        file(tmp / "Mixed" / "One.fsvr", oldPreset("Int Perf", exported.syx));   // an older .fsvr among other files
         file(tmp / "Mixed" / "Bank.syx", dx7Bank());
         file(tmp / "Mixed" / "Junk.txt", junk);
         request("patch.import", (tmp / "Mixed" / "One.fsvr").u8string() + "\n" + (tmp / "Mixed" / "Bank.syx").u8string() + "\n" + (tmp / "Mixed" / "Junk.txt").u8string());
@@ -731,7 +760,7 @@ int main() {
               "the mixed import said \"%s\"", a.data("live.message").c_str());
         CHECK(a.data("hollow.modal").empty(), "a mixed import opened %s", a.data("hollow.modal").c_str());
 
-        file(tmp / "Deep" / "a" / "One.fsvr", presetBytes);
+        file(tmp / "Deep" / "a" / "One.synp", presetBytes);
         file(tmp / "Deep" / "a" / "b" / "Bank", dx7Bank());   // no extension
         file(tmp / "Deep" / "Junk.txt", junk);
         file(tmp / "Deep" / "Junk2.txt", junk);
@@ -1120,7 +1149,7 @@ int main() {
             s.set("perf.program", 4);
             CHECK(s.until([&] { return s.data("perf.name") == "Snow Decay"; }), "A005 did not load in the standalone");
             s.st->setData("opt.request", "init_set");
-            CHECK(s.until([&] { return fs::exists(tmp / "Init.fsvr") && s.data("opt.init_name") == "Snow Decay"; }), "Use Current wrote no Init.fsvr");
+            CHECK(s.until([&] { return fs::exists(tmp / "Init.synp") && s.data("opt.init_name") == "Snow Decay"; }), "Use Current wrote no Init.synp");
             s.set("perf.program", 2);
             CHECK(s.until([&] { return s.data("perf.name") == "Nightmare"; }), "A003 did not load in the standalone");
             s.set("master.volume", 100);
@@ -1131,6 +1160,32 @@ int main() {
             Rig s;
             CHECK(s.until([&] { return s.data("perf.user.name") == "Snow Decay" && s.is("perf.bank", 1); }), "a new instance did not play the Init Patch (\"%s\")",
                   s.data("perf.user.name").c_str());
+        }
+        {   // an Init.fsvr as FSVR wrote it before the .synp, XML, is the Init Patch while there is no Init.synp; Use Current then
+            // writes an Init.synp and the older one goes, and Use Factory takes both away
+            const std::vector<uint8_t> kept = bytesOf(tmp / "Init.synp");
+            fsvr::PatchFile init;
+            CHECK(fsvr::readPatchFile(kept, init), "Init.synp does not read as a patch file");
+            const std::vector<uint8_t> xml = oldPreset("Old Init", init.syx);
+            fs::remove(tmp / "Init.synp", ec);
+            writeBytes(tmp / "Init.fsvr", xml);
+            {
+                Rig s;
+                CHECK(s.until([&] { return s.data("perf.user.name") == "Old Init" && s.data("opt.init_name") == "Old Init"; }),
+                      "an XML Init.fsvr did not play as the Init Patch (\"%s\", \"%s\")", s.data("perf.user.name").c_str(), s.data("opt.init_name").c_str());
+                s.set("perf.bank", 0);   // the Init Patch plays in the user's bank
+                s.set("perf.program", 4);
+                CHECK(s.until([&] { return s.is("perf.bank", 0) && s.data("perf.name") == "Snow Decay"; }), "A005 did not load over the older Init Patch");
+                s.st->setData("opt.request", "init_set");
+                CHECK(s.until([&] { return fs::exists(tmp / "Init.synp") && !fs::exists(tmp / "Init.fsvr") && s.data("opt.init_name") == "Snow Decay"; }),
+                      "Use Current over an Init.fsvr left %s and %s, the Init Patch \"%s\"", fs::exists(tmp / "Init.synp") ? "Init.synp" : "no Init.synp",
+                      fs::exists(tmp / "Init.fsvr") ? "Init.fsvr" : "no Init.fsvr", s.data("opt.init_name").c_str());
+                writeBytes(tmp / "Init.fsvr", xml);
+                s.st->setData("opt.request", "init_clear");
+                CHECK(s.until([&] { return !fs::exists(tmp / "Init.synp") && !fs::exists(tmp / "Init.fsvr") && s.data("opt.init_name") == "A001 Zap ! (factory)"; }),
+                      "Use Factory left an Init Patch (\"%s\")", s.data("opt.init_name").c_str());
+            }
+            writeBytes(tmp / "Init.synp", kept);   // the rest goes on with Snow Decay's
         }
         {
             Rig s;   // a host that picks a performance as the instance starts gets that one, not the Init Patch

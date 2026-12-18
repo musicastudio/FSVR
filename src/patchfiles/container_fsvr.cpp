@@ -1,9 +1,13 @@
-// patchfiles/container_fsvr.cpp - FSVR's own .fsvr preset: XML whose <sysex> holds the stream in base64. Ours.
+// patchfiles/container_fsvr.cpp - a patch file: a .synp, and FSVR's own older .fsvr. Ours.
 //
-// Export Preset writes it (plugin.cpp): <fsvr version="1"> with <name>, <category> and <sysex encoding="base64">,
-// the performance, its voices and its Fseq as the FS1R dumps them. Only the sysex is read here; the name is
-// already the performance's own.
+// A .synp is a zip (synp/synp.h, synp's): its sysex load is the stream, a performance with its voices and its Fseq
+// (or a voice or an Fseq alone), split by what each file holds, and meta.json what the plug-in keeps about it
+// (plugin/patchfile.h); Export Preset writes it. An .fsvr is XML, <fsvr version="1"> with <name>, <category> and
+// <sysex encoding="base64">, which Export Preset wrote before. Only the sysex is read here; the name is already
+// the patch's own.
 #include "reading.h"
+#include "synp/synp.h"
+#include "synp/zip.h"
 #include <cstring>
 
 namespace fsvr::patchfiles {
@@ -22,7 +26,26 @@ static void unbase64(const char* p, const char* end, Bytes& out) {
     }
 }
 
+// A .synp's sysex payloads, in the order its meta.json lists them (else patch.syx, then data/*.syx). A zip synp
+// does not read as one (somebody else's, a damaged one) is not read.
+static bool patchFileStream(const Bytes& file, Bytes& out, Report& report) {
+    synp::Patch p;
+    std::string err;
+    if (!synp::read(file, p, err)) return false;
+    out = synp::sysex(p);
+    if (out.empty()) {
+        std::string types;
+        for (auto& payload : synp::payloads(p))
+            if (payload.type != "sysex" && types.find(payload.type) == std::string::npos) types += (types.empty() ? "" : ", ") + payload.type;
+        report.skipped.push_back(p.entry(synp::kSysex) ? "an FSVR patch file with no sysex in it"
+                                 : types.empty()     ? "a patch file with nothing in it to load"
+                                                     : "a patch file holding only " + types + ", which FSVR does not load");
+    }
+    return true;
+}
+
 bool fsvrStream(const Bytes& file, Bytes& out, Report& report) {
+    if (synp::zip::is(file)) return patchFileStream(file, out, report);
     // Text that is not XML is turned away on its first bytes, before the file is copied.
     size_t at = file.size() >= 3 && file[0] == 0xEF && file[1] == 0xBB && file[2] == 0xBF ? 3 : 0;   // a UTF-8 byte order mark
     while (at < file.size() && (file[at] == ' ' || file[at] == '\t' || file[at] == '\r' || file[at] == '\n')) ++at;

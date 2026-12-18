@@ -73,7 +73,7 @@ Each night `.github/workflows/nightly.yml` takes the newest build of `main` that
 
 ### Building it
 
-CMake 3.24 or later everywhere, C++17. The engine, the console and the self checks need no dependencies:
+CMake 3.24 or later everywhere, C++17. `synp/`, the patch file format, is a git submodule: clone with `--recurse-submodules`, or run `git submodule update --init` once in a clone without it. The engine, the console and the self checks need nothing else:
 
 ```bash
 cmake -B build/cmake -S .                 # fsvrLib, bin/fsvr_render, and bin/fsvr_console on Windows
@@ -171,11 +171,12 @@ Ours, with no hardware counterpart:
 **Plugin.** The plug-in layer, which never models synthesis; it moves parameter values in and out of the engine as sysex, exactly as a hardware editor would.
 
 - `plugin/plugin.cpp` the processor: every param a sysex parameter change into `fsvr::Device`, the engine's own bulk dumps read back into the params, program change, the monitor, and the Save and Import menus' and bank manager's requests
-- `plugin/library.cpp` the bank manager's data: patch files as banks (read by `src/patchfiles/`), the factory bank and the user library folder; `audio_decode.cpp` and `audio_fseq.cpp` Import Audio
+- `plugin/library.cpp` the bank manager's data: patch files as banks (read by `src/patchfiles/`), the factory bank and the user library folder; `patchfile.cpp` a patch file, `.synp`, as Export Preset and the Init Patch write it; `audio_decode.cpp` and `audio_fseq.cpp` Import Audio
 - `plugin/skin/` the editor, a [Hollow](hollow/) skin: views, params (`params.json`, 3,223 of them), images (at 1x in `images/`, at 0.5x, 0.75x, 1.5x and 2x in `scales/`) and its TrueType fonts, and `data/fs1r_sysex.json`, the address and packing of every param. This copy is the source: edit it with the web editor of the Hollow project (kept beside this repository, not published), which opens it by default and saves into it
 - `blender/` the skin's artwork as Blender components (the window's chrome, buttons, panels, displays, glyphs, logos, pots, faders, wheels and keys), `blender/scripts/` what builds and renders them into the skin at every scale, and `blender/textures/` the blue mottled chrome they share ([docs/editor.md](docs/editor.md), The art: Blender)
 - `plugin/generated/` the bundled factory banks `fs1r_presets.syx` with its index `fs1r_presets.csv`, `fs1r_performances.syx` and `fs1r_fseqs.syx`, packed from `presets/` by `tools/make_presets_blob.py`, and `parameterDescriptions_fs1r.json`, the 893 parameters with their sysex addresses and bit layouts, which the skin's param table was built from
 - `hollow/` the plug-in framework: the formats (CLAP, and through clap-wrapper VST3, AU and the standalone; VST2 and the DXi of its own), the skin runtime and software renderer, and the editor window on Windows, macOS and X11. [hollow/docs/skin-format.md](hollow/docs/skin-format.md) is the skin's contract
+- `synp/` [synp](https://github.com/WouterVanNifterick/synp), the patch file format's spec and C++ library, a git submodule; FSVR builds its format, `synp/cpp`, into the engine. Never edited here
 
 **Tests.** What `build.bat test`, `build.bat plugin`, `ctest` and CI run.
 
@@ -183,7 +184,7 @@ Ours, with no hardware counterpart:
 - `tests/dsp_check.cpp` pins the filters' and effects' output bit for bit
 - `tests/regress.py` renders the fixed preset list and diffs it against `regress_ref.json`: pitch, harmonic peaks, envelope, stereo width, centroid
 - `tests/abcheck.py` renders the regression cases and the Fat Line demo and compares them with a baseline sample for sample, which is the tier an optimisation commit names (`docs/performance.md`, Measuring). It loads the factory banks from `plugin/generated` (`-factory` on the renderers), so it needs no ROM image
-- `tests/check_plugin.cpp` drives the plug-in's processor the way a host does: factory banks, a saved session, Import SysEx, the bank browser, Import Audio, program change, panic, the monitor, Save to Bank, .fsvr presets, the right-click menus, and the Init Patch and the standalone's Load Last Patch. `ctest` runs it in a plug-in build
+- `tests/check_plugin.cpp` drives the plug-in's processor the way a host does: factory banks, a saved session, Import SysEx, the bank browser, Import Audio, program change, panic, the monitor, Save to Bank, .synp and .fsvr presets, the right-click menus, and the Init Patch and the standalone's Load Last Patch. `ctest` runs it in a plug-in build
 - `tests/check_gui.cpp` drives the editor over the processor without a window, as a mouse and a keyboard would: the top bar's menus and toggles, every page by its tab or button, the operator panel and its waveform, the focus and the keys of a focused number, knob, dropdown and list, the browser's right-click menus, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page (every scale, both keyboards and each setting) and About, then every page's dials, faders, dropdowns and toggles. `ctest` runs it as "gui"
 - `tests/check_wav.py`, `check_formant.py` and `check_presets.py`, the rest of what `build.bat test` runs; `check_isa.py` keeps each lane kernel inside its instruction set, `check_win7.py` keeps every Windows binary loadable on Windows 7 and `check_glibc.py` every Linux one runnable on Debian 13
 

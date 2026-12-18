@@ -6,6 +6,8 @@
 # With FSVR_BUILD_PLUGIN, the plug-in: Hollow (hollow/) with the FSVR skin (plugin/), every format the
 # platform has into bin/<format>. The first configure downloads the CLAP, VST3 and AU SDKs, RtAudio and
 # RtMidi (through clap-wrapper) and the audio decoders.
+# Patch files are .synp, read and written by synp's C++ library: synp/, a git submodule (clone with
+# --recurse-submodules, or run git submodule update --init).
 #
 # build.bat is the quick MSVC path; this file is for clang, CI, and the plug-in.
 #   cmake -B build/cmake -S . && cmake --build build/cmake --config Release && ctest --test-dir build/cmake
@@ -97,6 +99,15 @@ foreach(t vop3host)
   endif()
 endforeach()
 
+# The patch file format, synp's C++ library (synp/cpp): its format target, synp, which needs the standard library
+# alone. Its catalog (SQLite) and its own tests stay off: synp's repository runs those.
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/synp/cpp/CMakeLists.txt")
+  message(FATAL_ERROR "synp/ is a git submodule and is not checked out: git submodule update --init")
+endif()
+set(SYNP_CATALOG OFF)
+set(SYNP_TESTS OFF)
+add_subdirectory(synp/cpp)
+
 add_library(fsvrLib STATIC
     src/tonegen/operator.cpp
     src/tonegen/channel.cpp
@@ -128,7 +139,7 @@ add_library(fsvrLib STATIC
     src/selftest/selftest.cpp
     src/selftest/patchfiles.cpp)
 target_include_directories(fsvrLib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(fsvrLib PUBLIC vop3host)
+target_link_libraries(fsvrLib PUBLIC vop3host synp)
 # The sample loop's maths backend, src/math/fastmath.h: LUT (the default, and the fastest measured), RAW
 # (libm, kept for A/B renders), CORDIC, or HYBRID, where the table seeds a short CORDIC rotation.
 set(FSVR_MATH "LUT" CACHE STRING "fastmath backend: RAW, LUT, CORDIC or HYBRID")
