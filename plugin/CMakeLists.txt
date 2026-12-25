@@ -36,7 +36,7 @@ hollow_embed_files("${CMAKE_CURRENT_BINARY_DIR}/factory.cpp" kFactoryFiles kFact
 hollow_add_plugin(fsvr
   NAME "FSVR"
   SKIN "${CMAKE_CURRENT_SOURCE_DIR}/skin"
-  SOURCES plugin.cpp fx_presets.cpp library.cpp library_search.cpp patchfile.cpp audio_decode.cpp audio_fseq.cpp "${CMAKE_CURRENT_BINARY_DIR}/factory.cpp"
+  SOURCES plugin.cpp fx_presets.cpp library.cpp library_search.cpp patchfile.cpp audio_decode.cpp audio_fseq.cpp midi_link.cpp midi_ports.cpp "${CMAKE_CURRENT_BINARY_DIR}/factory.cpp"
   BUNDLE_ID studio.musica.fsvr
   VERSION ${PROJECT_VERSION}
   VENDOR musica.studio
@@ -76,6 +76,37 @@ if(WIN32)
   target_link_libraries(fsvr_lib PRIVATE mfplat mfreadwrite mfuuid ole32 shell32)
 elseif(APPLE)
   target_link_libraries(fsvr_lib PRIVATE "-framework AudioToolbox" "-framework CoreFoundation")
+endif()
+
+# The link to a real FS1R opens the system's MIDI ports through RtMidi (midi_ports.cpp): WinMM, CoreMIDI or the
+# ALSA sequencer, and no port at all on a Linux without ALSA's headers. Its one source file is built into the
+# plug-in, unless clap-wrapper's standalone was built on RtMidi and made the target already, from the same
+# release.
+if(TARGET rtmidi)
+  target_link_libraries(fsvr_lib PRIVATE rtmidi)
+else()
+  FetchContent_Declare(rtmidi URL https://github.com/thestk/rtmidi/archive/refs/tags/6.0.0.tar.gz SOURCE_SUBDIR none)
+  FetchContent_MakeAvailable(rtmidi)
+  target_sources(fsvr_lib PRIVATE "${rtmidi_SOURCE_DIR}/RtMidi.cpp")
+  target_include_directories(fsvr_lib PRIVATE "${rtmidi_SOURCE_DIR}")
+  # a port keeps the name its driver gives it, so a session finds it again whatever else is plugged in
+  target_compile_definitions(fsvr_lib PRIVATE RTMIDI_DO_NOT_ENSURE_UNIQUE_PORTNAMES)
+  if(WIN32)
+    target_compile_definitions(fsvr_lib PRIVATE __WINDOWS_MM__)
+    target_link_libraries(fsvr_lib PRIVATE winmm)
+  elseif(APPLE)
+    target_compile_definitions(fsvr_lib PRIVATE __MACOSX_CORE__)
+    target_link_libraries(fsvr_lib PRIVATE "-framework CoreMIDI" "-framework CoreAudio" "-framework CoreServices")
+  else()
+    find_package(ALSA)
+    find_package(Threads REQUIRED)
+    if(ALSA_FOUND)
+      target_compile_definitions(fsvr_lib PRIVATE __LINUX_ALSA__)
+      target_link_libraries(fsvr_lib PRIVATE ALSA::ALSA Threads::Threads)
+    else()
+      target_compile_definitions(fsvr_lib PRIVATE __RTMIDI_DUMMY__)
+    endif()
+  endif()
 endif()
 
 # The processor's own check: banks, the sysex round trip, morph, Import Audio (tests/check_plugin.cpp).

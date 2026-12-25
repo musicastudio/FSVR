@@ -44,6 +44,18 @@
   },
   {
    "type": "embed",
+   "name": "link",
+   "rect": [
+    247,
+    0,
+    740,
+    10
+   ],
+   "view": "options_link",
+   "fit": true
+  },
+  {
+   "type": "embed",
    "name": "audio",
    "rect": [
     247,

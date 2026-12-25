@@ -14,6 +14,7 @@
 #include <hollow/hollow.h>
 #include "core/core.h"
 #include "display/display.h"
+#include "midi_ports.h"
 #include <map>
 #include <cctype>
 #include <algorithm>
@@ -260,6 +261,18 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
 
 static const char* const kModal = "hollow_modal/";
 
+// The system's MIDI for this check: a port each way that opens and carries nothing, so the editor never opens
+// one of this machine's.
+struct NoCable final : fsvr::MidiPorts {
+    struct Out final : fsvr::MidiPorts::Out {
+        void send(const uint8_t*, size_t) override {}
+    };
+    std::vector<std::string> inputs() override { return {"Interface In"}; }
+    std::vector<std::string> outputs() override { return {"Interface Out"}; }
+    std::unique_ptr<In> openIn(const std::string&, Heard) override { return std::make_unique<In>(); }
+    std::unique_ptr<fsvr::MidiPorts::Out> openOut(const std::string&) override { return std::make_unique<Out>(); }
+};
+
 int main() {
     const fs::path tmp = fs::temp_directory_path() / ("fsvr_check_gui_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));   // runs side by side
     std::error_code ec;
@@ -270,6 +283,7 @@ int main() {
 #else
     setenv("FSVR_LIBRARY", (tmp / "Library").u8string().c_str(), 1);
 #endif
+    fsvr::makeMidiPorts = []() -> std::unique_ptr<fsvr::MidiPorts> { return std::make_unique<NoCable>(); };
     {
         Ui u;
         const std::string M = kModal;
@@ -1453,6 +1467,35 @@ int main() {
             CHECK(u.until([&] { return has("\"poly\": 3"); }), "Settings.json did not follow Polyphony");
             u.set("opt.poly", 0);
             u.shot("options");
+
+            // FS1R Hardware: the switch lists the ports, a port chosen in its menu opens, Detect asks every output
+            const std::string L = "pages/list/link/";
+            const auto status = [&](const char* want) {
+                const bool ok = u.until([&] { return u.data("live.midi.status") == want; });
+                CHECK(ok, "the link's status reads \"%s\", not \"%s\"", u.data("live.midi.status").c_str(), want);
+            };
+            Rect list;
+            if (u.rect("pages/list", list)) u.gui.wheel(list.x + 40, list.y + 40, -20, false);
+            u.run(2);
+            status("Not connected");
+            u.click(L + "link");
+            status("Choose the FS1R's two ports, or press Detect");
+            if (u.click(L + "out") && u.menuIs({"Off", "Interface Out"}, "To FS1R")) u.choose("Interface Out");
+            status("Connected to the FS1R, with no port from it");
+            CHECK(u.data("midi.out.name") == "Interface Out" && u.get("midi.out") == 1, "the chosen output is \"%s\", row %g", u.data("midi.out.name").c_str(), u.get("midi.out"));
+            u.click(L + "send_perf");
+            status("Sent the performance and its four voices");
+            CHECK(u.until([&] { return u.data("live.midi.tx") == "1"; }), "sending did not light the LCD's lamp");
+            u.click(L + "get_perf");
+            status("No port from the FS1R is open");
+            u.shot("options_link");
+            u.click(L + "detect");
+            status("No FS1R answered on 1 output");
+            if (u.click(L + "out")) u.choose("Off");
+            CHECK(u.until([&] { return u.data("midi.out.name").empty(); }), "Off left the output \"%s\"", u.data("midi.out.name").c_str());
+            u.click(L + "link");
+            status("Not connected");
+            if (u.rect("pages/list", list)) u.gui.wheel(list.x + 40, list.y + 40, 20, false);
         }
 
         // ---- the operator panel: it picks the operator the operator page shows, and draws the engine's wave
@@ -3344,6 +3387,6 @@ int main() {
         u.proc.reset();
     }
     fs::remove_all(tmp, ec);
-    if (!fails) std::printf("check_gui: the top bar, its menus and toggles, every page and the Operators tab's sub-tabs, the keyboard shortcuts and their tooltips, the focus and its keys, the Parts page's steppers, keyboard, velocity curve and radios, copy and paste, the Fseq speed, the browser's right-click menus and ratings, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page and About all pass\n");
+    if (!fails) std::printf("check_gui: the top bar, its menus and toggles, every page and the Operators tab's sub-tabs, the keyboard shortcuts and their tooltips, the focus and its keys, the Parts page's steppers, keyboard, velocity curve and radios, copy and paste, the Fseq speed, the browser's right-click menus and ratings, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page and its FS1R Hardware section, and About all pass\n");
     return fails ? 1 : 0;
 }

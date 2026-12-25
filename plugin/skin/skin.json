@@ -650,6 +650,14 @@
   "displays/lcd_monitor": {
    "surface": false
   },
+  "displays/lcd_receive": {
+   "tiles": 2,
+   "surface": false
+  },
+  "displays/lcd_send": {
+   "tiles": 2,
+   "surface": false
+  },
   "displays/lcd_window": {
    "surface": false
   },
