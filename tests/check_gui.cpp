@@ -1,7 +1,7 @@
 // check_gui: the FSVR editor end to end without a window. The real skin and the real processor, one Hollow
 // Gui over them, driven as a mouse and a keyboard would drive it: widgets found by name, clicks, drags,
 // right-clicks and typing, then the params, text data, menus and modals checked. The top bar's menus and
-// toggles, the keyboard's lit keys, every page by its tab, the Operators tab's sub-tabs or the operator column's buttons, the operator panel,
+// toggles, the keyboard's lit keys, every page by its tab, the Voice tab's sub-tabs or the operator column's buttons, the operator panel,
 // the waveform the engine draws for it, its Form header and its frequency box, the skin's keyboard shortcuts and the tooltips that name them,
 // the focus (a press, Tab, the arrows, the Page keys, Home, End, Enter and Escape on a number, a knob, a dropdown, a list and a dialog's fields),
 // the Parts page's steppers, keyboard, velocity curve and Poly/Mono radios, copy and paste of an operator, an envelope and a part, the
@@ -439,7 +439,7 @@ int main() {
               u.gui.width(), u.gui.zoom(), u.gui.scale(), 2 * wide);
         CHECK(u.ui().find("\"scale\":2,") != std::string::npos, "the session does not keep 200%%");
         u.click("pages/list/display/scale_75");
-        CHECK(u.gui.zoom() == 0.75 && u.shows("tab_parts"), "75%% did not draw the window");
+        CHECK(u.gui.zoom() == 0.75 && u.shows("tab_performance"), "75%% did not draw the window");
         u.click("pages/list/display/scale_100");
         CHECK(u.gui.zoom() == 1 && u.gui.width() == wide, "100%% came back %d px wide, not %d", u.gui.width(), wide);
         // The standalone on a 150% display: 100% is drawn at 1.5x and is still 100%, saved and shown.
@@ -502,8 +502,9 @@ int main() {
 
         // ---- every page: the tabs, and the operator column's buttons ----------------------------------
         const std::pair<const char*, const char*> pages[] = {
-            {"tab_parts", "page_parts"}, {"tab_performance", "page_master"}, {"tab_effects", "page_fx"}, {"tab_fseq", "page_fseq"},
-            {"tab_quick", "page_quick"}, {"tab_operators", "page_operator"}, {"pages/subtabs/tab_all_ops", "page_all_ops"},
+            {"tab_performance", "page_parts"}, {"pages/perftabs/tab_controllers", "page_controllers"}, {"pages/perftabs/tab_parts", "page_parts"},
+            {"tab_system", "page_master"}, {"tab_effects", "page_fx"}, {"tab_fseq", "page_fseq"},
+            {"tab_part", "page_quick"}, {"tab_voice", "page_operator"}, {"pages/subtabs/tab_all_ops", "page_all_ops"},
             {"pages/subtabs/tab_all_envs", "page_all_envs"}, {"pages/subtabs/tab_mod_matrix", "page_mod_matrix"},
             {"pages/subtabs/tab_key_scaling", "page_key_scaling"}, {"pages/subtabs/tab_filter", "page_filter"}, {"pages/subtabs/tab_pitch", "page_pitch"},
             {"pages/subtabs/tab_operator", "page_operator"}, {"opcol/page_all_ops", "page_all_ops"}, {"opcol/page_all_envs", "page_all_envs"},
@@ -513,9 +514,12 @@ int main() {
             u.click(p.first);
             CHECK(u.ui().find(std::string("\"view\":\"") + p.second + "\"") != std::string::npos || (std::string(p.second) == "page_library" && u.shows("pages/library")),
                   "%s did not open %s", p.first, p.second);
-            // The Operators tab stands for all seven of its pages, and sinks into the well for any of them.
+            // The Voice tab stands for all seven of its pages, and sinks into the well for any of them.
             const bool expert = std::string(p.second) == "page_operator" || u.shows("pages/subtabs");
-            CHECK(u.tabLit("tab_operators") == expert, "%s: the Operators tab is %s", p.second, expert ? "not lit" : "lit");
+            CHECK(u.tabLit("tab_voice") == expert, "%s: the Voice tab is %s", p.second, expert ? "not lit" : "lit");
+            // and Performance for its two: the parts and the controller sets
+            const bool perf = u.shows("pages/perftabs");
+            CHECK(u.tabLit("tab_performance") == perf, "%s: the Performance tab is %s", p.second, perf ? "not lit" : "lit");
         }
 
         // ---- the Options page --------------------------------------------------------------------------
@@ -1655,7 +1659,7 @@ int main() {
             u.click("pages/voiced");
             for (size_t k = 0; k < std::size(keep); ++k) u.set(keep[k], was[k]);
             u.run(2);
-            if (u.click("tab_parts")) {   // a part through the insertion effect takes its dry level and sends from the effect
+            if (u.click("tab_performance")) {   // a part through the insertion effect takes its dry level and sends from the effect
                 const double ins = u.get("part.ins_sw.p1");
                 for (int sw : {0, 1}) {
                     u.set("part.ins_sw.p1", sw);
@@ -1665,7 +1669,7 @@ int main() {
                               sw ? "moves" : "does not move", sw ? "on" : "off");
                 }
                 u.set("part.ins_sw.p1", ins);
-                u.click("tab_operators");
+                u.click("tab_voice");
                 u.run(2);
             }
         }
@@ -1768,7 +1772,7 @@ int main() {
             // Every shortcut names itself in the tooltip of the control that does the same thing, so the chord
             // is never written out twice and never hides. The wording of a tip is the skin's to change, so
             // only the chord it ends with is checked here, and that it kept the words it had.
-            u.click("tab_quick");
+            u.click("tab_part");
             auto tipEnds = [&](const char* path, const char* chord) {
                 const std::string got = u.gui.tipOf(path), want = std::string(" (") + chord + ")";
                 CHECK(got.size() > want.size() && got.compare(got.size() - want.size(), want.size(), want) == 0,
@@ -1783,12 +1787,12 @@ int main() {
             tipEnds("opcol/page_keysc", "Alt+K");
             tipEnds("opcol/page_pitch", "Alt+P");
             tipEnds("tab_fseq", "Alt+S");
-            tipEnds("tab_parts", "Alt+T");
-            tipEnds("tab_performance", "Alt+R");
-            tipEnds("tab_quick", "Alt+Z");
+            tipEnds("tab_performance", "Alt+T");
+            tipEnds("tab_system", "Alt+R");
+            tipEnds("tab_part", "Alt+Z");
             tipEnds("topbar/part_2", "Shift+2");
             u.click("opcol/page_all_ops");
-            tipEnds("pages/subtabs/tab_filter", "Alt+F");   // the Operators tab's sub-tabs name the chords too
+            tipEnds("pages/subtabs/tab_filter", "Alt+F");   // the Voice tab's sub-tabs name the chords too
             tipEnds("pages/fm_matrix/op_3", "Alt+3");   // the matrix's box opens the operator's page, as Alt+3 does
             // Alt+N cycles the var, so both buttons that set one of its values own the chord.
             tipEnds("pages/voiced", "Alt+N");
@@ -2375,14 +2379,22 @@ int main() {
             // Pixel by pixel: a drag moves the other points steadily, never back and forth, and a sideways drag never
             // changes a level. A stage with no swing at the press is not kept, so Level 3 dragged off Level 4 grows the
             // release at its speed, up to 8 px a pixel. Patches: plain, small swings, and Time Scale 7 with velocity and
-            // range 2, where a time barely changes a stage.
+            // range 2, where a time barely changes a stage. Without the readout, whose box can cover part of a handle.
             {
+                Json* readout = nullptr;
+                for (auto& w : u.skin->views.at("page_pitch").widgets)
+                    if (w.name == "envelope")
+                        for (auto& m : w.json.members)
+                            if (m.first == "readout") readout = &m.second;
+                CHECK(readout && readout->b, "the pitch EG has no readout to hide");
+                if (readout) readout->b = false;
                 const double patches[][12] = {{0, 25, -10, 0, 0, 50, 50, 50, 50, 0, 0, 0},
                                               {0, 5, -3, 0, 0, 60, 70, 80, 60, 0, 0, 0},
                                               {0, 12, 4, 6, 0, 40, 55, 65, 50, 1, 7, 2}};
-                struct Drag { int patch, point, dx, dy; };
+                struct Drag { int patch, point, dx, dy; bool fine = false; };   // fine: with Shift, a tenth of a pixel a step
                 const Drag drags[] = {{0, 1, 1, 0}, {0, 2, -1, 0}, {0, 3, 1, 0}, {0, 2, 0, 1}, {0, 4, 1, 0}, {1, 1, -1, 0}, {1, 2, 0, -1},
-                                      {1, 3, 0, 1}, {1, 4, 0, 1}, {2, 1, 1, 0}, {2, 2, -1, 0}, {2, 3, 0, 1}};
+                                      {1, 3, 0, 1}, {1, 4, 0, 1}, {2, 1, 1, 0}, {2, 2, -1, 0}, {2, 3, 0, 1},
+                                      {1, 2, 0, -1, true}};
                 auto load = [&](const double* patch) {   // the patch's params, and the handles it gives
                     for (size_t i = 0; i < std::size(pids); ++i) u.set(pid(pids[i]), patch[i]);
                     u.run(3);
@@ -2390,17 +2402,20 @@ int main() {
                 };
                 for (const Drag& d : drags) {
                     auto a = load(patches[d.patch]);
+                    const bool stays = !d.dx && d.point == 2;   // its stage keeps its swing on both sides of the levels it crosses
                     if (a.size() != 5) { CHECK(false, "the pitch EG plot shows %zu handles before a sweep", a.size()); break; }
                     double lv[5];
                     for (int k = 0; k < 5; ++k) lv[k] = u.get(pid(pids[k]));
                     u.gui.mouseMove(a[d.point].first, a[d.point].second, false);
                     u.gui.mouseDown(a[d.point].first, a[d.point].second, false, false, false);
-                    int step = 0, back = 0, last[5] = {};
+                    const int moves = d.fine ? 100 : 20;
+                    int step = 0, back = 0, off = 0, last[5] = {};
                     auto prev = a;
-                    for (int k = 1; k <= 20; ++k) {
-                        u.gui.mouseMove(a[d.point].first + d.dx * k, a[d.point].second + d.dy * k, false), u.run(1);
+                    for (int k = 1; k <= moves; ++k) {
+                        u.gui.mouseMove(a[d.point].first + d.dx * k, a[d.point].second + d.dy * k, d.fine), u.run(1);
                         auto b = handles();
                         if (b.size() != 5) continue;
+                        if (stays) off = std::max(off, std::abs(b[(size_t)d.point].first - a[(size_t)d.point].first));
                         for (int j = 0; j < 5; ++j) {
                             if (j == d.point) continue;
                             const int mx = b[(size_t)j].first - prev[(size_t)j].first;
@@ -2410,14 +2425,16 @@ int main() {
                         }
                         prev = b;
                     }
-                    u.gui.mouseUp(a[d.point].first + d.dx * 20, a[d.point].second + d.dy * 20, false);
+                    u.gui.mouseUp(a[d.point].first + d.dx * moves, a[d.point].second + d.dy * moves, false);
                     u.run(2);
                     bool levels = true;
                     for (int k = 0; k < 5; ++k) levels = levels && u.get(pid(pids[k])) == lv[k];
                     CHECK(step <= 10 && back <= 1, "the pitch EG's point %d dragged by (%d, %d) on patch %d moved another point %d px in a pixel, %d times back",
                           d.point, d.dx, d.dy, d.patch, step, back);
+                    CHECK(off <= 1, "the pitch EG's point %d dragged by (%d, %d) on patch %d left the pointer by %d px", d.point, d.dx, d.dy, d.patch, off);
                     CHECK(d.dy || levels, "the pitch EG's point %d dragged sideways on patch %d changed a level", d.point, d.patch);
                 }
+                if (readout) readout->b = true;
                 // Level 3 equals level 4 in the plain patch, so the release has no swing and its time does nothing:
                 // dragging level 3 down leaves time 4 alone rather than making the release instant to keep its one tick.
                 auto a = load(patches[0]);
@@ -2448,21 +2465,20 @@ int main() {
             CHECK(u.get("gui.edited") == 0, "Master Volume marked the performance edited");
             if (u.rect("topbar/volume", r)) u.clickAt(r.x + r.w / 2, r.y + r.h / 2, true);
             CHECK(u.get("master.volume") == 64, "a double-click did not reset Master Volume to 64 (%g)", u.get("master.volume"));
-            u.click("tab_performance");
+            u.click("tab_performance");   // the performance's own volume is a number in the Common strip over its parts
             const double v0 = u.get("perf.volume");
-            if (u.rect("pages/volume", r)) u.drag(r.x + r.w / 2, r.y + r.h / 2, 0, 40);
+            if (u.rect("pages/perf_volume", r)) u.drag(r.x + r.w / 2, r.y + r.h / 2, 0, 40);
             CHECK(u.get("perf.volume") < v0, "dragging Performance's Volume down left it at %g", u.get("perf.volume"));
             CHECK(u.until([&] { return u.get("gui.edited") == 1; }), "an edit did not mark the performance edited");
-            if (u.rect("pages/volume", r)) u.clickAt(r.x + r.w / 2, r.y + r.h / 2, true);
-            CHECK(u.get("perf.volume") == u.st->def((size_t)u.at("perf.volume")).def, "a double-click did not reset Volume (%g)", u.get("perf.volume"));
-            u.click("tab_quick");
+            u.set("perf.volume", v0);
+            u.click("tab_part");
             if (u.rect("pages/attack", r)) u.drag(r.x + r.w / 2, r.y + r.h / 2, 0, -300);
             CHECK(u.get("part.attack.p1") == 63, "Easy's Attack fader reached %g, not 63", u.get("part.attack.p1"));
         }
 
         // ---- the Parts page: the voice by name, the steppers, the keyboard, velocity and Poly/Mono ------
         {
-            u.click("tab_parts");
+            u.click("tab_performance");
             CHECK(u.until([&] { return !u.data("part.voice.p1").empty() && u.data("part.voice.p1") != "off"; }) && u.data("part.voice.p2") == "off",
                   "the parts' voices read \"%s\" and \"%s\"", u.data("part.voice.p1").c_str(), u.data("part.voice.p2").c_str());
             Rect r;
@@ -2546,8 +2562,28 @@ int main() {
                 CHECK(u.shows("pages/library") && u.ui().find("\"browse\":\"voice\"") != std::string::npos, "the voice did not open the Browser's voices");
                 CHECK(u.until([&] { return u.get("browse.focus") == 0 && u.get("browse.bank") == 0 && u.get("browse.category") == (cat == 18 ? 18 : 0); }),
                       "from category %g the voice opened the browser on bank %g, category %g", cat, u.get("browse.bank"), u.get("browse.category"));
-                u.click("tab_parts");
+                u.click("tab_performance");
             }
+            // the Part page draws the selected part's strip and what else it keeps: its lamp and its controls are that
+            // part's, and only parts 1 and 2 show a range of channels
+            u.click("tab_part");
+            u.click("topbar/part_3");
+            CHECK(u.shows("pages/part_select_3") && !u.shows("pages/part_select_1") && !u.shows("pages/rcv_max"),
+                  "with part 3 selected the Part page shows another part's lamp, or a channel range");
+            {
+                const double low = u.get("part.note_low.p3"), sus = u.get("part.sustain.p3"), up = u.get("part.bend_up.p3");
+                if (u.rect("pages/note_low", r)) u.clickAt(r.x + r.w - 3, r.y + r.h / 2);
+                CHECK(u.get("part.note_low.p3") == low + 1, "the Part page's Note Low stepper left part 3 at %g, from %g", u.get("part.note_low.p3"), low);
+                u.click("pages/sustain");
+                CHECK(u.get("part.sustain.p3") == 1 - sus, "Sustain left part 3's at %g", u.get("part.sustain.p3"));
+                if (u.rect("pages/bend_up", r)) u.clickAt(r.x + r.w - 3, r.y + r.h / 2);
+                CHECK(u.get("part.bend_up.p3") == up + 1, "Bend Up's stepper left part 3 at %g, from %g", u.get("part.bend_up.p3"), up);
+                u.set("part.note_low.p3", low);
+                u.set("part.sustain.p3", sus);
+                u.set("part.bend_up.p3", up);
+            }
+            u.click("topbar/part_1");
+            CHECK(u.shows("pages/part_select_1") && u.shows("pages/rcv_max"), "back on part 1 the Part page does not show its lamp and channel range");
             u.click("tab_browser");
             u.click("pages/library/tab_perf");   // back to the performances, where the browser's checks start
         }
@@ -2708,7 +2744,7 @@ int main() {
             CHECK(key(KeyF10, true), "Shift+F10 on T1 was left to the host");
             u.menuIs({"Operator 4 Envelope", "-", "Copy Envelope", "Paste Envelope"}, "Shift+F10 in the envelope box");
             key(KeyEscape);
-            u.click("tab_parts");
+            u.click("tab_performance");
             u.click("pages/note_low_3");
             CHECK(key(KeyF10, true), "Shift+F10 on part 3's Note Low was left to the host");
             u.menuIs({"Part 3", "-", "Copy Part", "Paste Part"}, "Shift+F10 in part 3's column");
@@ -3344,6 +3380,6 @@ int main() {
         u.proc.reset();
     }
     fs::remove_all(tmp, ec);
-    if (!fails) std::printf("check_gui: the top bar, its menus and toggles, every page and the Operators tab's sub-tabs, the keyboard shortcuts and their tooltips, the focus and its keys, the Parts page's steppers, keyboard, velocity curve and radios, copy and paste, the Fseq speed, the browser's right-click menus and ratings, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page and About all pass\n");
+    if (!fails) std::printf("check_gui: the top bar, its menus and toggles, every page and the Voice tab's sub-tabs, the keyboard shortcuts and their tooltips, the focus and its keys, the Parts page's steppers, keyboard, velocity curve and radios, copy and paste, the Fseq speed, the browser's right-click menus and ratings, every dialog, the modal's veil, Escape and close X, the close prompt, the Options page and About all pass\n");
     return fails ? 1 : 0;
 }

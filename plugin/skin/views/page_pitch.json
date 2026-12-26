@@ -58,21 +58,7 @@
    "rect": [
     14,
     66,
-    330,
-    104
-   ],
-   "layer": 0,
-   "fill": {
-    "image": "panels/group_box_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "porta_frame",
-   "rect": [
-    359,
-    66,
-    264,
+    609,
     104
    ],
    "layer": 0,
@@ -107,6 +93,132 @@
    "fill": {
     "image": "panels/group_box"
    }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_1",
+   "rect": [
+    20,
+    197,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 1",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p1"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_2",
+   "rect": [
+    20,
+    197,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 2",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p2"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_3",
+   "rect": [
+    20,
+    197,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 3",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p3"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title_4",
+   "rect": [
+    20,
+    197,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Part 4",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "var": "part",
+    "equals": "p4"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "part_title2",
+   "rect": [
+    20,
+    215,
+    52,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "offsets",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
   },
   {
    "type": "plate",
@@ -162,31 +274,6 @@
    "layer": 0,
    "text": {
     "text": "Pitch",
-    "font": "caption_grey_12",
-    "align": "left"
-   },
-   "pad": [
-    22,
-    4,
-    22,
-    0
-   ],
-   "fill": {
-    "image": "panels/group_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "porta_title",
-   "rect": [
-    359,
-    46,
-    119,
-    20
-   ],
-   "layer": 0,
-   "text": {
-    "text": "Portamento",
     "font": "caption_grey_12",
     "align": "left"
    },
@@ -277,350 +364,6 @@
    "reset": false,
    "editable": true,
    "param": "voice.note_shift.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "pitch_3_label",
-   "rect": [
-    102,
-    80,
-    74,
-    18
-   ],
-   "fill": {
-    "colour": "@caption"
-   },
-   "text": {
-    "text": "Detune",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "number",
-   "name": "pitch_3",
-   "rect": [
-    102,
-    102,
-    74,
-    20
-   ],
-   "fill": {
-    "image": "panels/label_plate"
-   },
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.detune.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "pitch_1_label",
-   "rect": [
-    182,
-    80,
-    74,
-    18
-   ],
-   "fill": {
-    "colour": "@caption"
-   },
-   "text": {
-    "text": "Bend Up",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "number",
-   "name": "pitch_1",
-   "rect": [
-    182,
-    102,
-    74,
-    20
-   ],
-   "fill": {
-    "image": "panels/label_plate"
-   },
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.bend_up.{part}"
-  },
-  {
-   "type": "plate",
-   "name": "pitch_2_label",
-   "rect": [
-    260,
-    80,
-    74,
-    18
-   ],
-   "fill": {
-    "colour": "@caption"
-   },
-   "text": {
-    "text": "Bend Down",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "number",
-   "name": "pitch_2",
-   "rect": [
-    260,
-    102,
-    74,
-    20
-   ],
-   "fill": {
-    "image": "panels/label_plate"
-   },
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.bend_down.{part}"
-  },
-  {
-   "type": "button",
-   "name": "porta",
-   "rect": [
-    369,
-    80,
-    128,
-    18
-   ],
-   "fill": {
-    "image": "buttons/toggle_row"
-   },
-   "text": {
-    "text": "On",
-    "font": "caption_grey_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    2,
-    2
-   ],
-   "toggle": true,
-   "pressOffset": [
-    2,
-    2
-   ],
-   "param": "part.porta.{part}",
-   "tip": "Portamento"
-  },
-  {
-   "type": "button",
-   "name": "porta_mode_fulltime",
-   "rect": [
-    369,
-    104,
-    64,
-    22
-   ],
-   "fill": {
-    "image": "buttons/nav_small"
-   },
-   "text": {
-    "text": "Always",
-    "font": "caption_grey_12",
-    "align": "center",
-    "valign": "middle",
-    "onFont": "caption_white_12"
-   },
-   "pad": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "hoverTiles": true,
-   "pressOffset": [
-    1,
-    1
-   ],
-   "param": "part.porta_mode.{part}",
-   "action": {
-    "value": 1
-   },
-   "enableIf": {
-    "param": "part.porta.{part}",
-    "equals": 1
-   }
-  },
-  {
-   "type": "button",
-   "name": "porta_mode_fingered",
-   "rect": [
-    435,
-    104,
-    64,
-    22
-   ],
-   "fill": {
-    "image": "buttons/nav_small"
-   },
-   "text": {
-    "text": "Fingered",
-    "font": "caption_grey_12",
-    "align": "center",
-    "valign": "middle",
-    "onFont": "caption_white_12"
-   },
-   "pad": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "hoverTiles": true,
-   "pressOffset": [
-    1,
-    1
-   ],
-   "param": "part.porta_mode.{part}",
-   "action": {
-    "value": 0
-   },
-   "enableIf": {
-    "param": "part.porta.{part}",
-    "equals": 1
-   }
-  },
-  {
-   "type": "plate",
-   "name": "porta_time_label",
-   "rect": [
-    511,
-    71,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Time",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "enableIf": {
-    "param": "part.porta.{part}",
-    "equals": 1
-   }
-  },
-  {
-   "type": "dial",
-   "name": "porta_time",
-   "rect": [
-    523,
-    92,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "part.porta_time.{part}",
-   "enableIf": {
-    "param": "part.porta.{part}",
-    "equals": 1
-   }
-  },
-  {
-   "type": "number",
-   "name": "porta_time_value",
-   "rect": [
-    521,
-    149,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "part.porta_time.{part}",
-   "enableIf": {
-    "param": "part.porta.{part}",
-    "equals": 1
-   }
   },
   {
    "type": "plate",
@@ -825,53 +568,9 @@
   },
   {
    "type": "plate",
-   "name": "part_title",
-   "rect": [
-    20,
-    197,
-    37,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Part",
-    "font": "caption_grey_12",
-    "align": "left"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "plate",
-   "name": "part_title2",
-   "rect": [
-    20,
-    215,
-    37,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "PEG",
-    "font": "caption_grey_12",
-    "align": "left"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "plate",
    "name": "part_0_label",
    "rect": [
-    62,
+    76,
     197,
     60,
     18
@@ -895,7 +594,7 @@
    "type": "number",
    "name": "part_0",
    "rect": [
-    62,
+    76,
     219,
     60,
     20
@@ -924,7 +623,7 @@
    "type": "plate",
    "name": "part_1_label",
    "rect": [
-    126,
+    140,
     197,
     60,
     18
@@ -948,7 +647,7 @@
    "type": "number",
    "name": "part_1",
    "rect": [
-    126,
+    140,
     219,
     60,
     20
@@ -977,7 +676,7 @@
    "type": "plate",
    "name": "part_3_label",
    "rect": [
-    190,
+    204,
     197,
     60,
     18
@@ -1001,7 +700,7 @@
    "type": "number",
    "name": "part_3",
    "rect": [
-    190,
+    204,
     219,
     60,
     20
@@ -1030,7 +729,7 @@
    "type": "plate",
    "name": "part_2_label",
    "rect": [
-    254,
+    268,
     197,
     60,
     18
@@ -1054,7 +753,7 @@
    "type": "number",
    "name": "part_2",
    "rect": [
-    254,
+    268,
     219,
     60,
     20

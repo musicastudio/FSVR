@@ -1,0 +1,8067 @@
+{
+ "size": [
+  1235,
+  566
+ ],
+ "widgets": [
+  {
+   "type": "embed",
+   "name": "perftabs",
+   "rect": [
+    0,
+    0,
+    1235,
+    38
+   ],
+   "view": "perf_tabs"
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_frame",
+   "rect": [
+    14,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_1",
+   "rect": [
+    14,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC1",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_dest_label",
+   "rect": [
+    21,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_1_dest",
+   "rect": [
+    21,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.1.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_depth_label",
+   "rect": [
+    21,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_1_depth",
+   "rect": [
+    97,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.1.depth",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_part_1_label",
+   "rect": [
+    29,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_part_2_label",
+   "rect": [
+    63,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_part_3_label",
+   "rect": [
+    97,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_1_part_4_label",
+   "rect": [
+    131,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_1",
+   "rect": [
+    21,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.1.part1",
+   "tip": "VC1 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_2",
+   "rect": [
+    55,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.1.part2",
+   "tip": "VC1 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_3",
+   "rect": [
+    89,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.1.part3",
+   "tip": "VC1 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_4",
+   "rect": [
+    123,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.1.part4",
+   "tip": "VC1 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn1",
+   "rect": [
+    21,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn1",
+   "tip": "VC1 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn2",
+   "rect": [
+    21,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn2",
+   "tip": "VC1 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn3",
+   "rect": [
+    21,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn3",
+   "tip": "VC1 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn4",
+   "rect": [
+    21,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn4",
+   "tip": "VC1 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc1",
+   "rect": [
+    21,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc1",
+   "tip": "VC1 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc2",
+   "rect": [
+    21,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc2",
+   "tip": "VC1 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc3",
+   "rect": [
+    21,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc3",
+   "tip": "VC1 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc4",
+   "rect": [
+    21,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc4",
+   "tip": "VC1 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_fc",
+   "rect": [
+    21,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.fc",
+   "tip": "VC1 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_bc",
+   "rect": [
+    21,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.bc",
+   "tip": "VC1 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mw",
+   "rect": [
+    21,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mw",
+   "tip": "VC1 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_cat",
+   "rect": [
+    21,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.cat",
+   "tip": "VC1 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_pat",
+   "rect": [
+    21,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.pat",
+   "tip": "VC1 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_1_pb",
+   "rect": [
+    21,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.pb",
+   "tip": "VC1 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_frame",
+   "rect": [
+    166,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_2",
+   "rect": [
+    166,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC2",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_dest_label",
+   "rect": [
+    173,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_2_dest",
+   "rect": [
+    173,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.2.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_depth_label",
+   "rect": [
+    173,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_2_depth",
+   "rect": [
+    249,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.2.depth",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_part_1_label",
+   "rect": [
+    181,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_part_2_label",
+   "rect": [
+    215,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_part_3_label",
+   "rect": [
+    249,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_2_part_4_label",
+   "rect": [
+    283,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_1",
+   "rect": [
+    173,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.2.part1",
+   "tip": "VC2 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_2",
+   "rect": [
+    207,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.2.part2",
+   "tip": "VC2 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_3",
+   "rect": [
+    241,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.2.part3",
+   "tip": "VC2 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_4",
+   "rect": [
+    275,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.2.part4",
+   "tip": "VC2 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn1",
+   "rect": [
+    173,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn1",
+   "tip": "VC2 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn2",
+   "rect": [
+    173,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn2",
+   "tip": "VC2 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn3",
+   "rect": [
+    173,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn3",
+   "tip": "VC2 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn4",
+   "rect": [
+    173,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn4",
+   "tip": "VC2 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc1",
+   "rect": [
+    173,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc1",
+   "tip": "VC2 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc2",
+   "rect": [
+    173,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc2",
+   "tip": "VC2 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc3",
+   "rect": [
+    173,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc3",
+   "tip": "VC2 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc4",
+   "rect": [
+    173,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc4",
+   "tip": "VC2 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_fc",
+   "rect": [
+    173,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.fc",
+   "tip": "VC2 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_bc",
+   "rect": [
+    173,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.bc",
+   "tip": "VC2 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mw",
+   "rect": [
+    173,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mw",
+   "tip": "VC2 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_cat",
+   "rect": [
+    173,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.cat",
+   "tip": "VC2 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_pat",
+   "rect": [
+    173,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.pat",
+   "tip": "VC2 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_2_pb",
+   "rect": [
+    173,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.pb",
+   "tip": "VC2 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_frame",
+   "rect": [
+    318,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_3",
+   "rect": [
+    318,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC3",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_dest_label",
+   "rect": [
+    325,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_3_dest",
+   "rect": [
+    325,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.3.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_depth_label",
+   "rect": [
+    325,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_3_depth",
+   "rect": [
+    401,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.3.depth",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_part_1_label",
+   "rect": [
+    333,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_part_2_label",
+   "rect": [
+    367,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_part_3_label",
+   "rect": [
+    401,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_3_part_4_label",
+   "rect": [
+    435,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_1",
+   "rect": [
+    325,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.3.part1",
+   "tip": "VC3 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_2",
+   "rect": [
+    359,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.3.part2",
+   "tip": "VC3 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_3",
+   "rect": [
+    393,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.3.part3",
+   "tip": "VC3 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_4",
+   "rect": [
+    427,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.3.part4",
+   "tip": "VC3 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn1",
+   "rect": [
+    325,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn1",
+   "tip": "VC3 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn2",
+   "rect": [
+    325,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn2",
+   "tip": "VC3 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn3",
+   "rect": [
+    325,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn3",
+   "tip": "VC3 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn4",
+   "rect": [
+    325,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn4",
+   "tip": "VC3 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc1",
+   "rect": [
+    325,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc1",
+   "tip": "VC3 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc2",
+   "rect": [
+    325,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc2",
+   "tip": "VC3 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc3",
+   "rect": [
+    325,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc3",
+   "tip": "VC3 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc4",
+   "rect": [
+    325,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc4",
+   "tip": "VC3 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_fc",
+   "rect": [
+    325,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.fc",
+   "tip": "VC3 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_bc",
+   "rect": [
+    325,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.bc",
+   "tip": "VC3 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mw",
+   "rect": [
+    325,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mw",
+   "tip": "VC3 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_cat",
+   "rect": [
+    325,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.cat",
+   "tip": "VC3 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_pat",
+   "rect": [
+    325,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.pat",
+   "tip": "VC3 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_3_pb",
+   "rect": [
+    325,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.pb",
+   "tip": "VC3 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_frame",
+   "rect": [
+    470,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_4",
+   "rect": [
+    470,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC4",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_dest_label",
+   "rect": [
+    477,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_4_dest",
+   "rect": [
+    477,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.4.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_depth_label",
+   "rect": [
+    477,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_4_depth",
+   "rect": [
+    553,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.4.depth",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_part_1_label",
+   "rect": [
+    485,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_part_2_label",
+   "rect": [
+    519,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_part_3_label",
+   "rect": [
+    553,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_4_part_4_label",
+   "rect": [
+    587,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_1",
+   "rect": [
+    477,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.4.part1",
+   "tip": "VC4 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_2",
+   "rect": [
+    511,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.4.part2",
+   "tip": "VC4 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_3",
+   "rect": [
+    545,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.4.part3",
+   "tip": "VC4 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_4",
+   "rect": [
+    579,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.4.part4",
+   "tip": "VC4 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn1",
+   "rect": [
+    477,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn1",
+   "tip": "VC4 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn2",
+   "rect": [
+    477,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn2",
+   "tip": "VC4 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn3",
+   "rect": [
+    477,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn3",
+   "tip": "VC4 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn4",
+   "rect": [
+    477,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn4",
+   "tip": "VC4 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc1",
+   "rect": [
+    477,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc1",
+   "tip": "VC4 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc2",
+   "rect": [
+    477,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc2",
+   "tip": "VC4 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc3",
+   "rect": [
+    477,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc3",
+   "tip": "VC4 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc4",
+   "rect": [
+    477,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc4",
+   "tip": "VC4 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_fc",
+   "rect": [
+    477,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.fc",
+   "tip": "VC4 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_bc",
+   "rect": [
+    477,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.bc",
+   "tip": "VC4 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mw",
+   "rect": [
+    477,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mw",
+   "tip": "VC4 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_cat",
+   "rect": [
+    477,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.cat",
+   "tip": "VC4 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_pat",
+   "rect": [
+    477,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.pat",
+   "tip": "VC4 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_4_pb",
+   "rect": [
+    477,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.pb",
+   "tip": "VC4 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_frame",
+   "rect": [
+    622,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_5",
+   "rect": [
+    622,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC5",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_dest_label",
+   "rect": [
+    629,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_5_dest",
+   "rect": [
+    629,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.5.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_depth_label",
+   "rect": [
+    629,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_5_depth",
+   "rect": [
+    705,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.5.depth",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_part_1_label",
+   "rect": [
+    637,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_part_2_label",
+   "rect": [
+    671,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_part_3_label",
+   "rect": [
+    705,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_5_part_4_label",
+   "rect": [
+    739,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_1",
+   "rect": [
+    629,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.5.part1",
+   "tip": "VC5 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_2",
+   "rect": [
+    663,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.5.part2",
+   "tip": "VC5 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_3",
+   "rect": [
+    697,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.5.part3",
+   "tip": "VC5 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_4",
+   "rect": [
+    731,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.5.part4",
+   "tip": "VC5 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn1",
+   "rect": [
+    629,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn1",
+   "tip": "VC5 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn2",
+   "rect": [
+    629,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn2",
+   "tip": "VC5 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn3",
+   "rect": [
+    629,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn3",
+   "tip": "VC5 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn4",
+   "rect": [
+    629,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn4",
+   "tip": "VC5 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc1",
+   "rect": [
+    629,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc1",
+   "tip": "VC5 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc2",
+   "rect": [
+    629,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc2",
+   "tip": "VC5 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc3",
+   "rect": [
+    629,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc3",
+   "tip": "VC5 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc4",
+   "rect": [
+    629,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc4",
+   "tip": "VC5 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_fc",
+   "rect": [
+    629,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.fc",
+   "tip": "VC5 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_bc",
+   "rect": [
+    629,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.bc",
+   "tip": "VC5 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mw",
+   "rect": [
+    629,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mw",
+   "tip": "VC5 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_cat",
+   "rect": [
+    629,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.cat",
+   "tip": "VC5 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_pat",
+   "rect": [
+    629,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.pat",
+   "tip": "VC5 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_5_pb",
+   "rect": [
+    629,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.pb",
+   "tip": "VC5 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_frame",
+   "rect": [
+    774,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_6",
+   "rect": [
+    774,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC6",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_dest_label",
+   "rect": [
+    781,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_6_dest",
+   "rect": [
+    781,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.6.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_depth_label",
+   "rect": [
+    781,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_6_depth",
+   "rect": [
+    857,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.6.depth",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_part_1_label",
+   "rect": [
+    789,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_part_2_label",
+   "rect": [
+    823,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_part_3_label",
+   "rect": [
+    857,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_6_part_4_label",
+   "rect": [
+    891,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_1",
+   "rect": [
+    781,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.6.part1",
+   "tip": "VC6 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_2",
+   "rect": [
+    815,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.6.part2",
+   "tip": "VC6 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_3",
+   "rect": [
+    849,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.6.part3",
+   "tip": "VC6 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_4",
+   "rect": [
+    883,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.6.part4",
+   "tip": "VC6 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn1",
+   "rect": [
+    781,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn1",
+   "tip": "VC6 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn2",
+   "rect": [
+    781,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn2",
+   "tip": "VC6 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn3",
+   "rect": [
+    781,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn3",
+   "tip": "VC6 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn4",
+   "rect": [
+    781,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn4",
+   "tip": "VC6 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc1",
+   "rect": [
+    781,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc1",
+   "tip": "VC6 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc2",
+   "rect": [
+    781,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc2",
+   "tip": "VC6 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc3",
+   "rect": [
+    781,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc3",
+   "tip": "VC6 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc4",
+   "rect": [
+    781,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc4",
+   "tip": "VC6 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_fc",
+   "rect": [
+    781,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.fc",
+   "tip": "VC6 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_bc",
+   "rect": [
+    781,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.bc",
+   "tip": "VC6 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mw",
+   "rect": [
+    781,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mw",
+   "tip": "VC6 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_cat",
+   "rect": [
+    781,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.cat",
+   "tip": "VC6 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_pat",
+   "rect": [
+    781,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.pat",
+   "tip": "VC6 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_6_pb",
+   "rect": [
+    781,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.pb",
+   "tip": "VC6 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_frame",
+   "rect": [
+    926,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_7",
+   "rect": [
+    926,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC7",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_dest_label",
+   "rect": [
+    933,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_7_dest",
+   "rect": [
+    933,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.7.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_depth_label",
+   "rect": [
+    933,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_7_depth",
+   "rect": [
+    1009,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.7.depth",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_part_1_label",
+   "rect": [
+    941,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_part_2_label",
+   "rect": [
+    975,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_part_3_label",
+   "rect": [
+    1009,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_7_part_4_label",
+   "rect": [
+    1043,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_1",
+   "rect": [
+    933,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.7.part1",
+   "tip": "VC7 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_2",
+   "rect": [
+    967,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.7.part2",
+   "tip": "VC7 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_3",
+   "rect": [
+    1001,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.7.part3",
+   "tip": "VC7 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_4",
+   "rect": [
+    1035,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.7.part4",
+   "tip": "VC7 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn1",
+   "rect": [
+    933,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn1",
+   "tip": "VC7 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn2",
+   "rect": [
+    933,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn2",
+   "tip": "VC7 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn3",
+   "rect": [
+    933,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn3",
+   "tip": "VC7 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn4",
+   "rect": [
+    933,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn4",
+   "tip": "VC7 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc1",
+   "rect": [
+    933,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc1",
+   "tip": "VC7 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc2",
+   "rect": [
+    933,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc2",
+   "tip": "VC7 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc3",
+   "rect": [
+    933,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc3",
+   "tip": "VC7 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc4",
+   "rect": [
+    933,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc4",
+   "tip": "VC7 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_fc",
+   "rect": [
+    933,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.fc",
+   "tip": "VC7 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_bc",
+   "rect": [
+    933,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.bc",
+   "tip": "VC7 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mw",
+   "rect": [
+    933,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mw",
+   "tip": "VC7 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_cat",
+   "rect": [
+    933,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.cat",
+   "tip": "VC7 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_pat",
+   "rect": [
+    933,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.pat",
+   "tip": "VC7 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_7_pb",
+   "rect": [
+    933,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.pb",
+   "tip": "VC7 by PB"
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_frame",
+   "rect": [
+    1078,
+    66,
+    146,
+    474
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_8",
+   "rect": [
+    1078,
+    46,
+    70,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "VC8",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_dest_label",
+   "rect": [
+    1085,
+    76,
+    132,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_8_dest",
+   "rect": [
+    1085,
+    96,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29,
+     "short": "PEG Rel Level"
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30,
+     "short": "PEG Rel Time"
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.8.dest"
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_depth_label",
+   "rect": [
+    1085,
+    124,
+    72,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "vc_8_depth",
+   "rect": [
+    1161,
+    124,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.8.depth",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_part_1_label",
+   "rect": [
+    1093,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_part_2_label",
+   "rect": [
+    1127,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_part_3_label",
+   "rect": [
+    1161,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "vc_8_part_4_label",
+   "rect": [
+    1195,
+    152,
+    22,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "P4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_1",
+   "rect": [
+    1085,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.8.part1",
+   "tip": "VC8 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_2",
+   "rect": [
+    1119,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.8.part2",
+   "tip": "VC8 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_3",
+   "rect": [
+    1153,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.8.part3",
+   "tip": "VC8 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_4",
+   "rect": [
+    1187,
+    172,
+    30,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "ctrl.8.part4",
+   "tip": "VC8 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn1",
+   "rect": [
+    1085,
+    204,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn1",
+   "tip": "VC8 by KN1"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn2",
+   "rect": [
+    1085,
+    227,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn2",
+   "tip": "VC8 by KN2"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn3",
+   "rect": [
+    1085,
+    250,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn3",
+   "tip": "VC8 by KN3"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn4",
+   "rect": [
+    1085,
+    273,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn4",
+   "tip": "VC8 by KN4"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc1",
+   "rect": [
+    1085,
+    300,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc1",
+   "tip": "VC8 by MC1"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc2",
+   "rect": [
+    1085,
+    323,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc2",
+   "tip": "VC8 by MC2"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc3",
+   "rect": [
+    1085,
+    346,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc3",
+   "tip": "VC8 by MC3"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc4",
+   "rect": [
+    1085,
+    369,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc4",
+   "tip": "VC8 by MC4"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_fc",
+   "rect": [
+    1085,
+    396,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "FC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.fc",
+   "tip": "VC8 by FC"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_bc",
+   "rect": [
+    1085,
+    419,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "BC",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.bc",
+   "tip": "VC8 by BC"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mw",
+   "rect": [
+    1085,
+    442,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "MW",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mw",
+   "tip": "VC8 by MW"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_cat",
+   "rect": [
+    1085,
+    465,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "CAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.cat",
+   "tip": "VC8 by CAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_pat",
+   "rect": [
+    1085,
+    488,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PAT",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.pat",
+   "tip": "VC8 by PAT"
+  },
+  {
+   "type": "button",
+   "name": "vc_8_pb",
+   "rect": [
+    1085,
+    511,
+    132,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "PB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.pb",
+   "tip": "VC8 by PB"
+  }
+ ]
+}

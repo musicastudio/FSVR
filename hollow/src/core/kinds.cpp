@@ -2027,6 +2027,7 @@ struct StageZoom {
 // line, from key on, or from key off after the sustain point.
 struct StageReach {
     double v = 0, lo = HUGE_VAL, hi = -HUGE_VAL;
+    std::vector<double> most;      // the longest each kept stage can last at this level
 };
 
 struct StageDot {   // where whole values put the held point
@@ -2350,12 +2351,18 @@ static void stageReachAt(Gui& g, const Hit& h, const StageModelGeo& e, StageStat
             if (tp >= 0) stageSet(e.own, k, tp, end ? g.state().def(tp).max : stageTimeMin(g, h, tp));
             if (stageAt(stageCurve(g, h, k), i, t, v)) row.lo = std::min(row.lo, t), row.hi = std::max(row.hi, t), row.v = v, seen = true;
         }
-        if (seen) st.reach.push_back(row);
+        if (!seen) continue;
+        for (int k = 0; k < n; ++k)
+            if (st.kept(k)) stageSet(e.own, in, e.t[(size_t)k].param, g.state().def(e.t[(size_t)k].param).max);
+        const StageCurve longest = stageCurve(g, h, in);
+        for (int k = 0; k < n; ++k) row.most.push_back(st.kept(k) ? stageLen(longest, k) : NAN);
+        st.reach.push_back(row);
     }
 }
 
 struct StageRow {   // a row of the reach in pixels
     double y, lo, hi;
+    const StageReach* reach;
 };
 
 // Between rows a and b at y: where the reach starts and ends.
@@ -2367,7 +2374,7 @@ static std::pair<double, double> stageLerp(const StageRow& a, const StageRow& b,
 static std::vector<StageRow> stageRows(const StageView& vw, const StageCurve& c, const StageState& st) {
     std::vector<StageRow> rows;
     const double off = stageLate(c, st.drag) ? vw.a.keyOff : 0;
-    for (auto& r : st.reach) rows.push_back({vw.Y(c, r.v), vw.X(off + r.lo), vw.X(off + r.hi)});
+    for (auto& r : st.reach) rows.push_back({vw.Y(c, r.v), vw.X(off + r.lo), vw.X(off + r.hi), &r});
     std::stable_sort(rows.begin(), rows.end(), [](const StageRow& a, const StageRow& b) { return a.y < b.y; });
     return rows;
 }
@@ -2409,6 +2416,48 @@ static void stageNearest(const std::vector<StageRow>& rows, double& x, double& y
         if (std::fabs(cx - x) < best) best = std::fabs(cx - x), bx = cx;
     }
     x = bx;
+}
+
+// How far, in pixels, the held point is from x and the kept stages are short of their lengths, at best, with the level
+// `at` rows into the reach.
+static double stageMiss(const std::vector<StageRow>& rows, const StageState& st, double xs, double at, double x) {
+    const StageRow& a = rows[(size_t)at];
+    const StageRow& b = rows[std::min((size_t)at + 1, rows.size() - 1)];
+    const double u = at - std::floor(at);
+    double miss = std::max({0.0, a.lo + (b.lo - a.lo) * u - x, x - a.hi - (b.hi - a.hi) * u});
+    for (int k = 0; k < (int)st.len.size(); ++k)
+        if (st.kept(k))   // a stage that never ends (NaN) is long enough
+            if (const double most = a.reach->most[(size_t)k] * (1 - u) + b.reach->most[(size_t)k] * u; most < st.len[(size_t)k]) miss += (st.len[(size_t)k] - most) * xs;
+    return miss;
+}
+
+// Where two levels meet, the stage between them has no swing and its longest time is next to nothing, so a point
+// dragged past the other's level would snap to it and back. Where the levels up to one whole value to both sides of y
+// do better, moves (x, y) to the nearest that does; x is where the pointer has it, before stageNearest.
+static bool stageBridge(const std::vector<StageRow>& rows, const StageState& st, double xs, double& x, double& y) {
+    size_t k = 0;
+    while (k + 1 < rows.size() && !(rows[k + 1].y > rows[k].y && y >= rows[k].y && y <= rows[k + 1].y)) ++k;
+    if (k + 1 >= rows.size()) return false;
+    constexpr int PARTS = 16;   // tries per whole level
+    const double at = (double)k + (y - rows[k].y) / (rows[k + 1].y - rows[k].y), here = stageMiss(rows, st, xs, at, x);
+    auto miss = [&](int s) {
+        const double a = at + (double)s / PARTS;
+        return a < 0 || a > (double)(rows.size() - 1) ? HUGE_VAL : stageMiss(rows, st, xs, a, x);
+    };
+    double up = here, down = here;
+    for (int s = 1; s <= PARTS; ++s) up = std::min(up, miss(-s)), down = std::min(down, miss(s));
+    const double good = std::max(up, down) + 0.5;
+    if (here <= good) return false;
+    for (int s = 1; s <= PARTS; ++s)
+        for (int d : {-s, s}) {
+            if (miss(d) > good) continue;
+            const double a = at + (double)d / PARTS, u = a - std::floor(a);
+            const StageRow& p = rows[(size_t)a];
+            const StageRow& q = rows[std::min((size_t)a + 1, rows.size() - 1)];
+            y = p.y + (q.y - p.y) * u, x = std::clamp(x, p.lo + (q.lo - p.lo) * u, p.hi + (q.hi - p.hi) * u);
+            return true;
+        }
+    return false;
 }
 
 static bool stageOverlayOn(Gui& g, const Hit& h) {
@@ -2782,6 +2831,7 @@ static void stageZoom(Gui& g, const Hit& h, const StageView& vw, double v0, doub
 
 // Moves the held point to the pointer, or to the nearest place it can reach.
 // Level first, then time: each is solved by bisection through the model, as a fractional param value.
+// Next to another point's level it is drawn up to one whole level off the pointer's (stageBridge).
 // Each other stage's time param is then solved to keep that stage as long as it was at the press.
 // This assumes a point moves monotonically with each param.
 // The curve is drawn from the fractional values; the params get whole ones.
@@ -2791,7 +2841,10 @@ static void stageModelDrag(Gui& g, const Hit& h, int x, int y, bool shift, const
     const Rect& r = e.vw.in;
     double px = std::clamp(st.x0 + (x - st.x0) * f + st.grabX, (double)r.x, (double)(r.x + r.w - 1));
     double py = std::clamp(st.y0 + (y - st.y0) * f + st.grabY, (double)r.y, (double)(r.y + r.h - 1));
-    stageNearest(stageRows(e.vw, e.curve, st), px, py);
+    const std::vector<StageRow> rows = stageRows(e.vw, e.curve, st);
+    double bx = px, by;
+    stageNearest(rows, px, py);
+    by = py;
     const int i = st.drag, n = (int)e.t.size();
     StageIn in = e.own.in;
     // Point k along x or y, in pixels. Far away if the curve never reaches it.
@@ -2830,7 +2883,15 @@ static void stageModelDrag(Gui& g, const Hit& h, int x, int y, bool shift, const
         st.fine[p] = fa == fb ? now : atA ? lo : atB ? d.max : (a + b) / 2;
         stageSet(e.own, in, p, st.fine[p]);
     };
-    solve(e.l[(size_t)i].param, py, 0.01, [&] { return land(i, false); });
+    const int lp = e.l[(size_t)i].param;
+    solve(lp, py, 0.01, [&] { return land(i, false); });
+    double level = 0;   // what its param gets: the pointer's level, also where the point is drawn beside it
+    stageGet(e.own, in, lp, level);
+    const int tp = e.t[(size_t)i].param;
+    if (lp >= 0 && (tp < 0 || stageTimeMoves(g, h, e.own, in, tp, i)) && stageBridge(rows, st, e.vw.xs, bx, by)) {
+        px = bx;
+        solve(lp, by, 0.01, [&] { return land(i, false); });
+    }
     bool flat = false;   // the held point's time moves nothing
     for (int k = 0; k < n; ++k) {   // in order, so a stage made up for is settled before the points after it
         const int p = e.t[(size_t)k].param;
@@ -2850,7 +2911,7 @@ static void stageModelDrag(Gui& g, const Hit& h, int x, int y, bool shift, const
         stageSet(e.own, whole, p, v);
         if (v != g.state().get(p)) g.editParam(p, v);
     };
-    if (st.fine.count(e.l[(size_t)i].param)) put(e.l[(size_t)i].param, std::round(st.fine[e.l[(size_t)i].param]));
+    if (st.fine.count(lp)) put(lp, std::round(level));
     if (const int tp = e.t[(size_t)i].param; st.fine.count(tp)) {   // its time: the one it has where the new one lands no nearer
         StageIn now = whole, next = whole;
         stageSet(e.own, now, tp, g.state().get(tp)), stageSet(e.own, next, tp, std::round(st.fine[tp]));

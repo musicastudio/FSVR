@@ -6,20 +6,6 @@
  "widgets": [
   {
    "type": "plate",
-   "name": "perf_frame",
-   "rect": [
-    14,
-    300,
-    330,
-    221
-   ],
-   "layer": 0,
-   "fill": {
-    "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
    "name": "midi_frame",
    "rect": [
     359,
@@ -50,9 +36,9 @@
    "type": "plate",
    "name": "receive_frame",
    "rect": [
-    359,
-    300,
-    433,
+    807,
+    51,
+    414,
     221
    ],
    "layer": 0,
@@ -64,39 +50,14 @@
    "type": "plate",
    "name": "cc_frame",
    "rect": [
-    807,
-    51,
-    414,
-    470
+    14,
+    300,
+    1207,
+    221
    ],
    "layer": 0,
    "fill": {
     "image": "panels/group_box_light_tab"
-   }
-  },
-  {
-   "type": "plate",
-   "name": "perf_title",
-   "rect": [
-    14,
-    280,
-    124,
-    20
-   ],
-   "layer": 0,
-   "text": {
-    "text": "Performance",
-    "font": "caption_grey_12",
-    "align": "left"
-   },
-   "pad": [
-    22,
-    4,
-    22,
-    0
-   ],
-   "fill": {
-    "image": "panels/group_tab_light"
    }
   },
   {
@@ -153,8 +114,8 @@
    "type": "plate",
    "name": "receive_title",
    "rect": [
-    359,
-    280,
+    807,
+    31,
     125,
     20
    ],
@@ -178,8 +139,8 @@
    "type": "plate",
    "name": "cc_title",
    "rect": [
-    807,
-    31,
+    14,
+    280,
     163,
     20
    ],
@@ -198,417 +159,6 @@
    "fill": {
     "image": "panels/group_tab_light"
    }
-  },
-  {
-   "type": "plate",
-   "name": "volume_label",
-   "rect": [
-    12,
-    309,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Volume",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "plate",
-   "name": "volume_track",
-   "rect": [
-    42,
-    330,
-    20,
-    173
-   ],
-   "fill": {
-    "image": "faders/track_narrow"
-   }
-  },
-  {
-   "type": "dial",
-   "name": "volume",
-   "rect": [
-    31,
-    330,
-    42,
-    173
-   ],
-   "image": "faders/pot_cap",
-   "slider": true,
-   "sensitivity": 1.5,
-   "fine": 0.2,
-   "wheel": 0.09,
-   "reset": "default",
-   "param": "perf.volume"
-  },
-  {
-   "type": "number",
-   "name": "volume_value",
-   "rect": [
-    22,
-    501,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "perf.volume"
-  },
-  {
-   "type": "plate",
-   "name": "pan_label",
-   "rect": [
-    94,
-    309,
-    80,
-    21
-   ],
-   "layer": 1,
-   "text": {
-    "text": "Pan",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ]
-  },
-  {
-   "type": "dial",
-   "name": "pan",
-   "rect": [
-    106,
-    330,
-    56,
-    56
-   ],
-   "image": "knobs/rotary_large",
-   "sensitivity": 1.61111,
-   "fine": 0.2,
-   "wheel": 0.029,
-   "reset": "default",
-   "param": "perf.pan"
-  },
-  {
-   "type": "number",
-   "name": "pan_value",
-   "rect": [
-    104,
-    387,
-    60,
-    22
-   ],
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "perf.pan"
-  },
-  {
-   "type": "plate",
-   "name": "perf_0_label",
-   "rect": [
-    100,
-    424,
-    88,
-    18
-   ],
-   "fill": {
-    "colour": "@caption"
-   },
-   "text": {
-    "text": "Category",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "dropdown",
-   "name": "perf_0",
-   "rect": [
-    192,
-    424,
-    140,
-    18
-   ],
-   "fill": {
-    "image": "buttons/dropdown_small"
-   },
-   "text": {
-    "text": "...",
-    "font": "value_dark_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    21,
-    2
-   ],
-   "pressOffset": [
-    2,
-    2
-   ],
-   "items": [
-    {
-     "label": "--",
-     "value": 0
-    },
-    {
-     "label": "Piano",
-     "value": 1
-    },
-    {
-     "label": "Chromatic",
-     "value": 2
-    },
-    {
-     "label": "Organ",
-     "value": 3
-    },
-    {
-     "label": "Guitar",
-     "value": 4
-    },
-    {
-     "label": "Bass",
-     "value": 5
-    },
-    {
-     "label": "Strings",
-     "value": 6
-    },
-    {
-     "label": "Ensemble",
-     "value": 7
-    },
-    {
-     "label": "Brass",
-     "value": 8
-    },
-    {
-     "label": "Reed",
-     "value": 9
-    },
-    {
-     "label": "Pipe",
-     "value": 10
-    },
-    {
-     "label": "Synth Lead",
-     "value": 11
-    },
-    {
-     "label": "Synth Pad",
-     "value": 12
-    },
-    {
-     "label": "Synth FX",
-     "value": 13
-    },
-    {
-     "label": "Ethnic",
-     "value": 14
-    },
-    {
-     "label": "Percussive",
-     "value": 15
-    },
-    {
-     "label": "Sound FX",
-     "value": 16
-    },
-    {
-     "label": "Drums",
-     "value": 17
-    },
-    {
-     "label": "Synth Comp",
-     "value": 18
-    },
-    {
-     "label": "Vocal",
-     "value": 19
-    },
-    {
-     "label": "Combination",
-     "value": 20
-    },
-    {
-     "label": "Material Wave",
-     "value": 21
-    },
-    {
-     "label": "Sequence",
-     "value": 22
-    }
-   ],
-   "captionFromItem": true,
-   "param": "perf.category"
-  },
-  {
-   "type": "plate",
-   "name": "perf_1_label",
-   "rect": [
-    100,
-    452,
-    88,
-    18
-   ],
-   "fill": {
-    "colour": "@caption"
-   },
-   "text": {
-    "text": "Note Shift",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "number",
-   "name": "perf_1",
-   "rect": [
-    192,
-    452,
-    140,
-    18
-   ],
-   "fill": {
-    "image": "panels/label_plate"
-   },
-   "text": {
-    "text": "",
-    "font": "value_dark_12",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    2,
-    2,
-    2,
-    2
-   ],
-   "fine": 0.2,
-   "reset": false,
-   "editable": true,
-   "param": "perf.note_shift"
-  },
-  {
-   "type": "plate",
-   "name": "perf_2_label",
-   "rect": [
-    100,
-    480,
-    88,
-    18
-   ],
-   "fill": {
-    "colour": "@caption"
-   },
-   "text": {
-    "text": "Individual Out",
-    "font": "caption_grey_12",
-    "align": "center"
-   },
-   "pad": [
-    1,
-    2,
-    1,
-    2
-   ]
-  },
-  {
-   "type": "dropdown",
-   "name": "perf_2",
-   "rect": [
-    192,
-    480,
-    140,
-    18
-   ],
-   "fill": {
-    "image": "buttons/dropdown_small"
-   },
-   "text": {
-    "text": "...",
-    "font": "value_dark_12",
-    "valign": "middle"
-   },
-   "pad": [
-    11,
-    2,
-    21,
-    2
-   ],
-   "pressOffset": [
-    2,
-    2
-   ],
-   "items": [
-    {
-     "label": "Off",
-     "value": 0
-    },
-    {
-     "label": "Pre Insertion FX",
-     "value": 1
-    },
-    {
-     "label": "Post Insertion FX",
-     "value": 2
-    }
-   ],
-   "captionFromItem": true,
-   "param": "perf.indiv_out"
   },
   {
    "type": "plate",
@@ -1061,8 +611,8 @@
    "type": "button",
    "name": "rx_0",
    "rect": [
-    375,
-    314,
+    823,
+    65,
     274,
     18
    ],
@@ -1091,8 +641,8 @@
    "type": "button",
    "name": "rx_1",
    "rect": [
-    375,
-    342,
+    823,
+    93,
     274,
     18
    ],
@@ -1121,8 +671,8 @@
    "type": "button",
    "name": "rx_2",
    "rect": [
-    375,
-    370,
+    823,
+    121,
     274,
     18
    ],
@@ -1151,8 +701,8 @@
    "type": "button",
    "name": "rx_3",
    "rect": [
-    375,
-    398,
+    823,
+    149,
     274,
     18
    ],
@@ -1181,8 +731,8 @@
    "type": "button",
    "name": "rx_4",
    "rect": [
-    375,
-    426,
+    823,
+    177,
     274,
     18
    ],
@@ -1554,9 +1104,9 @@
    "type": "plate",
    "name": "cc_0_label",
    "rect": [
-    827,
-    67,
-    170,
+    126,
+    334,
+    90,
     20
    ],
    "fill": {
@@ -1578,8 +1128,8 @@
    "type": "number",
    "name": "cc_0",
    "rect": [
-    1005,
-    67,
+    224,
+    334,
     80,
     20
    ],
@@ -1608,9 +1158,9 @@
    "type": "plate",
    "name": "cc_1_label",
    "rect": [
-    827,
-    103,
-    170,
+    126,
+    378,
+    90,
     20
    ],
    "fill": {
@@ -1632,8 +1182,8 @@
    "type": "number",
    "name": "cc_1",
    "rect": [
-    1005,
-    103,
+    224,
+    378,
     80,
     20
    ],
@@ -1662,9 +1212,9 @@
    "type": "plate",
    "name": "cc_2_label",
    "rect": [
-    827,
-    139,
-    170,
+    126,
+    422,
+    90,
     20
    ],
    "fill": {
@@ -1686,8 +1236,8 @@
    "type": "number",
    "name": "cc_2",
    "rect": [
-    1005,
-    139,
+    224,
+    422,
     80,
     20
    ],
@@ -1716,9 +1266,9 @@
    "type": "plate",
    "name": "cc_3_label",
    "rect": [
-    827,
-    175,
-    170,
+    126,
+    466,
+    90,
     20
    ],
    "fill": {
@@ -1740,8 +1290,8 @@
    "type": "number",
    "name": "cc_3",
    "rect": [
-    1005,
-    175,
+    224,
+    466,
     80,
     20
    ],
@@ -1770,9 +1320,9 @@
    "type": "plate",
    "name": "cc_4_label",
    "rect": [
-    827,
-    211,
-    170,
+    528,
+    334,
+    90,
     20
    ],
    "fill": {
@@ -1794,8 +1344,8 @@
    "type": "number",
    "name": "cc_4",
    "rect": [
-    1005,
-    211,
+    626,
+    334,
     80,
     20
    ],
@@ -1824,9 +1374,9 @@
    "type": "plate",
    "name": "cc_5_label",
    "rect": [
-    827,
-    247,
-    170,
+    528,
+    378,
+    90,
     20
    ],
    "fill": {
@@ -1848,8 +1398,8 @@
    "type": "number",
    "name": "cc_5",
    "rect": [
-    1005,
-    247,
+    626,
+    378,
     80,
     20
    ],
@@ -1878,9 +1428,9 @@
    "type": "plate",
    "name": "cc_6_label",
    "rect": [
-    827,
-    283,
-    170,
+    528,
+    422,
+    90,
     20
    ],
    "fill": {
@@ -1902,8 +1452,8 @@
    "type": "number",
    "name": "cc_6",
    "rect": [
-    1005,
-    283,
+    626,
+    422,
     80,
     20
    ],
@@ -1932,9 +1482,9 @@
    "type": "plate",
    "name": "cc_7_label",
    "rect": [
-    827,
-    319,
-    170,
+    528,
+    466,
+    90,
     20
    ],
    "fill": {
@@ -1956,8 +1506,8 @@
    "type": "number",
    "name": "cc_7",
    "rect": [
-    1005,
-    319,
+    626,
+    466,
     80,
     20
    ],
@@ -1986,9 +1536,9 @@
    "type": "plate",
    "name": "cc_8_label",
    "rect": [
-    827,
-    355,
-    170,
+    930,
+    334,
+    90,
     20
    ],
    "fill": {
@@ -2010,8 +1560,8 @@
    "type": "number",
    "name": "cc_8",
    "rect": [
-    1005,
-    355,
+    1028,
+    334,
     80,
     20
    ],
@@ -2040,9 +1590,9 @@
    "type": "plate",
    "name": "cc_9_label",
    "rect": [
-    827,
-    391,
-    170,
+    930,
+    378,
+    90,
     20
    ],
    "fill": {
@@ -2064,8 +1614,8 @@
    "type": "number",
    "name": "cc_9",
    "rect": [
-    1005,
-    391,
+    1028,
+    378,
     80,
     20
    ],
@@ -2094,9 +1644,9 @@
    "type": "plate",
    "name": "cc_10_label",
    "rect": [
-    827,
-    427,
-    170,
+    930,
+    422,
+    90,
     20
    ],
    "fill": {
@@ -2118,8 +1668,8 @@
    "type": "number",
    "name": "cc_10",
    "rect": [
-    1005,
-    427,
+    1028,
+    422,
     80,
     20
    ],
@@ -2148,9 +1698,9 @@
    "type": "plate",
    "name": "cc_11_label",
    "rect": [
-    827,
-    463,
-    170,
+    930,
+    466,
+    90,
     20
    ],
    "fill": {
@@ -2172,8 +1722,8 @@
    "type": "number",
    "name": "cc_11",
    "rect": [
-    1005,
-    463,
+    1028,
+    466,
     80,
     20
    ],

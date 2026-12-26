@@ -84,18 +84,30 @@
    ],
    "hoverTiles": true,
    "action": {
-    "goto": "page_master",
+    "goto": "page_parts",
     "stack": "pages"
    },
    "showIf": {
     "param": "gui.hide_editor",
     "equals": 0
    },
-   "tip": "The performance's global settings"
+   "tip": "The performance: its own settings, its four parts and its controller sets",
+   "onIf": {
+    "any": [
+     {
+      "stack": "pages",
+      "view": "page_parts"
+     },
+     {
+      "stack": "pages",
+      "view": "page_controllers"
+     }
+    ]
+   }
   },
   {
    "type": "button",
-   "name": "tab_parts",
+   "name": "tab_part",
    "rect": [
     314,
     136,
@@ -107,44 +119,7 @@
     "image": "buttons/tab_3"
    },
    "text": {
-    "text": "Parts",
-    "font": "tab_caption",
-    "onFont": "tab_caption_active",
-    "align": "center",
-    "valign": "middle"
-   },
-   "pad": [
-    4,
-    2,
-    4,
-    10
-   ],
-   "hoverTiles": true,
-   "action": {
-    "goto": "page_parts",
-    "stack": "pages"
-   },
-   "showIf": {
-    "param": "gui.hide_editor",
-    "equals": 0
-   },
-   "tip": "The four parts' settings"
-  },
-  {
-   "type": "button",
-   "name": "tab_quick",
-   "rect": [
-    468,
-    136,
-    154,
-    44
-   ],
-   "layer": 4,
-   "fill": {
-    "image": "buttons/tab_4"
-   },
-   "text": {
-    "text": "Quick Control",
+    "text": "",
     "font": "tab_caption",
     "onFont": "tab_caption_active",
     "align": "center",
@@ -165,23 +140,23 @@
     "param": "gui.hide_editor",
     "equals": 0
    },
-   "tip": "Quick edits"
+   "tip": "The selected part: what the performance keeps for it, whichever voice it plays"
   },
   {
    "type": "button",
-   "name": "tab_operators",
+   "name": "tab_voice",
    "rect": [
-    622,
+    468,
     136,
     154,
     44
    ],
    "layer": 4,
    "fill": {
-    "image": "buttons/tab_5"
+    "image": "buttons/tab_4"
    },
    "text": {
-    "text": "Operators",
+    "text": "Voice",
     "font": "tab_caption",
     "onFont": "tab_caption_active",
     "align": "center",
@@ -202,7 +177,7 @@
     "param": "gui.hide_editor",
     "equals": 0
    },
-   "tip": "The operators, their envelopes, the modulation, key scaling, filter and pitch",
+   "tip": "The voice the selected part plays: its operators, envelopes, key scaling, filter, pitch and modulation",
    "onIf": {
     "any": [
      {
@@ -240,14 +215,14 @@
    "type": "button",
    "name": "tab_fseq",
    "rect": [
-    776,
+    622,
     136,
     154,
     44
    ],
    "layer": 4,
    "fill": {
-    "image": "buttons/tab_6"
+    "image": "buttons/tab_5"
    },
    "text": {
     "text": "Fseq",
@@ -277,14 +252,14 @@
    "type": "button",
    "name": "tab_effects",
    "rect": [
-    930,
+    776,
     136,
     154,
     44
    ],
    "layer": 4,
    "fill": {
-    "image": "buttons/tab_7"
+    "image": "buttons/tab_6"
    },
    "text": {
     "text": "Effects",
@@ -309,6 +284,43 @@
     "equals": 0
    },
    "tip": "Insertion, variation, reverb and EQ"
+  },
+  {
+   "type": "button",
+   "name": "tab_system",
+   "rect": [
+    930,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_7"
+   },
+   "text": {
+    "text": "System",
+    "font": "tab_caption",
+    "onFont": "tab_caption_active",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_master",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "System settings: master tune, MIDI and the controller numbers"
   },
   {
    "type": "button",
@@ -346,6 +358,166 @@
     "equals": 0
    },
    "tip": "Options: the keyboard, the display, startup, quality, and in the standalone audio and MIDI"
+  },
+  {
+   "type": "plate",
+   "name": "tab_part_1",
+   "rect": [
+    314,
+    136,
+    154,
+    44
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Part 1",
+    "font": "tab_caption",
+    "onFont": "tab_caption_active",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     },
+     {
+      "var": "part",
+      "equals": "p1"
+     }
+    ]
+   },
+   "onIf": {
+    "stack": "pages",
+    "view": "page_quick"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "tab_part_2",
+   "rect": [
+    314,
+    136,
+    154,
+    44
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Part 2",
+    "font": "tab_caption",
+    "onFont": "tab_caption_active",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     },
+     {
+      "var": "part",
+      "equals": "p2"
+     }
+    ]
+   },
+   "onIf": {
+    "stack": "pages",
+    "view": "page_quick"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "tab_part_3",
+   "rect": [
+    314,
+    136,
+    154,
+    44
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Part 3",
+    "font": "tab_caption",
+    "onFont": "tab_caption_active",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     },
+     {
+      "var": "part",
+      "equals": "p3"
+     }
+    ]
+   },
+   "onIf": {
+    "stack": "pages",
+    "view": "page_quick"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "tab_part_4",
+   "rect": [
+    314,
+    136,
+    154,
+    44
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Part 4",
+    "font": "tab_caption",
+    "onFont": "tab_caption_active",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     },
+     {
+      "var": "part",
+      "equals": "p4"
+     }
+    ]
+   },
+   "onIf": {
+    "stack": "pages",
+    "view": "page_quick"
+   }
   },
   {
    "type": "embed",
