@@ -18,7 +18,7 @@ import kit, layout as L, build_chrome as B
 
 
 def run(scales=kit.SCALES):
-    if 'Cutters' not in bpy.data.collections:
+    if kit.DARK or 'Cutters' not in bpy.data.collections:
         B.build(save=False)
     kit.studio(samples=48)
     B.sink(None)

@@ -20,6 +20,13 @@ SVG = os.path.join(kit.ROOT, 'blender', 'logos', 'fsvr_wordmark.svg')
 FONT = os.path.join(kit.ROOT, '..', 'Installer', 'Analog Whispers FREE.ttf')
 BLUE = (0x01, 0x5b, 0x8e)
 GREY = (0x78, 0x74, 0x78)   # the installer's grey (Installer/ui.go)
+BLEND = os.path.join(kit.ROOT, 'blender', 'logos.blend')
+CYAN = (0x56, 0xc4, 0xd6)
+CYAN_HOVER = (0x78, 0xda, 0xe6)
+ABOUT_LOGO = (0xd8, 0xec, 0xf3)
+MUSICA = (0xe8, 0xed, 0xef)
+STUDIO = (0xa6, 0xb2, 0xba)
+HOVER = (0xf5, 0xf9, 0xfa)
 
 
 def fit(objs, x, y, w, h):
@@ -107,7 +114,65 @@ def musica(c, w, h):
     return a, b
 
 
+def dark_materials():
+    return {
+        'blue': kit.plain('LogoBlue', srgb(CYAN), metallic=0.6, roughness=0.3),
+        'blue_hover': kit.plain('LogoBlueHover', srgb(CYAN_HOVER), metallic=0.6, roughness=0.3),
+        'about': kit.plain('LogoAbout', srgb(ABOUT_LOGO), metallic=0.4, roughness=0.32),
+        'musica': kit.plain('LogoMusica', srgb(MUSICA), roughness=0.45),
+        'studio': kit.plain('LogoStudio', srgb(STUDIO), roughness=0.5),
+        'hover': kit.plain('LogoHover', srgb(HOVER), roughness=0.45),
+    }
+
+
+def paint(objs, m):
+    for o in objs:
+        o.data.materials.clear()
+        o.data.materials.append(m)
+
+
 def run(scales=kit.SCALES, save=True):
+    if kit.DARK:
+        if os.path.exists(FONT):
+            bpy.ops.wm.read_homefile(use_empty=True)
+            M = dark_materials()
+            kit.studio(samples=96)
+            fl = kit.clear('FsvrLogo')
+            logo = wordmark(fl, (2, 2, 158, 22))
+            states = [lambda: paint(logo, M['blue']), lambda: paint(logo, M['blue_hover'])]
+            kit.tiles('branding/fsvr_logo', (0, 0, 162, 26), states, scales=scales)
+            kit.tiles('branding/fsvr_logo_black', (0, 0, 162, 26), [lambda: paint(logo, M['about'])], scales=scales)
+            paint(logo, M['blue'])
+            fl.hide_render = True
+            for name, (w, h) in (('branding/musica_studio', (151, 21)), ('branding/musica_studio_small', (128, 17))):
+                mc = kit.clear('Musica')
+                a, b = musica(mc, w, h)
+                kit.tiles(name, (0, 0, w, h), [lambda: (paint([a], M['musica']), paint([b], M['studio'])),
+                                                lambda: (paint([a], M['hover']), paint([b], M['hover']))], scales=scales)
+            fl.hide_render = False
+            return
+        bpy.ops.wm.open_mainfile(filepath=BLEND)
+        M = dark_materials()
+        kit.studio(samples=96)
+        wm = [bpy.data.objects[n] for n in ('F_mesh', 'V_mesh', 'S_mesh', 'R_mesh')]
+        ma = bpy.data.objects['Txt_musica._mesh']
+        sb = bpy.data.objects['Txt_studio_mesh']
+        for o in ma, sb:
+            o.hide_render = True
+        fit(wm, 2, 2, 158, 22)
+        kit.tiles('branding/fsvr_logo', (0, 0, 162, 26),
+                  [lambda: paint(wm, M['blue']), lambda: paint(wm, M['blue_hover'])], scales=scales)
+        kit.tiles('branding/fsvr_logo_black', (0, 0, 162, 26), [lambda: paint(wm, M['about'])], scales=scales)
+        for o in wm:
+            o.hide_render = True
+        for o in ma, sb:
+            o.hide_render = False
+        for name, (w, h) in (('branding/musica_studio', (151, 21)), ('branding/musica_studio_small', (128, 17))):
+            fit([ma, sb], 1, 1, w - 2, h - 2)
+            kit.tiles(name, (0, 0, w, h),
+                      [lambda: (paint([ma], M['musica']), paint([sb], M['studio'])),
+                       lambda: (paint([ma], M['hover']), paint([sb], M['hover']))], scales=scales)
+        return
     bpy.ops.wm.read_homefile(use_empty=True)
     kit.studio(samples=96)
     blue = kit.plain('LogoBlue', srgb(BLUE), metallic=0.6, roughness=0.3)
@@ -116,10 +181,6 @@ def run(scales=kit.SCALES, save=True):
     grey = kit.plain('LogoGrey', srgb(GREY), roughness=0.6)
     fl = kit.clear('FsvrLogo')
     logo = wordmark(fl, (2, 2, 158, 22))
-    def paint(objs, m):
-        for o in objs:
-            o.data.materials.clear()
-            o.data.materials.append(m)
     states = [lambda: paint(logo, blue), lambda: paint(logo, blue_hover)]
     kit.tiles('branding/fsvr_logo', (0, 0, 162, 26), states, scales=scales)
     kit.tiles('branding/fsvr_logo_black', (0, 0, 162, 26), [lambda: paint(logo, black)], scales=scales)

@@ -1,6 +1,7 @@
 # The kit the component scripts share: the studio (camera, the Key and Rim lights and world the first
 # components were lit with, Cycles), the materials, a few shapes, and rendering a rect of the window into the
-# skin at every scale it ships at (plugin/skin/images at 1x, plugin/skin/scales/<s>/ at the others).
+# skin at every scale it ships at (plugin/skin/images at 1x, plugin/skin/scales/<s>/ at the others, or the
+# matching path under plugin/skin_dark when FSVR_THEME=dark).
 #
 # Units: a skin pixel at 1x is PX scene units (1/21, as pot, keys, nav, slider and wheel were built). Shapes are
 # placed in window pixels, x right and y down, so a rect from a view's JSON goes in as it reads.
@@ -15,7 +16,11 @@ PX = 1 / 21
 SCALES = [0.5, 0.75, 1, 1.5, 2]
 HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else bpy.path.abspath('//scripts')
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-SKIN = os.path.join(ROOT, 'plugin', 'skin')
+THEME = os.environ.get('FSVR_THEME', 'light').lower()
+if THEME not in ('light', 'dark'):
+    raise SystemExit('FSVR_THEME must be light or dark')
+DARK = THEME == 'dark'
+SKIN = os.path.join(ROOT, 'plugin', 'skin_dark' if DARK else 'skin')
 TEXTURES = os.path.join(ROOT, 'blender', 'textures')
 WINDOW = (1514, 952)   # the main view at 1x; the mottled chrome is mapped across it
 KEY_SUN, RIM_SUN = 2.85, 0.45   # W/m2, set so a flat aqua face shows aqua_env at about its own brightness
@@ -157,6 +162,8 @@ def save(a, name, scale):
 def meta(name, **fields):
     """Sets the image's entry in skin.json "images" (tiles, axis, slice, surface ...): a field of None removes it,
     and an entry left empty goes. The file keeps its form: json.dumps(indent=1), CRLF."""
+    if DARK:
+        return   # the base skin's metadata is shared; the dark overlay carries only its own files
     import json
     path = os.path.join(SKIN, 'skin.json')
     sk = json.loads(open(path, encoding='utf8').read())
@@ -273,6 +280,109 @@ def aqua(name='Aqua', tint=(1, 1, 1), bend=6.0, grain=1.0):
     L.new(bump.outputs['Normal'], b.inputs['Normal'])
     b.inputs['Metallic'].default_value = 0.25
     b.inputs['Roughness'].default_value = 0.45
+    return m
+
+
+
+
+def graphite(name='Graphite', tint=(1, 1, 1), bend=8.0, grain=0.55):
+    """The dark satin graphite that replaces the old aqua chrome: the texture's environment, a quiet room
+    reflection, laid over the window by window position and bent a little by the surface's slope, with a fine
+    satin grain that also dents the surface."""
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    nt, b = _principled(m)
+    L = nt.links
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    pos = nt.nodes.new('ShaderNodeVectorMath'); pos.operation = 'SCALE'; pos.inputs[3].default_value = 1 / PX
+    L.new(geo.outputs['Position'], pos.inputs[0])
+    tilt = nt.nodes.new('ShaderNodeVectorMath'); tilt.operation = 'SCALE'; tilt.inputs[3].default_value = bend
+    L.new(geo.outputs['Normal'], tilt.inputs[0])
+    at = nt.nodes.new('ShaderNodeVectorMath'); at.operation = 'ADD'
+    L.new(pos.outputs[0], at.inputs[0]); L.new(tilt.outputs[0], at.inputs[1])
+    uv = nt.nodes.new('ShaderNodeMapping'); uv.vector_type = 'POINT'
+    uv.inputs['Scale'].default_value = (1 / WINDOW[0], 1 / WINDOW[1], 1)
+    uv.inputs['Location'].default_value = (0, 1, 0)
+    L.new(at.outputs[0], uv.inputs['Vector'])
+    env = nt.nodes.new('ShaderNodeTexImage'); env.image = _image(os.path.join(TEXTURES, 'graphite_env.png'))
+    env.extension = 'EXTEND'; env.interpolation = 'Cubic'
+    L.new(uv.outputs[0], env.inputs[0])
+    guv = nt.nodes.new('ShaderNodeMapping'); guv.inputs['Scale'].default_value = (1 / 256, 1 / 256, 1)
+    L.new(pos.outputs[0], guv.inputs['Vector'])
+    gr = nt.nodes.new('ShaderNodeTexImage'); gr.image = _image(os.path.join(TEXTURES, 'graphite_grain.png'), False)
+    gr.extension = 'REPEAT'; gr.interpolation = 'Cubic'
+    L.new(guv.outputs[0], gr.inputs[0])
+    # colour: env * tint * (1 + 0.030 z), z = (g * 255 - 128) / 40
+    z = nt.nodes.new('ShaderNodeMath'); z.operation = 'MULTIPLY_ADD'
+    z.inputs[1].default_value = 255 / 40 * 0.030 * grain; z.inputs[2].default_value = 1 - 128 / 40 * 0.030 * grain
+    L.new(gr.outputs['Color'], z.inputs[0])
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
+    mul.inputs['Factor'].default_value = 1
+    ma = next(s for s in mul.inputs if s.name == 'A' and s.type == 'RGBA')
+    mb = next(s for s in mul.inputs if s.name == 'B' and s.type == 'RGBA')
+    mr = next(s for s in mul.outputs if s.name == 'Result' and s.type == 'RGBA')
+    L.new(env.outputs['Color'], ma)
+    tn = nt.nodes.new('ShaderNodeCombineColor'); L.new(z.outputs[0], tn.inputs[0]); L.new(z.outputs[0], tn.inputs[1]); L.new(z.outputs[0], tn.inputs[2])
+    L.new(tn.outputs[0], mb)
+    tint_n = nt.nodes.new('ShaderNodeMix'); tint_n.data_type = 'RGBA'; tint_n.blend_type = 'MULTIPLY'
+    tint_n.inputs['Factor'].default_value = 1
+    ta = next(s for s in tint_n.inputs if s.name == 'A' and s.type == 'RGBA')
+    tb = next(s for s in tint_n.inputs if s.name == 'B' and s.type == 'RGBA')
+    tr = next(s for s in tint_n.outputs if s.name == 'Result' and s.type == 'RGBA')
+    tb.default_value = (*tint, 1)
+    L.new(mr, ta)
+    L.new(tr, b.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.20 * grain
+    bump.inputs['Distance'].default_value = 0.015 * PX
+    L.new(gr.outputs['Color'], bump.inputs['Height'])
+    L.new(bump.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Metallic'].default_value = 0.40
+    b.inputs['Roughness'].default_value = 0.40
+    return m
+
+
+def satin(name, colour, metallic=0.25, roughness=0.42, grain=0.7, gradient=0.07, coat=0.18, coat_rough=0.16):
+    """Satin plastic/metal for the UI sprites: a flat colour with a slight per-object top-to-bottom gradient,
+    fine grain from graphite_grain.png as both colour and bump, and a little clear coat so bevels catch light."""
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    nt, b = _principled(m)
+    L = nt.links
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sep.inputs[0])
+    grad = nt.nodes.new('ShaderNodeMapRange')
+    grad.inputs['From Min'].default_value = 0.0
+    grad.inputs['From Max'].default_value = 1.0
+    grad.inputs['To Min'].default_value = 1 - gradient
+    grad.inputs['To Max'].default_value = 1 + gradient
+    L.new(sep.outputs['Y'], grad.inputs['Value'])
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    pos = nt.nodes.new('ShaderNodeVectorMath'); pos.operation = 'SCALE'; pos.inputs[3].default_value = 1 / (PX * 256)
+    L.new(geo.outputs['Position'], pos.inputs[0])
+    gr = nt.nodes.new('ShaderNodeTexImage'); gr.image = _image(os.path.join(TEXTURES, 'graphite_grain.png'), False)
+    gr.extension = 'REPEAT'; gr.interpolation = 'Cubic'
+    L.new(pos.outputs[0], gr.inputs[0])
+    gm = nt.nodes.new('ShaderNodeMath'); gm.operation = 'MULTIPLY_ADD'
+    gm.inputs[1].default_value = 0.20 * grain
+    gm.inputs[2].default_value = 1 - 0.10 * grain
+    L.new(gr.outputs['Color'], gm.inputs[0])
+    fac = nt.nodes.new('ShaderNodeMath'); fac.operation = 'MULTIPLY'
+    L.new(grad.outputs['Result'], fac.inputs[0]); L.new(gm.outputs[0], fac.inputs[1])
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
+    mul.inputs['Factor'].default_value = 1
+    ca = next(s for s in mul.inputs if s.name == 'A' and s.type == 'RGBA')
+    cb = next(s for s in mul.inputs if s.name == 'B' and s.type == 'RGBA')
+    cr = next(s for s in mul.outputs if s.name == 'Result' and s.type == 'RGBA')
+    ca.default_value = (*colour, 1)
+    tn = nt.nodes.new('ShaderNodeCombineColor'); L.new(fac.outputs[0], tn.inputs[0]); L.new(fac.outputs[0], tn.inputs[1]); L.new(fac.outputs[0], tn.inputs[2])
+    L.new(tn.outputs[0], cb)
+    L.new(cr, b.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.06 * grain
+    bump.inputs['Distance'].default_value = 0.01 * PX
+    L.new(gr.outputs['Color'], bump.inputs['Height'])
+    L.new(bump.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Metallic'].default_value = metallic
+    b.inputs['Roughness'].default_value = roughness
+    b.inputs['Coat Weight'].default_value = coat
+    b.inputs['Coat Roughness'].default_value = coat_rough
     return m
 
 

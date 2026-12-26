@@ -57,6 +57,14 @@ def box(a, x0, x1, tw, y0=0, y1=None, th=None):
 
 def setup():
     sc = bpy.context.scene
+    if kit.DARK:
+        for name, colour in (("WhiteKey", (0.97, 0.95, 0.89)), ("WhiteKeyDown", (0.78, 0.75, 0.68)),
+                             ("BlackKey", (0.018, 0.023, 0.029)), ("BlackKeySide", (0.008, 0.011, 0.014)),
+                             ("BlackKeyDown", (0.0012, 0.0014, 0.0018)), ("Rail", (0.006, 0.007, 0.009)),
+                             ("Keybed", (0.003, 0.003, 0.0036))):
+            m = bpy.data.materials[name]
+            bsdf = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+            bsdf.inputs['Base Color'].default_value = (*colour, 1)
     try:
         prefs = bpy.context.preferences.addons['cycles'].preferences
         prefs.compute_device_type = 'OPTIX'

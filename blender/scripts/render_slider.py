@@ -48,6 +48,13 @@ def show(grabber):
 def run(scales=kit.SCALES, only=None):
     sc = bpy.context.scene
     cam = sc.camera
+    if kit.DARK:
+        gb = bpy.data.materials["GrabberMat"].node_tree.nodes["Principled BSDF"]
+        gb.inputs['Base Color'].default_value = (0.004, 0.0055, 0.007, 1)
+        gb.inputs['Coat Weight'].default_value = 0.22
+        gb.inputs['Roughness'].default_value = 0.36
+        for name, colour in (("TickMajor", (0.16, 0.18, 0.21)), ("TickMinor", (0.09, 0.10, 0.12))):
+            bpy.data.materials[name].node_tree.nodes["Emission"].inputs['Color'].default_value = (*colour, 1)
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGBA'
     sc.render.filepath = os.path.join(bpy.app.tempdir, "slider_part.png")

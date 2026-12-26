@@ -4,7 +4,7 @@
 # slots the two wheels lie in.
 #   In Blender (blender/scripts on sys.path): import build_chrome; build_chrome.build()
 #   or: blender -b -P blender/scripts/build_chrome.py
-import os, sys
+import os, sys, math
 import bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -13,6 +13,26 @@ import kit, layout as L
 
 TAB_PLATE = 4       # how far a raised tab stands off the sheet, px
 RIM = 1.5           # the dark rim round a raised tab
+
+
+def kit_srgb(c):
+    return tuple(((v / 255 + 0.055) / 1.055) ** 2.4 if v / 255 > 0.04045 else v / 255 / 12.92 for v in c)
+
+
+def trim_path(x, y, w, h, inset, r, segs=6):
+    """The top and sides of a tab's opening, as a polyline for the active tab's cyan rim."""
+    x0, x1 = x + inset, x + w - inset
+    y0, y1 = y + inset, y + h
+    r = min(r, (x1 - x0) / 2)
+    pts = [(x0, y1), (x0, y0 + r)]
+    for i in range(segs + 1):
+        a = math.radians(180 + 90 * i / segs)
+        pts.append((x0 + r + r * math.cos(a), y0 + r + r * math.sin(a)))
+    for i in range(segs + 1):
+        a = math.radians(270 + 90 * i / segs)
+        pts.append((x1 - r + r * math.cos(a), y0 + r + r * math.sin(a)))
+    pts += [(x1, y1)]
+    return pts
 
 
 def trapezoid(x, y, w, h, slant, r=3, inset=0.0):
@@ -56,11 +76,22 @@ def build(save=True):
     bpy.ops.wm.read_homefile(use_empty=True)
     sc = kit.studio(samples=48)
     sc.name = 'Chrome'
-    aqua = kit.aqua()
-    kit.aqua('AquaHover', tint=(1.08, 1.08, 1.08)).use_fake_user = True   # a raised tab under the pointer; kept when saved
-    floor = kit.brushed('Brushed45', colour=(0.42, 0.50, 0.52), streak=0.14)
-    keybed = kit.brushed('Keybed', colour=(0.16, 0.19, 0.20), streak=0.10)
-    rim = kit.plain('TabRim', (0.05, 0.07, 0.08), metallic=0.2, roughness=0.5)
+    trim_mat = None
+    if kit.DARK:
+        aqua = kit.graphite()
+        kit.graphite('GraphiteHover', tint=(1.22, 1.22, 1.22)).use_fake_user = True
+        floor = kit.brushed('Brushed45', colour=(0.015, 0.019, 0.023), streak=0.16)
+        keybed = kit.brushed('Keybed', colour=(0.008, 0.010, 0.013), streak=0.12)
+        rim = kit.plain('TabRim', (0.012, 0.015, 0.019), metallic=0.3, roughness=0.45)
+        trim_mat = kit.plain('TabTrim', (0.012, 0.038, 0.044), metallic=0.1, roughness=0.4,
+                             emission=kit_srgb((0x4b, 0xa8, 0xb8)), strength=0.85)
+        tab_face = kit.graphite('GraphiteTab', tint=(1.10, 1.10, 1.10))
+    else:
+        aqua = kit.aqua()
+        kit.aqua('AquaHover', tint=(1.08, 1.08, 1.08)).use_fake_user = True   # a raised tab under the pointer; kept when saved
+        floor = kit.brushed('Brushed45', colour=(0.42, 0.50, 0.52), streak=0.14)
+        keybed = kit.brushed('Keybed', colour=(0.16, 0.19, 0.20), streak=0.10)
+        rim = kit.plain('TabRim', (0.05, 0.07, 0.08), metallic=0.2, roughness=0.5)
     sheet_c = kit.clear('Sheet')
     cut_c = kit.clear('Cutters')
     cut_c.hide_render = True
@@ -90,13 +121,33 @@ def build(save=True):
             o.visible_shadow = False
         # sunk: the same outline down into the content well, deep enough that its floor meets the well's floor
         hd = h + L.DEPTH + 12
-        c = kit.prism('TabCut_' + name, trapezoid(x, y, w, hd, L.TAB_SLANT * hd / h, 4, L.DEPTH), -L.DEPTH, 1.0, floor,
+        c = kit.prism('TabCut_' + name, trapezoid(x, y, w, hd, L.TAB_SLANT * hd / h, 4, L.DEPTH), -L.DEPTH, 1.0,
+                      tab_face if kit.DARK else floor,
                       collection=off_c, top_outline=trapezoid(x, y, w, hd, L.TAB_SLANT * hd / h, 4, -1.0))
         c['tab'] = name
+        if kit.DARK:
+            # the selected tab's cyan rim, drawn inside the opening along its top and sides
+            cu = bpy.data.curves.new('TabTrim_' + name, 'CURVE')
+            cu.dimensions = '3D'
+            cu.bevel_depth = 0.65 * kit.PX
+            cu.bevel_resolution = 2
+            cu.use_fill_caps = True
+            sp = cu.splines.new('POLY')
+            path = trim_path(x, y, w, h, 1.2, 4.5)
+            sp.points.add(len(path) - 1)
+            for p, (px_, py_) in zip(sp.points, path):
+                v = kit.W(px_, py_, 0.15)
+                p.co = (v.x, v.y, v.z, 1)
+            trim = bpy.data.objects.new('TabTrim_' + name, cu)
+            tabs_c.objects.link(trim)
+            trim.data.materials.append(trim_mat)
+            trim.visible_shadow = False
+            trim['tab'] = name
+            trim['trim'] = True
         for o in (base, plate):
             o['tab'] = name
 
-    if save:
+    if save and not kit.DARK:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(kit.ROOT, 'blender', 'chrome.blend'))
     return sc
 
@@ -122,14 +173,18 @@ def sink(name):
                 c.objects.unlink(o)
             want.objects.link(o)
     for o in bpy.data.collections['Tabs'].objects:
-        o.hide_render = o.get('tab') == name
+        if o.get('trim'):
+            o.hide_render = o.get('tab') != name
+        else:
+            o.hide_render = o.get('tab') == name
 
 
 def hover(name, on):
     """A raised tab under the pointer: its plate a little lighter."""
     for o in bpy.data.collections['Tabs'].objects:
         if o.get('tab') == name and o.name.startswith('Tab_'):
-            o.data.materials[0] = bpy.data.materials['AquaHover' if on else 'Aqua']
+            hi, lo = ('GraphiteHover', 'Graphite') if kit.DARK else ('AquaHover', 'Aqua')
+            o.data.materials[0] = bpy.data.materials[hi if on else lo]
 
 
 if __name__ == '__main__':

@@ -29,6 +29,35 @@ def coated(m, weight=0.4, roughness=0.15):
 
 def materials():
     m = {}
+    if kit.DARK:
+        # dark satin graphite UI: charcoal keys and plates on the darker window
+        m['slate'] = kit.satin('Slate', srgb((31, 37, 45)), metallic=0.32, roughness=0.38, grain=0.55, coat=0.20)
+        m['slate_hover'] = kit.satin('SlateHover', srgb((43, 51, 61)), metallic=0.32, roughness=0.38, grain=0.55, coat=0.20)
+        m['silver'] = kit.satin('Silver', srgb((36, 43, 52)), metallic=0.32, roughness=0.40, grain=0.55, coat=0.18)
+        m['silver_hover'] = kit.satin('SilverHover', srgb((49, 58, 69)), metallic=0.32, roughness=0.40, grain=0.55, coat=0.18)
+        m['silver_down'] = kit.satin('SilverDown', srgb((19, 23, 29)), metallic=0.28, roughness=0.44, grain=0.55, coat=0.12)
+        m['pale'] = kit.satin('Pale', srgb((26, 31, 37)), roughness=0.48, grain=0.55, coat=0.10)
+        m['pale_hover'] = kit.satin('PaleHover', srgb((37, 44, 53)), roughness=0.48, grain=0.55, coat=0.10)
+        m['glass'] = kit.satin('Glass', srgb((22, 27, 33)), roughness=0.5, grain=0.55, coat=0.10, gradient=0.05)
+        m['pill'] = kit.satin('Pill', srgb((45, 53, 63)), metallic=0.30, roughness=0.38, grain=0.55, gradient=0.10, coat=0.22)
+        m['pill_hover'] = kit.satin('PillHover', srgb((57, 66, 78)), metallic=0.30, roughness=0.38, grain=0.55, gradient=0.10, coat=0.22)
+        m['socket'] = kit.plain('Socket', srgb((7, 9, 12)), metallic=0.1, roughness=0.6)
+        # the pots' plastic in neutral grey, for the operator keys the skin tints with the palette
+        m['cap'] = coated(kit.plain('Cap', (0.16, 0.16, 0.16), metallic=0.30, roughness=0.45), weight=0.22, roughness=0.22)
+        m['cap_hover'] = coated(kit.plain('CapHover', (0.22, 0.22, 0.22), metallic=0.30, roughness=0.45), weight=0.22, roughness=0.22)
+        m['cap_lit'] = coated(kit.plain('CapLit', (0.175, 0.175, 0.175), metallic=0.30, roughness=0.45), weight=0.22, roughness=0.22)
+        m['cap_lit_hover'] = coated(kit.plain('CapLitHover', (0.23, 0.23, 0.23), metallic=0.30, roughness=0.45), weight=0.22, roughness=0.22)
+        # accent cyan for active controls, green lamps for switches and the LCD, light glyphs and ink
+        for name, c, s in (('lit', (0x56, 0xc4, 0xd6), 1.0), ('lamp', (0x78, 0xe6, 0x92), 1.1),
+                           ('glyph', (224, 231, 236), 1.0), ('glyph_dim', (146, 158, 168), 1.0),
+                           ('glyph_step', (178, 189, 198), 0.9),
+                           ('ink', (190, 203, 213), 1.0), ('about', (39, 46, 54), 1.0), ('about_hover', (53, 62, 72), 1.0)):
+            mat = kit.plain('E_' + name, (0, 0, 0), roughness=1, emission=srgb(c), strength=s)
+            m[name] = mat
+        m['lamp_off'] = kit.plain('LampOff', srgb((17, 22, 27)), metallic=0.2, roughness=0.5)
+        m['lamp_rim'] = kit.satin('LampRim', srgb((52, 60, 70)), metallic=0.30, roughness=0.38, grain=0.55,
+                                  gradient=0.08, coat=0.20)
+        return m
     m['slate'] = kit.plain('Slate', (0.030, 0.036, 0.042), metallic=0.45, roughness=0.36)
     m['slate_hover'] = kit.plain('SlateHover', (0.045, 0.054, 0.062), metallic=0.45, roughness=0.36)
     m['silver'] = kit.plain('Silver', (0.34, 0.40, 0.43), metallic=0.55, roughness=0.34)
@@ -145,7 +174,10 @@ def show(objs, on):
 def dark(w, h, r=4, underline=False, icon=None, icon_x=None, icon_size=16, outline=False):
     """The top bar's dark buttons: a slate key, lit by a green bar under it, a green glyph, or a green rim."""
     def build(c):
-        b = body(c, 1, 1, w - 2, h - 3, r, 3, M['slate'], 1.2)
+        if kit.DARK:
+            b = body(c, 1, 1, w - 2, h - 3, r, 3.4, M['slate'], 1.4)
+        else:
+            b = body(c, 1, 1, w - 2, h - 3, r, 3, M['slate'], 1.2)
         rim = body(c, 0.5, 0.5, w - 1, h - 2, r + 0.5, 1.5, M['lit'], 0, 'Rim') if outline else None
         bar = body(c, 8, h - 5, w - 16, 1.6, 0.8, 3.6, M['lit'], 0, 'Bar') if underline else None   # under the text, not through it
         g = glyph(c, icon, icon_x if icon_x is not None else (w - icon_size) / 2, (h - 2 - icon_size) / 2, icon_size, M['glyph'], 3.5) if icon else []
@@ -162,12 +194,17 @@ def dark(w, h, r=4, underline=False, icon=None, icon_x=None, icon_size=16, outli
 
 def dark_step(w, h, icon):
     def build(c):
-        b = body(c, 1, 1, w - 2, h - 3, 3, 3, M['slate'], 1.0)
-        g = glyph(c, icon, (w - 12) / 2, (h - 2 - 12) / 2, 12, M['glyph'], 3.5)
+        if kit.DARK:
+            rim = body(c, 0.5, 0.5, w - 1, h - 1, 3.5, 1.6, M['socket'], 0.6, 'Rim')
+            b = body(c, 1.8, 1.8, w - 3.6, h - 4.6, 2.6, 3.0, M['slate'], 0.9, 'Body')
+            g = glyph(c, icon, (w - 10) / 2, (h - 1 - 10) / 2, 10, M['glyph_step'], 3.8)
+        else:
+            b = body(c, 1, 1, w - 2, h - 3, 3, 3, M['slate'], 1.0)
+            g = glyph(c, icon, (w - 12) / 2, (h - 2 - 12) / 2, 12, M['glyph'], 3.5)
         def st(down):
             def f():
                 b.data.materials[0] = M['slate_hover' if down else 'slate']
-                use(g, M['lit' if down else 'glyph'])
+                use(g, M['lit' if down else ('glyph_step' if kit.DARK else 'glyph')])
             return f
         return [st(False), st(True)]
     return build
@@ -176,7 +213,10 @@ def dark_step(w, h, icon):
 def silver(w, h, r=4):
     """The small silver keys (the operator panel's 1 to 8, V and N): sunk and lit green while on."""
     def build(c):
-        b = body(c, 1, 1, w - 2, h - 3, r, 3, M['silver'], 1.2)
+        if kit.DARK:
+            b = body(c, 1, 1, w - 2, h - 3, r, 3.4, M['silver'], 1.4)
+        else:
+            b = body(c, 1, 1, w - 2, h - 3, r, 3, M['silver'], 1.2)
         down = body(c, 2.5, 2.5, w - 5, h - 6, r - 1, 1.6, M['silver_down'], 1.0, 'Down')
         bar = body(c, 5, h - 6.5, w - 10, 1.6, 0.8, 2.2, M['lit'], 0, 'Bar')
         def st(on, hover):
@@ -195,6 +235,10 @@ def cap_key(w, h, r, bevel, height):
     down 2 px to a floor a little lighter than the key at rest. Drawn at the size of the widgets it fills, a
     multiple of 4 px so every scale is whole pixels and nothing of it is cut off."""
     def build(c):
+        if kit.DARK:
+            rim = kit.prism('Rim', kit.rounded_rect(0.5, 0.5, w - 1, h - 2, r + 0.4, 8), 0, 0.7, M['socket'],
+                            collection=c)
+            kit.bevel(rim, 0.8, 4)
         b = kit.prism('Body', kit.rounded_rect(1, 1, w - 2, h - 3, r, 8), 0, height, M['cap'], collection=c)
         kit.bevel(b, bevel, 8)
         well = kit.prism('Well', kit.rounded_rect(1, 1, w - 2, h - 3, r, 8), 0, 3, M['cap_lit'], collection=c)
@@ -235,9 +279,14 @@ def page_button(w, h):
 
 def pill(w, h):
     def build(c):
-        b = body(c, 1, 1, w - 2, h - 2, h / 2 - 1, 2, M['glass'], 1.0)
+        if kit.DARK:
+            """A raised capsule step key: a dark rim, a lighter pill face and its highlight, lit cyan while held."""
+            body(c, 0.4, 0.4, w - 0.8, h - 1.2, h / 2 - 0.6, 1.3, M['socket'], 0.5, 'Rim')
+            b = body(c, 1.4, 1.4, w - 2.8, h - 3.0, h / 2 - 1.4, 2.8, M['pill'], 1.1, 'Body')
+        else:
+            b = body(c, 1, 1, w - 2, h - 2, h / 2 - 1, 2, M['glass'], 1.0)
         def st(on):
-            return lambda: b.data.materials.__setitem__(0, M['lit' if on else 'glass'])
+            return lambda: b.data.materials.__setitem__(0, M['lit' if on else ('pill' if kit.DARK else 'glass')])
         return [st(False), st(True), st(True), st(False)]
     return build
 
@@ -254,9 +303,16 @@ def toggle(w, h, box_x, plate=True):
     """A row's lamp: a translucent plate with a small square lamp, green while on."""
     def build(c):
         objs = [body(c, 0, 0, w, h, 2, 0.6, M['glass'], 0.4, 'Plate')] if plate else []
-        lamp = body(c, box_x, (h - 12) / 2, 16, 12, 2, 2, M['silver'], 0.8, 'Lamp')
+        if kit.DARK:
+            y = (h - 12) / 2
+            body(c, box_x, y, 16, 12, 2.2, 1.3, M['lamp_rim'], 0.6, 'Rim')
+            lamp = body(c, box_x + 1.3, y + 1.3, 13.4, 9.4, 1.4, 2.3, M['lamp_off'], 0.7, 'Lamp')
+            on_mat, off_mat = 'lamp', 'lamp_off'
+        else:
+            lamp = body(c, box_x, (h - 12) / 2, 16, 12, 2, 2, M['silver'], 0.8, 'Lamp')
+            on_mat, off_mat = 'lit', 'silver'
         def st(on):
-            return lambda: lamp.data.materials.__setitem__(0, M['lit' if on else 'silver'])
+            return lambda: lamp.data.materials.__setitem__(0, M[on_mat if on else off_mat])
         return [st(False), st(True)]
     return build
 
@@ -264,6 +320,14 @@ def toggle(w, h, box_x, plate=True):
 def blank(w, h):
     def build(c):
         b = body(c, 1, 1, w - 2, h - 3, 3, 2.5, M['silver'], 1.0)
+        if kit.DARK:
+            rim = body(c, 0.5, 0.5, w - 1, h - 2, 3.5, 1.25, M['lit'], 0, 'Rim')
+            def st(m, on=False):
+                def f():
+                    b.data.materials[0] = M[m]
+                    show([rim], on)
+                return f
+            return [st('silver'), st('silver_down', True), st('silver_hover')]
         return [lambda: b.data.materials.__setitem__(0, M['silver']), lambda: b.data.materials.__setitem__(0, M['silver_down']),
                 lambda: b.data.materials.__setitem__(0, M['silver_hover'])]
     return build
@@ -362,6 +426,33 @@ INK = (23, 48, 31)
 
 
 def lcd_mats():
+    if kit.DARK:
+        M['lcd'] = kit.plain('Lcd', srgb((94, 152, 108)), roughness=0.58)
+        M['lcd_dot'] = kit.plain('LcdDot', srgb((90, 147, 103)), roughness=0.58)
+        M['lcd_ink'] = kit.plain('LcdInk', srgb((20, 44, 29)), roughness=0.6)
+        M['bezel'] = kit.plain('Bezel', srgb((9, 12, 15)), metallic=0.3, roughness=0.45)
+        M['graphite'] = kit.satin('Graphite', srgb((20, 24, 30)), metallic=0.30, roughness=0.40, grain=0.55, coat=0.16)
+        M['plate_glass'] = kit.satin('PlateGlass', srgb((21, 25, 30)), metallic=0.16, roughness=0.44, grain=0.5,
+                                     gradient=0.05, coat=0.12)
+        M['plate_glass_light'] = kit.satin('PlateGlassLight', srgb((23, 27, 33)), metallic=0.18, roughness=0.42,
+                                           grain=0.5, gradient=0.05, coat=0.14)
+        M['plate_dark'] = kit.satin('PlateDark', srgb((15, 18, 22)), metallic=0.18, roughness=0.44, grain=0.5,
+                                    gradient=0.04, coat=0.10)
+        M['field_plate'] = kit.satin('FieldPlate', srgb((15, 18, 22)), metallic=0.22, roughness=0.42, grain=0.5,
+                                     gradient=0.04, coat=0.14)
+        M['field_plate_inv'] = kit.satin('FieldPlateInv', srgb((10, 13, 16)), metallic=0.18, roughness=0.46, grain=0.5,
+                                         gradient=0.04, coat=0.10)
+        M['panel_bar'] = kit.satin('PanelBar', srgb((18, 22, 27)), metallic=0.18, roughness=0.44, grain=0.5, coat=0.10)
+        M['inset_dark'] = kit.satin('InsetDark', srgb((8, 10, 13)), metallic=0.20, roughness=0.45, grain=0.4, gradient=0.03)
+        M['well_dark'] = kit.satin('WellDark', srgb((13, 16, 20)), metallic=0.20, roughness=0.48, grain=0.5, gradient=0.04)
+        M['slot'] = kit.satin('Slot', srgb((21, 25, 31)), metallic=0.15, roughness=0.48, grain=0.5, gradient=0.04)
+        M['screen'] = kit.plain('Screen', srgb((9, 12, 15)), metallic=0.2, roughness=0.35)
+        M['screen_green'] = kit.plain('ScreenGreen', srgb((12, 21, 17)), metallic=0.2, roughness=0.35)
+        M['screen_green_dot'] = kit.plain('ScreenGreenDot', srgb((22, 50, 36)), roughness=0.5)
+        M['edge_dark'] = kit.plain('EdgeDark', srgb((8, 11, 14)), metallic=0.2, roughness=0.5)
+        M['meter_on'] = kit.plain('MeterOn', (0, 0, 0), roughness=1, emission=srgb((139, 235, 160)), strength=1.0)
+        M['meter_off'] = kit.plain('MeterOff', (0, 0, 0), roughness=1, emission=srgb((31, 62, 45)), strength=0.6)
+        return
     M['lcd'] = kit.plain('Lcd', srgb(LCD), roughness=0.55)
     M['lcd_dot'] = kit.plain('LcdDot', srgb((116, 184, 140)), roughness=0.55)
     M['lcd_ink'] = kit.plain('LcdInk', srgb(INK), roughness=0.6)
@@ -375,13 +466,14 @@ def lcd_mats():
     M['screen'] = kit.plain('Screen', (0.006, 0.009, 0.011), metallic=0.25, roughness=0.3)
 
 
-def screen(w, h, dots=None, right=0):
+def screen(w, h, dots=None, right=0, dark=False):
     """An LCD behind its bezel: the green glass inset 3 px, and with dots (columns, rows, x, y) a faint 5 x 7
     dot cell for every character the LCD can show; `right` px at the right are the bezel's dark panel."""
     def build(c):
         lcd_mats()
         body(c, 0, 0, w, h, 4, 2.5, M['bezel'], 0.8, 'Bezel')
-        kit.prism('Glass', kit.rounded_rect(3, 3, w - 6 - right, h - 6, 1.5), 0, 2.6, M['lcd'], collection=c)
+        glass = M['screen_green' if dark and kit.DARK else 'lcd']
+        kit.prism('Glass', kit.rounded_rect(3, 3, w - 6 - right, h - 6, 1.5), 0, 2.6, glass, collection=c)
         if dots:
             import bmesh
             cols, rows, x0, y0 = dots
@@ -399,7 +491,7 @@ def screen(w, h, dots=None, right=0):
             bm.free()
             o = bpy.data.objects.new('Dots', me)
             c.objects.link(o)
-            o.data.materials.append(M['lcd_dot'])
+            o.data.materials.append(M['screen_green_dot' if dark and kit.DARK else 'lcd_dot'])
         return [None]
     return build
 
@@ -407,6 +499,15 @@ def screen(w, h, dots=None, right=0):
 def meter(w, h, segs=13):
     def build(c):
         lcd_mats()
+        if kit.DARK:
+            bars = [kit.prism('Seg%d' % i, kit.rounded_rect(0, h - 4 * (i + 1) + 1, w, 2, 0), 0, 0.3, M['meter_off'], collection=c)
+                    for i in range(segs)]
+            def st(n):
+                def f():
+                    for i, b in enumerate(bars):
+                        b.data.materials[0] = M['meter_on' if i < n else 'meter_off']
+                return f
+            return [st(n) for n in range(segs + 1)]
         bars = [kit.prism('Seg%d' % i, kit.rounded_rect(0, h - 4 * (i + 1) + 1, w, 2, 0), 0, 0.3, M['lcd_dot'], collection=c)
                 for i in range(segs)]
         def st(n):
@@ -434,7 +535,7 @@ def tag(w, h):
     return build
 
 
-def plate(w, h, mat, r=3, height=1.2, bevel=0.6, inset=False, square=False):
+def plate(w, h, mat, r=3, height=1.2, bevel=0.6, inset=False, square=False, edge=None):
     def build(c):
         lcd_mats()
         if inset:   # sunk: walls sloping 2 px down from the edge to a face
@@ -442,18 +543,24 @@ def plate(w, h, mat, r=3, height=1.2, bevel=0.6, inset=False, square=False):
             outer = kit.rounded_rect(0, 0, w, h, r, 8)
             inner = kit.rounded_rect(2, 2, w - 4, h - 4, max(r - 2, .5), 8)
             bm = bmesh.new()
-            ov = [bm.verts.new(kit.W(x, y, 2)) for x, y in outer]   # above the shadow catcher, which hides what is under it
-            iv = [bm.verts.new(kit.W(x, y, 0)) for x, y in inner]
+            ov = [bm.verts.new(kit.W(x, y, 2 if not kit.DARK else 2)) for x, y in outer]   # above the shadow catcher, which hides what is under it
+            iv = [bm.verts.new(kit.W(x, y, 0 if not kit.DARK else 0.25)) for x, y in inner]
             n = len(ov)
             for i in range(n):
-                bm.faces.new((ov[i], ov[(i + 1) % n], iv[(i + 1) % n], iv[i]))
-            bm.faces.new(iv)
+                if kit.DARK:
+                    bm.faces.new((ov[i], iv[i], iv[(i + 1) % n], ov[(i + 1) % n]))
+                else:
+                    bm.faces.new((ov[i], ov[(i + 1) % n], iv[(i + 1) % n], iv[i]))
+            bm.faces.new(iv if not kit.DARK else iv[::-1])
             me = bpy.data.meshes.new('Inset')
             bm.to_mesh(me)
             bm.free()
             o = bpy.data.objects.new('Inset', me)
             c.objects.link(o)
             o.data.materials.append(M[mat])
+        elif edge and kit.DARK:   # a dark 1 px rim under a raised face: cards and fields read as cut into the sheet
+            body(c, 0, 0, w, h, r + 0.2, height * 0.65, M[edge], bevel * 0.5, 'Edge', square=square)
+            body(c, 1, 1, w - 2, h - 2, max(r - 0.5, 0.5), height, M[mat], bevel, 'Face', square=square)
         else:
             body(c, 0, 0, w, h, r, height, M[mat], bevel, square=square)
         return [None]
@@ -520,6 +627,24 @@ PANELS = {
     'faders/wheel_slot': (100, 25, plate(100, 25, 'silver', 5, inset=True), {}),
     'faders/wheel_slot_v': (25, 100, plate(25, 100, 'silver', 5, inset=True), {}),   # the compact keyboard's, standing
 }
+if kit.DARK:
+    PANELS.update({
+        'panels/graphite_pod': (30, 59, plate(30, 59, 'graphite', 8, 2.2, 1.3, edge='edge_dark'), {'slice': [10, 14, 10, 14]}),
+        'panels/group_box': (48, 48, plate(48, 48, 'plate_glass', 6, 1.7, 1.0, edge='edge_dark'), {'slice': [8, 8, 8, 8]}),
+        'panels/group_box_light': (48, 48, plate(48, 48, 'plate_glass_light', 6, 1.7, 1.0, edge='edge_dark'), {'slice': [8, 8, 8, 8]}),
+        'panels/group_box_tab': (48, 48, plate(48, 48, 'plate_glass', 6, 1.7, 1.0, square=True, edge='edge_dark'), {'slice': [8, 8, 8, 8]}),
+        'panels/group_box_light_tab': (48, 48, plate(48, 48, 'plate_glass_light', 6, 1.7, 1.0, square=True, edge='edge_dark'), {'slice': [8, 8, 8, 8]}),
+        'panels/inset_light': (183, 110, plate(183, 110, 'inset_dark', 4, inset=True), {'slice': [4, 4, 4, 4]}),
+        'panels/label_plate': (50, 18, plate(50, 18, 'field_plate', 3, 0.9, 0.55, edge='edge_dark'), {'slice': [3, 3, 3, 3]}),
+        'panels/label_plate_inv': (50, 18, plate(50, 18, 'field_plate_inv', 3, 0.9, 0.55, edge='edge_dark'), {'slice': [3, 3, 3, 3]}),
+        'panels/plate_slate': (15, 15, plate(15, 15, 'graphite', 3, 1.2, 0.7, edge='edge_dark'), {'slice': [4, 4, 4, 4]}),
+        'panels/mesh_dark_large': (408, 473, plate(408, 473, 'well_dark', 6, 1.5, 1.0, square=True, edge='edge_dark'), {}),
+        'library/column_frame': (48, 68, plate(48, 68, 'plate_dark', 3, 0.9, 0.5, edge='edge_dark'), {'slice': [23, 3, 3, 3]}),
+        'library/toolbar_bar': (24, 38, plate(24, 38, 'panel_bar', 0, 1.5, 0.8), {'slice': [0, 6, 0, 6]}),
+        'faders/wheel_slot': (100, 25, plate(100, 25, 'plate_dark', 5, inset=True), {}),
+        'faders/wheel_slot_v': (25, 100, plate(25, 100, 'plate_dark', 5, inset=True), {}),
+    })
+    BUTTONS['buttons/op_key'] = (28, 24, cap_key(28, 24, 5, 2.4, 4.5), {})
 DISPLAYS = {
     'displays/lcd_window': (330, 66, screen(330, 66, dots=(25, 3, 9, 9)), {}),   # the grid and its marks column centred in the glass
     'displays/lcd_monitor': (286, 66, screen(286, 66, right=38), {}),
@@ -529,6 +654,8 @@ DISPLAYS = {
     'meters/lcd_level': (8, 52, meter(8, 52), {}),
     'displays/amount_tag': (40, 29, tag(40, 29), {}),
 }
+if kit.DARK:
+    DISPLAYS['displays/lcd_monitor'] = (286, 66, screen(286, 66, dots=(20, 3, 5, 7), right=38, dark=True), {})
 GLYPHS = {
     'icons/lock': (10, 12, flat_glyph(10, 12, 'lock', ['glyph_dim', 'ink'], 12), {}),
     'icons/link': (18, 18, flat_glyph(18, 18, 'link', ['ink'], 18), {}),
@@ -552,6 +679,7 @@ FAMILIES = {'buttons': BUTTONS, 'panels': PANELS, 'displays': DISPLAYS, 'glyphs'
 
 
 def run(which='buttons', only=None, scales=kit.SCALES):
+    bpy.ops.wm.read_homefile(use_empty=True)
     kit.studio(samples=64)
     global M
     M = materials()
@@ -590,7 +718,8 @@ def sheet(family, width=600):
             o.location.y -= y * kit.PX
         x, row = x + w + 16, max(row, h)
     kit.frame(0, 0, width, y + row, 1)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(kit.ROOT, 'blender', family + '.blend'))
+    if not kit.DARK:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(kit.ROOT, 'blender', family + '.blend'))
 
 
 if __name__ == '__main__':
