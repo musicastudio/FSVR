@@ -10,6 +10,7 @@ That split decides how you should answer almost any question here.
 - **[docs/Differences.md](docs/Differences.md)** the places FSVR differs from the FS1R on purpose
 - **[docs/plugin_guide.md](docs/plugin_guide.md)** the plug-in as a user sees it, and **[docs/editor.md](docs/editor.md)** how the editor is built
 - **[docs/performance.md](docs/performance.md)** what the engine costs and how a change to that cost is measured
+- **[docs/signing.md](docs/signing.md)** how CI signs the Windows builds, and the setup that turns it on
 
 ## Names in the repo
 

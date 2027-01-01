@@ -154,14 +154,26 @@ jobs:
           cmake --build build/cmake --config Release
           ctest --test-dir build/cmake -C Release --output-on-failure
 
+  # Windows signing (sign.yml, docs/signing.md), on main and v* tags once the SIGNING_ACCOUNT variable is set. Until
+  # then, and on forks and pull requests, both signing jobs are skipped and the builds go out unsigned. A skipped
+  # job skips every job after it, so installer and release name the results they need instead.
+  sign-plugins:
+    needs: plugin
+    if: ${{ vars.SIGNING_ACCOUNT != '' && !inputs.standalone && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+    permissions:
+      id-token: write   # the login to Azure
+    uses: ./.github/workflows/sign.yml
+    with:
+      artifacts: '["FSVR-plugin-windows", "FSVR-plugin-windows-x86"]'
+
   # The installers, from musicastudio/Installer (the engine) with the plug-in artifacts above as their
   # payloads, all three built on Linux: Windows and macOS cross-compile, Linux needs cgo and X11. The
   # version is FSVR's own, out of CMakeLists.txt, and a tag that disagrees with it fails here. The
   # installer's licensed font comes from the INSTALLER_FONT secret, payload/font.bin in base64, already
   # cut and scrambled by the Installer's build.sh; without it the installers draw in Go Mono.
   installer:
-    needs: plugin
-    if: ${{ !inputs.standalone }}
+    needs: [plugin, sign-plugins]
+    if: ${{ !cancelled() && !inputs.standalone && needs.plugin.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.sign-plugins.result) }}
     runs-on: ubuntu-24.04   # the plug-in's Linux leg's runner, and the Linux setup links that glibc too
     steps:
       - uses: actions/checkout@v4
@@ -206,9 +218,19 @@ jobs:
           path: installer/dist/*
           if-no-files-found: error
 
+  # The Windows installer and the console. The installer packed signed plug-ins; this signs the setup around them.
+  sign-installers:
+    needs: [engine, installer]
+    if: ${{ vars.SIGNING_ACCOUNT != '' && !inputs.standalone && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+    permissions:
+      id-token: write   # the login to Azure
+    uses: ./.github/workflows/sign.yml
+    with:
+      artifacts: '["FSVR-installers", "FSVR-console-windows"]'
+
   release:
-    needs: [engine, plugin, installer]
-    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [engine, plugin, installer, sign-installers]
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.engine.result == 'success' && needs.plugin.result == 'success' && needs.installer.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.sign-installers.result) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

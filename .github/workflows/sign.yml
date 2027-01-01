@@ -1,0 +1,82 @@
+name: sign
+
+# Signs the Windows binaries in a build's artifacts with Azure Artifact Signing and puts each artifact back under
+# its own name, so what takes it next takes the signed copy. build.yml calls it twice: for the plug-ins before the
+# installer packs them, and for the installer and the console after. The job checks out and builds nothing: it is
+# the one job that can sign, so no code but the three actions below runs beside that right. docs/signing.md has the setup.
+on:
+  workflow_call:
+    inputs:
+      artifacts:
+        description: The artifacts to sign, a JSON array of names
+        type: string
+        required: true
+
+jobs:
+  sign:
+    strategy:
+      matrix:
+        artifact: ${{ fromJSON(inputs.artifacts) }}
+    runs-on: windows-2025          # the signing action runs on Windows alone
+    environment: windows-signing   # Azure trusts this environment, which only main and v* tags may use
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: files
+      # A plug-in artifact is one zip named after it, unpacked here and zipped again below.
+      - name: Unpack
+        env:
+          ZIP: files/${{ matrix.artifact }}.zip
+        run: |
+          if (Test-Path $env:ZIP) { Expand-Archive $env:ZIP files; Remove-Item $env:ZIP }
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign
+        uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files-folder: ${{ github.workspace }}/files
+          files-folder-filter: exe,dll,vst3,clap
+          files-folder-recurse: true
+          description: FSVR
+          description-url: https://github.com/${{ github.repository }}
+      # Windows binaries are found by their first two bytes, not their extension, so a format added later under
+      # another extension fails here instead of shipping unsigned. The timestamp keeps a signature good after its
+      # certificate runs out, which Artifact Signing's do within days.
+      - name: Check signatures
+        run: |
+          $bad = 0
+          $binaries = @(Get-ChildItem files -Recurse -File | Where-Object {
+            $b = Get-Content -LiteralPath $_.FullName -AsByteStream -TotalCount 2
+            $b.Count -eq 2 -and $b[0] -eq 0x4D -and $b[1] -eq 0x5A
+          })
+          if (!$binaries) { throw 'no Windows binary to sign in this artifact' }
+          foreach ($f in $binaries) {
+            $s = Get-AuthenticodeSignature -LiteralPath $f.FullName
+            "$($s.Status)  $($f.FullName)  $($s.SignerCertificate.Subject)"
+            if ($s.Status -ne 'Valid' -or !$s.TimeStamperCertificate) { $bad++ }
+          }
+          if ($bad) { throw "$bad of $($binaries.Count) binaries have no valid, timestamped signature" }
+      - name: Pack
+        if: startsWith(matrix.artifact, 'FSVR-plugin-')
+        env:
+          ZIP: ${{ matrix.artifact }}.zip
+        run: |
+          Compress-Archive files/* $env:ZIP
+          Remove-Item files/* -Recurse
+          Move-Item $env:ZIP files
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: files/*
+          if-no-files-found: error
+          overwrite: true
