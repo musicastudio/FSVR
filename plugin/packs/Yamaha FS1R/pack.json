@@ -1,8 +1,10 @@
 {
  "schema": 2,
  "id": "fs1r",
+ "uid": "01MB9MCYS91B1WN1NR7AMDD64B",
  "title": "Yamaha FS1R",
  "description": "Hardware presets, 1998",
+ "version": "1.0.0",
  "creators": ["Yamaha"],
  "owner": "yamaha"
 }

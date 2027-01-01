@@ -15,6 +15,9 @@ that is its folder's place, as in "2 Popular", sorts it and is not shown.
 - Templates
 
 There is no index.json: nothing reads one of a built-in pack. A pack that already holds these files is not written again.
+
+A pack's uid stays for good. Once a version is published it never changes (synp's download.md), so raise the version in
+its pack.json with the next change to what is in it, covers too.
 """
 import json
 import sys

@@ -1477,8 +1477,8 @@ private:
     }
 
     // The sound packs of the built-in banks (tools/make_packs.py): the factory's presets, then the banks the library
-    // lists first, Yamaha's Bonus Tool Pack and the Templates. Yamaha's two are files in the Packs folder, else the
-    // plug-in's own when it was built with them; one in neither place is an empty bank.
+    // lists first, Yamaha's Bonus Tool Pack and the Templates. Yamaha's two are files (packFiles), else the plug-in's own
+    // when it was built with them; one in neither place is an empty bank.
     static constexpr const char* kPacks[] = {"Yamaha FS1R", "FS1R Bonus", "Templates"};
     static constexpr size_t kYamahas = 2;   // the first two
 
@@ -1487,17 +1487,32 @@ private:
         return k == 0 ? b.perfs.size() == 384 && b.voices.size() == 1408 && b.fseqs.size() == 90 : k == 1 ? b.perfs.size() == 512 : !b.empty();
     }
 
-    // FSVR_PACKS, "" when it is not set. With it only its folder counts, not what the plug-in was built with.
-    static std::string packsOverride() {
+    static std::string environment(const char* name) {   // "" when it is not set
 #if defined(_MSC_VER)
 #pragma warning(suppress : 4996)
 #endif
-        const char* env = std::getenv("FSVR_PACKS");
+        const char* env = std::getenv(name);
         return env ? env : "";
     }
-    std::filesystem::path packFile(size_t k) const {   // <Documents>/FSVR/Packs/Yamaha FS1R.synpack
-        const std::string dir = packsOverride();
-        return std::filesystem::u8path(dir.empty() ? optionsFile("Packs") : dir) / (kPacks[k] + std::string(".synpack"));
+    // FSVR_PACKS: with it only its folder counts, not the others nor what the plug-in was built with.
+    static std::string packsOverride() { return environment("FSVR_PACKS"); }
+
+    // The folder the installer downloads to, as its product/installer.xml has it. A 32-bit plug-in's ProgramFiles is
+    // another folder, and ProgramW6432 is not.
+    static std::filesystem::path installedPacks() {
+#if defined(_WIN32)
+        return std::filesystem::u8path(environment("ProgramW6432") + "/musica.studio/FSVR/Packs");
+#elif defined(__APPLE__)
+        return std::filesystem::u8path(environment("HOME") + "/Library/Application Support/musica.studio/FSVR/Packs");
+#else
+        return std::filesystem::u8path(environment("HOME") + "/.local/share/musica.studio/FSVR/Packs");
+#endif
+    }
+    // Where pack k can be; the first that is whole counts. An import goes to the first, <Documents>/FSVR/Packs.
+    std::vector<std::filesystem::path> packFiles(size_t k) const {
+        const std::string dir = packsOverride(), name = kPacks[k] + std::string(".synpack");
+        if (!dir.empty()) return {std::filesystem::u8path(dir) / name};
+        return {std::filesystem::u8path(optionsFile("Packs")) / name, installedPacks() / name};
     }
 
     // Read once for every instance, and again for a new one when a file came, went or changed.
@@ -1507,9 +1522,8 @@ private:
         static std::shared_ptr<const Packs> read;
         const bool embedded = packsOverride().empty();
         std::string stamp = embedded ? "embedded\n" : "";
-        for (size_t k = 0; k < kYamahas; ++k) {
+        for (size_t k = 0; k < kYamahas; ++k) for (const std::filesystem::path& file : packFiles(k)) {
             std::error_code ec;
-            const std::filesystem::path file = packFile(k);
             const auto size = std::filesystem::file_size(file, ec);
             if (!ec) stamp += file.u8string() + "|" + std::to_string(size) + "|" + std::to_string((long long)std::filesystem::last_write_time(file, ec).time_since_epoch().count());
             stamp += "\n";
@@ -1520,7 +1534,9 @@ private:
         for (size_t k = 0; k < all->size(); ++k) {
             BuiltinPack& p = (*all)[k];
             std::vector<uint8_t> zip;
-            if (k < kYamahas && readFile(packFile(k).u8string(), zip)) p.bank = fsvr::readPack(zip, kPacks[k], p.files);
+            if (k < kYamahas)
+                for (const std::filesystem::path& file : packFiles(k))
+                    if (!complete(k, p.bank) && readFile(file.u8string(), zip)) p.bank = fsvr::readPack(zip, kPacks[k], p.files);
             if (!complete(k, p.bank) && (embedded || k >= kYamahas)) p.bank = fsvr::readPack(factoryBytes((kPacks[k] + std::string(".synpack")).c_str()), kPacks[k], p.files);
             if (!complete(k, p.bank)) p = {}, p.bank.name = kPacks[k];
         }
@@ -1540,8 +1556,9 @@ private:
                 k = (size_t)(std::find(kPacks, kPacks + kYamahas, fsvr::packTitle(zip)) - kPacks);
             if (k == kYamahas || !complete(k, fsvr::readPack(zip, kPacks[k], rest))) { ++i; continue; }
             std::error_code ec;
-            std::filesystem::create_directories(packFile(k).parent_path(), ec);
-            says += (says.empty() ? "" : "; ") + (writeFile(packFile(k).u8string(), zip) ? std::string("Installed ") + kPacks[k] + ". Reopen FSVR to use it" : "Cannot write " + packFile(k).u8string());
+            const std::filesystem::path file = packFiles(k).front();
+            std::filesystem::create_directories(file.parent_path(), ec);
+            says += (says.empty() ? "" : "; ") + (writeFile(file.u8string(), zip) ? std::string("Installed ") + kPacks[k] + ". Reopen FSVR to use it" : "Cannot write " + file.u8string());
             files.erase(files.begin() + (std::ptrdiff_t)i);
         }
         return says;

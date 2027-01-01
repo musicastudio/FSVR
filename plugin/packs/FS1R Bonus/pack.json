@@ -1,8 +1,10 @@
 {
  "schema": 2,
  "id": "fs1r-bonus",
+ "uid": "01MB9MCYS99XZ08M1EDV1EYS9R",
  "title": "FS1R Bonus",
  "description": "Yamaha's FS1R Bonus Tool Pack, 1999-2000: Best of DX, Popular, Cyber, and the WX5 wind controller's set by Jan Beiling.",
+ "version": "1.0.0",
  "creators": ["Yamaha", "Jan Beiling"],
  "owner": "yamaha"
 }

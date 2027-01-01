@@ -225,13 +225,15 @@ static std::string bytes(const fs::path& f) {
     return std::string((std::istreambuf_iterator<char>(i)), std::istreambuf_iterator<char>());
 }
 
-static void packsIn(const std::string& folder) {   // for the instances made from now on; "" for none named
+static void setEnv(const char* name, const std::string& value) {
 #ifdef _WIN32
-    _putenv_s("FSVR_PACKS", folder.c_str());
+    _putenv_s(name, value.c_str());
 #else
-    setenv("FSVR_PACKS", folder.c_str(), 1);
+    setenv(name, value.c_str(), 1);
 #endif
 }
+
+static void packsIn(const std::string& folder) { setEnv("FSVR_PACKS", folder); }   // for the instances made from now on; "" for none named
 
 int main() {
     const fs::path tmp = fs::temp_directory_path() / ("fsvr_check_plugin_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));   // runs side by side
@@ -2440,11 +2442,50 @@ int main() {
             CHECK(bankNames(s).rfind(builtins, 0) == 0, "with the packs installed the banks are \"%s\"", bankNames(s).c_str());
         }
         packsIn("");
-        {
-            Rig s;   // and with no folder, those the plug-in was built with
-            const char* first = FSVR_EMBED_PACKS ? "Zap !" : "Init Patch";
-            CHECK(s.until([&] { return s.data("perf.name") == first; }), "with no Packs folder it starts on \"%s\", not \"%s\"", s.data("perf.name").c_str(), first);
-        }
+#ifdef _WIN32
+        const char* root = "ProgramW6432";
+        const fs::path installed = home / "musica.studio/FSVR/Packs";
+#else
+        const char* root = "HOME";
+#ifdef __APPLE__
+        const fs::path installed = home / "Library/Application Support/musica.studio/FSVR/Packs";
+#else
+        const fs::path installed = home / ".local/share/musica.studio/FSVR/Packs";
+#endif
+#endif
+        const std::string was = std::getenv(root) ? std::getenv(root) : "";
+        setEnv(root, home.u8string());   // not what this computer has installed
+        // The factory pack with another name for A001, so that it shows which file was read.
+        auto factoryAs = [&](const fs::path& folder, const std::string& name) {
+            const std::string file = bytes(presets / "Yamaha FS1R.synpack");
+            std::vector<synp::zip::Entry> entries;
+            synp::zip::read(std::vector<uint8_t>(file.begin(), file.end()), entries);
+            for (auto& e : entries)
+                if (e.name == "Preset A/Performances.syx") {
+                    std::copy_n((name + std::string(12, ' ')).begin(), 12, e.data.begin() + 9);
+                    const size_t size = 9 + (size_t)((e.data[4] << 7) | e.data[5]);   // the first message, to its checksum
+                    int sum = 0;
+                    for (size_t i = 4; i < size; ++i) sum += e.data[i];
+                    e.data[size] = (uint8_t)(-sum & 0x7F);
+                }
+            fs::create_directories(folder);
+            writeBytes(folder / "Yamaha FS1R.synpack", synp::zip::write(entries));
+        };
+        auto starts = [&](const char* name, const char* when) {
+            Rig s;
+            CHECK(s.until([&] { return s.data("perf.name") == name; }), "%s it starts on \"%s\", not \"%s\"", when, s.data("perf.name").c_str(), name);
+        };
+        const char* own = FSVR_EMBED_PACKS ? "Zap !" : "Init Patch";   // those the plug-in was built with
+        starts(own, "with no pack in either folder");
+        factoryAs(installed, "Installed");
+        starts("Installed", "with the installer's pack");
+        factoryAs(home / "Packs", "Imported");
+        starts("Imported", "with a pack in Documents too");
+        writeBytes(home / "Packs" / "Yamaha FS1R.synpack", {'P', 'K'});
+        starts("Installed", "with a damaged pack in Documents");
+        writeBytes(installed / "Yamaha FS1R.synpack", {'P', 'K'});
+        starts(own, "with both damaged");
+        setEnv(root, was);
         packsIn(FSVR_PACKS_SOURCE);
         library(tmp / "Library");
     }

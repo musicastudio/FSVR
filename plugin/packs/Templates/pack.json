@@ -1,7 +1,9 @@
 {
  "schema": 2,
  "id": "templates",
+ "uid": "01MB9GG7KC0DEMDX3JKT55D079",
  "title": "Templates",
  "description": "Starting points to build a sound from.",
+ "version": "1.0.0",
  "creators": ["James Hansen"]
 }
