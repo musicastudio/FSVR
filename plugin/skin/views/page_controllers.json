@@ -1,0 +1,7055 @@
+{
+ "size": [
+  1235,
+  566
+ ],
+ "widgets": [
+  {
+   "type": "embed",
+   "name": "perftabs",
+   "rect": [
+    0,
+    0,
+    1235,
+    38
+   ],
+   "view": "perf_tabs"
+  },
+  {
+   "type": "plate",
+   "name": "set_label",
+   "rect": [
+    20,
+    45,
+    40,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Set",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "dest_label",
+   "rect": [
+    71,
+    45,
+    176,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Destination",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "depth_label",
+   "rect": [
+    255,
+    45,
+    56,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Depth",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "parts_label",
+   "rect": [
+    326,
+    45,
+    110,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Parts",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_kn1_label",
+   "rect": [
+    483,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "KN1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_kn2_label",
+   "rect": [
+    526,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "KN2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_kn3_label",
+   "rect": [
+    569,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "KN3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_kn4_label",
+   "rect": [
+    612,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "KN4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_mc1_label",
+   "rect": [
+    665,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "MC1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_mc2_label",
+   "rect": [
+    708,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "MC2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_mc3_label",
+   "rect": [
+    751,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "MC3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_mc4_label",
+   "rect": [
+    794,
+    45,
+    43,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "MC4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_fc_label",
+   "rect": [
+    847,
+    45,
+    46,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Foot",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_bc_label",
+   "rect": [
+    893,
+    45,
+    46,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Breath",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_mw_label",
+   "rect": [
+    959,
+    45,
+    78,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Mod Wheel",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_cat_label",
+   "rect": [
+    1037,
+    45,
+    54,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Ch AT",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_pat_label",
+   "rect": [
+    1091,
+    45,
+    62,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Poly AT",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "src_pb_label",
+   "rect": [
+    1153,
+    45,
+    54,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Bend",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_1_bg",
+   "rect": [
+    14,
+    66,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_1",
+   "rect": [
+    20,
+    82,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC1",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_1_frame",
+   "rect": [
+    62,
+    71,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_1_dest",
+   "rect": [
+    70,
+    83,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.1.dest",
+   "tip": "What VC1 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_1_depth",
+   "rect": [
+    254,
+    83,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.1.depth",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_1",
+   "rect": [
+    326,
+    81,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.part1",
+   "tip": "VC1 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_2",
+   "rect": [
+    354,
+    81,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.part2",
+   "tip": "VC1 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_3",
+   "rect": [
+    382,
+    81,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.part3",
+   "tip": "VC1 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_part_4",
+   "rect": [
+    410,
+    81,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.part4",
+   "tip": "VC1 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.1.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.1.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn1",
+   "rect": [
+    492,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn1",
+   "tip": "VC1 by KN1",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn2",
+   "rect": [
+    535,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn2",
+   "tip": "VC1 by KN2",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn3",
+   "rect": [
+    578,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn3",
+   "tip": "VC1 by KN3",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_kn4",
+   "rect": [
+    621,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.kn4",
+   "tip": "VC1 by KN4",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc1",
+   "rect": [
+    674,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc1",
+   "tip": "VC1 by MC1",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc2",
+   "rect": [
+    717,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc2",
+   "tip": "VC1 by MC2",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc3",
+   "rect": [
+    760,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc3",
+   "tip": "VC1 by MC3",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mc4",
+   "rect": [
+    803,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mc4",
+   "tip": "VC1 by MC4",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_fc",
+   "rect": [
+    858,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.fc",
+   "tip": "VC1 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_bc",
+   "rect": [
+    904,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.bc",
+   "tip": "VC1 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_mw",
+   "rect": [
+    986,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.mw",
+   "tip": "VC1 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_cat",
+   "rect": [
+    1052,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.cat",
+   "tip": "VC1 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_pat",
+   "rect": [
+    1110,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.pat",
+   "tip": "VC1 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_1_pb",
+   "rect": [
+    1168,
+    83,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.1.src.pb",
+   "tip": "VC1 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.1.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_2_bg",
+   "rect": [
+    14,
+    125,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_2",
+   "rect": [
+    20,
+    141,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC2",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_2_frame",
+   "rect": [
+    62,
+    130,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_2_dest",
+   "rect": [
+    70,
+    142,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.2.dest",
+   "tip": "What VC2 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_2_depth",
+   "rect": [
+    254,
+    142,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.2.depth",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_1",
+   "rect": [
+    326,
+    140,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.part1",
+   "tip": "VC2 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_2",
+   "rect": [
+    354,
+    140,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.part2",
+   "tip": "VC2 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_3",
+   "rect": [
+    382,
+    140,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.part3",
+   "tip": "VC2 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_part_4",
+   "rect": [
+    410,
+    140,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.part4",
+   "tip": "VC2 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.2.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.2.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn1",
+   "rect": [
+    492,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn1",
+   "tip": "VC2 by KN1",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn2",
+   "rect": [
+    535,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn2",
+   "tip": "VC2 by KN2",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn3",
+   "rect": [
+    578,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn3",
+   "tip": "VC2 by KN3",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_kn4",
+   "rect": [
+    621,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.kn4",
+   "tip": "VC2 by KN4",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc1",
+   "rect": [
+    674,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc1",
+   "tip": "VC2 by MC1",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc2",
+   "rect": [
+    717,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc2",
+   "tip": "VC2 by MC2",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc3",
+   "rect": [
+    760,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc3",
+   "tip": "VC2 by MC3",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mc4",
+   "rect": [
+    803,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mc4",
+   "tip": "VC2 by MC4",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_fc",
+   "rect": [
+    858,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.fc",
+   "tip": "VC2 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_bc",
+   "rect": [
+    904,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.bc",
+   "tip": "VC2 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_mw",
+   "rect": [
+    986,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.mw",
+   "tip": "VC2 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_cat",
+   "rect": [
+    1052,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.cat",
+   "tip": "VC2 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_pat",
+   "rect": [
+    1110,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.pat",
+   "tip": "VC2 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_2_pb",
+   "rect": [
+    1168,
+    142,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.2.src.pb",
+   "tip": "VC2 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.2.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_3_bg",
+   "rect": [
+    14,
+    183,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_3",
+   "rect": [
+    20,
+    199,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC3",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_3_frame",
+   "rect": [
+    62,
+    188,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_3_dest",
+   "rect": [
+    70,
+    200,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.3.dest",
+   "tip": "What VC3 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_3_depth",
+   "rect": [
+    254,
+    200,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.3.depth",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_1",
+   "rect": [
+    326,
+    198,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.part1",
+   "tip": "VC3 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_2",
+   "rect": [
+    354,
+    198,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.part2",
+   "tip": "VC3 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_3",
+   "rect": [
+    382,
+    198,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.part3",
+   "tip": "VC3 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_part_4",
+   "rect": [
+    410,
+    198,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.part4",
+   "tip": "VC3 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.3.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.3.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn1",
+   "rect": [
+    492,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn1",
+   "tip": "VC3 by KN1",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn2",
+   "rect": [
+    535,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn2",
+   "tip": "VC3 by KN2",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn3",
+   "rect": [
+    578,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn3",
+   "tip": "VC3 by KN3",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_kn4",
+   "rect": [
+    621,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.kn4",
+   "tip": "VC3 by KN4",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc1",
+   "rect": [
+    674,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc1",
+   "tip": "VC3 by MC1",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc2",
+   "rect": [
+    717,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc2",
+   "tip": "VC3 by MC2",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc3",
+   "rect": [
+    760,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc3",
+   "tip": "VC3 by MC3",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mc4",
+   "rect": [
+    803,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mc4",
+   "tip": "VC3 by MC4",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_fc",
+   "rect": [
+    858,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.fc",
+   "tip": "VC3 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_bc",
+   "rect": [
+    904,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.bc",
+   "tip": "VC3 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_mw",
+   "rect": [
+    986,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.mw",
+   "tip": "VC3 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_cat",
+   "rect": [
+    1052,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.cat",
+   "tip": "VC3 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_pat",
+   "rect": [
+    1110,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.pat",
+   "tip": "VC3 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_3_pb",
+   "rect": [
+    1168,
+    200,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.3.src.pb",
+   "tip": "VC3 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.3.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_4_bg",
+   "rect": [
+    14,
+    242,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_4",
+   "rect": [
+    20,
+    258,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC4",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_4_frame",
+   "rect": [
+    62,
+    247,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_4_dest",
+   "rect": [
+    70,
+    259,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.4.dest",
+   "tip": "What VC4 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_4_depth",
+   "rect": [
+    254,
+    259,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.4.depth",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_1",
+   "rect": [
+    326,
+    257,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.part1",
+   "tip": "VC4 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_2",
+   "rect": [
+    354,
+    257,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.part2",
+   "tip": "VC4 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_3",
+   "rect": [
+    382,
+    257,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.part3",
+   "tip": "VC4 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_part_4",
+   "rect": [
+    410,
+    257,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.part4",
+   "tip": "VC4 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.4.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.4.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn1",
+   "rect": [
+    492,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn1",
+   "tip": "VC4 by KN1",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn2",
+   "rect": [
+    535,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn2",
+   "tip": "VC4 by KN2",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn3",
+   "rect": [
+    578,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn3",
+   "tip": "VC4 by KN3",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_kn4",
+   "rect": [
+    621,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.kn4",
+   "tip": "VC4 by KN4",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc1",
+   "rect": [
+    674,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc1",
+   "tip": "VC4 by MC1",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc2",
+   "rect": [
+    717,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc2",
+   "tip": "VC4 by MC2",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc3",
+   "rect": [
+    760,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc3",
+   "tip": "VC4 by MC3",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mc4",
+   "rect": [
+    803,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mc4",
+   "tip": "VC4 by MC4",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_fc",
+   "rect": [
+    858,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.fc",
+   "tip": "VC4 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_bc",
+   "rect": [
+    904,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.bc",
+   "tip": "VC4 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_mw",
+   "rect": [
+    986,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.mw",
+   "tip": "VC4 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_cat",
+   "rect": [
+    1052,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.cat",
+   "tip": "VC4 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_pat",
+   "rect": [
+    1110,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.pat",
+   "tip": "VC4 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_4_pb",
+   "rect": [
+    1168,
+    259,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.4.src.pb",
+   "tip": "VC4 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.4.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_5_bg",
+   "rect": [
+    14,
+    300,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_5",
+   "rect": [
+    20,
+    316,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC5",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_5_frame",
+   "rect": [
+    62,
+    305,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_5_dest",
+   "rect": [
+    70,
+    317,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.5.dest",
+   "tip": "What VC5 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_5_depth",
+   "rect": [
+    254,
+    317,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.5.depth",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_1",
+   "rect": [
+    326,
+    315,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.part1",
+   "tip": "VC5 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_2",
+   "rect": [
+    354,
+    315,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.part2",
+   "tip": "VC5 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_3",
+   "rect": [
+    382,
+    315,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.part3",
+   "tip": "VC5 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_part_4",
+   "rect": [
+    410,
+    315,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.part4",
+   "tip": "VC5 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.5.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.5.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn1",
+   "rect": [
+    492,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn1",
+   "tip": "VC5 by KN1",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn2",
+   "rect": [
+    535,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn2",
+   "tip": "VC5 by KN2",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn3",
+   "rect": [
+    578,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn3",
+   "tip": "VC5 by KN3",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_kn4",
+   "rect": [
+    621,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.kn4",
+   "tip": "VC5 by KN4",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc1",
+   "rect": [
+    674,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc1",
+   "tip": "VC5 by MC1",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc2",
+   "rect": [
+    717,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc2",
+   "tip": "VC5 by MC2",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc3",
+   "rect": [
+    760,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc3",
+   "tip": "VC5 by MC3",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mc4",
+   "rect": [
+    803,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mc4",
+   "tip": "VC5 by MC4",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_fc",
+   "rect": [
+    858,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.fc",
+   "tip": "VC5 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_bc",
+   "rect": [
+    904,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.bc",
+   "tip": "VC5 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_mw",
+   "rect": [
+    986,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.mw",
+   "tip": "VC5 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_cat",
+   "rect": [
+    1052,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.cat",
+   "tip": "VC5 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_pat",
+   "rect": [
+    1110,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.pat",
+   "tip": "VC5 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_5_pb",
+   "rect": [
+    1168,
+    317,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.5.src.pb",
+   "tip": "VC5 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.5.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_6_bg",
+   "rect": [
+    14,
+    359,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_6",
+   "rect": [
+    20,
+    375,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC6",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_6_frame",
+   "rect": [
+    62,
+    364,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_6_dest",
+   "rect": [
+    70,
+    376,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.6.dest",
+   "tip": "What VC6 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_6_depth",
+   "rect": [
+    254,
+    376,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.6.depth",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_1",
+   "rect": [
+    326,
+    374,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.part1",
+   "tip": "VC6 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_2",
+   "rect": [
+    354,
+    374,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.part2",
+   "tip": "VC6 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_3",
+   "rect": [
+    382,
+    374,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.part3",
+   "tip": "VC6 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_part_4",
+   "rect": [
+    410,
+    374,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.part4",
+   "tip": "VC6 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.6.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.6.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn1",
+   "rect": [
+    492,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn1",
+   "tip": "VC6 by KN1",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn2",
+   "rect": [
+    535,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn2",
+   "tip": "VC6 by KN2",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn3",
+   "rect": [
+    578,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn3",
+   "tip": "VC6 by KN3",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_kn4",
+   "rect": [
+    621,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.kn4",
+   "tip": "VC6 by KN4",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc1",
+   "rect": [
+    674,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc1",
+   "tip": "VC6 by MC1",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc2",
+   "rect": [
+    717,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc2",
+   "tip": "VC6 by MC2",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc3",
+   "rect": [
+    760,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc3",
+   "tip": "VC6 by MC3",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mc4",
+   "rect": [
+    803,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mc4",
+   "tip": "VC6 by MC4",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_fc",
+   "rect": [
+    858,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.fc",
+   "tip": "VC6 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_bc",
+   "rect": [
+    904,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.bc",
+   "tip": "VC6 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_mw",
+   "rect": [
+    986,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.mw",
+   "tip": "VC6 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_cat",
+   "rect": [
+    1052,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.cat",
+   "tip": "VC6 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_pat",
+   "rect": [
+    1110,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.pat",
+   "tip": "VC6 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_6_pb",
+   "rect": [
+    1168,
+    376,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.6.src.pb",
+   "tip": "VC6 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.6.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_7_bg",
+   "rect": [
+    14,
+    418,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_7",
+   "rect": [
+    20,
+    434,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC7",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_7_frame",
+   "rect": [
+    62,
+    423,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_7_dest",
+   "rect": [
+    70,
+    435,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.7.dest",
+   "tip": "What VC7 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_7_depth",
+   "rect": [
+    254,
+    435,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.7.depth",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_1",
+   "rect": [
+    326,
+    433,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.part1",
+   "tip": "VC7 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_2",
+   "rect": [
+    354,
+    433,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.part2",
+   "tip": "VC7 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_3",
+   "rect": [
+    382,
+    433,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.part3",
+   "tip": "VC7 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_part_4",
+   "rect": [
+    410,
+    433,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.part4",
+   "tip": "VC7 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.7.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.7.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn1",
+   "rect": [
+    492,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn1",
+   "tip": "VC7 by KN1",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn2",
+   "rect": [
+    535,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn2",
+   "tip": "VC7 by KN2",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn3",
+   "rect": [
+    578,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn3",
+   "tip": "VC7 by KN3",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_kn4",
+   "rect": [
+    621,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.kn4",
+   "tip": "VC7 by KN4",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc1",
+   "rect": [
+    674,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc1",
+   "tip": "VC7 by MC1",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc2",
+   "rect": [
+    717,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc2",
+   "tip": "VC7 by MC2",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc3",
+   "rect": [
+    760,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc3",
+   "tip": "VC7 by MC3",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mc4",
+   "rect": [
+    803,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mc4",
+   "tip": "VC7 by MC4",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_fc",
+   "rect": [
+    858,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.fc",
+   "tip": "VC7 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_bc",
+   "rect": [
+    904,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.bc",
+   "tip": "VC7 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_mw",
+   "rect": [
+    986,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.mw",
+   "tip": "VC7 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_cat",
+   "rect": [
+    1052,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.cat",
+   "tip": "VC7 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_pat",
+   "rect": [
+    1110,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.pat",
+   "tip": "VC7 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_7_pb",
+   "rect": [
+    1168,
+    435,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.7.src.pb",
+   "tip": "VC7 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.7.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "row_8_bg",
+   "rect": [
+    14,
+    477,
+    1207,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "vc_8",
+   "rect": [
+    20,
+    493,
+    40,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "VC8",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_8_frame",
+   "rect": [
+    62,
+    482,
+    1153,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "vc_8_dest",
+   "rect": [
+    70,
+    494,
+    176,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "Off",
+     "value": 0
+    },
+    {
+     "label": "Ins Param 1",
+     "value": 1
+    },
+    {
+     "label": "Ins Param 2",
+     "value": 2
+    },
+    {
+     "label": "Ins Param 3",
+     "value": 3
+    },
+    {
+     "label": "Ins Param 4",
+     "value": 4
+    },
+    {
+     "label": "Ins Param 5",
+     "value": 5
+    },
+    {
+     "label": "Ins Param 6",
+     "value": 6
+    },
+    {
+     "label": "Ins Param 7",
+     "value": 7
+    },
+    {
+     "label": "Ins Param 8",
+     "value": 8
+    },
+    {
+     "label": "Ins Param 9",
+     "value": 9
+    },
+    {
+     "label": "Ins Param 10",
+     "value": 10
+    },
+    {
+     "label": "Ins Param 11",
+     "value": 11
+    },
+    {
+     "label": "Ins Param 12",
+     "value": 12
+    },
+    {
+     "label": "Ins Param 13",
+     "value": 13
+    },
+    {
+     "label": "Ins Param 14",
+     "value": 14
+    },
+    {
+     "label": "Ins > Rev",
+     "value": 15
+    },
+    {
+     "label": "Ins > Var",
+     "value": 16,
+     "columnBreak": true
+    },
+    {
+     "label": "Volume",
+     "value": 17
+    },
+    {
+     "label": "Pan",
+     "value": 18
+    },
+    {
+     "label": "Rev Send",
+     "value": 19
+    },
+    {
+     "label": "Var Send",
+     "value": 20
+    },
+    {
+     "label": "Cutoff",
+     "value": 21
+    },
+    {
+     "label": "Resonance",
+     "value": 22
+    },
+    {
+     "label": "Filter EG Depth",
+     "value": 23
+    },
+    {
+     "label": "Attack",
+     "value": 24
+    },
+    {
+     "label": "Decay",
+     "value": 25
+    },
+    {
+     "label": "Release",
+     "value": 26
+    },
+    {
+     "label": "PEG Init Level",
+     "value": 27
+    },
+    {
+     "label": "PEG Attack",
+     "value": 28
+    },
+    {
+     "label": "PEG Release Level",
+     "value": 29
+    },
+    {
+     "label": "PEG Release Time",
+     "value": 30
+    },
+    {
+     "label": "V/N Balance",
+     "value": 31
+    },
+    {
+     "label": "Formant",
+     "value": 32,
+     "columnBreak": true
+    },
+    {
+     "label": "FM",
+     "value": 33
+    },
+    {
+     "label": "Pitch Bias",
+     "value": 34
+    },
+    {
+     "label": "Amp EG Bias",
+     "value": 35
+    },
+    {
+     "label": "Freq Bias",
+     "value": 36
+    },
+    {
+     "label": "Voiced BW",
+     "value": 37
+    },
+    {
+     "label": "Unvoiced BW",
+     "value": 38
+    },
+    {
+     "label": "LFO1 Pitch Mod",
+     "value": 39
+    },
+    {
+     "label": "LFO1 Amp Mod",
+     "value": 40
+    },
+    {
+     "label": "LFO1 Freq Mod",
+     "value": 41
+    },
+    {
+     "label": "LFO1 Filter Mod",
+     "value": 42
+    },
+    {
+     "label": "LFO1 Speed",
+     "value": 43
+    },
+    {
+     "label": "LFO2 Filter Mod",
+     "value": 44
+    },
+    {
+     "label": "LFO2 Speed",
+     "value": 45
+    },
+    {
+     "label": "Fseq Speed",
+     "value": 46
+    },
+    {
+     "label": "Fseq Scratch",
+     "value": 47
+    }
+   ],
+   "captionFromItem": true,
+   "param": "ctrl.8.dest",
+   "tip": "What VC8 controls"
+  },
+  {
+   "type": "number",
+   "name": "vc_8_depth",
+   "rect": [
+    254,
+    494,
+    56,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "ctrl.8.depth",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_1",
+   "rect": [
+    326,
+    492,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "1",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.part1",
+   "tip": "VC8 controls part 1",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_2",
+   "rect": [
+    354,
+    492,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "2",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.part2",
+   "tip": "VC8 controls part 2",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_3",
+   "rect": [
+    382,
+    492,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "3",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.part3",
+   "tip": "VC8 controls part 3",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_part_4",
+   "rect": [
+    410,
+    492,
+    26,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "4",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "toggle": true,
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.part4",
+   "tip": "VC8 controls part 4",
+   "enableIf": {
+    "all": [
+     {
+      "param": "ctrl.8.dest",
+      "atLeast": 17
+     },
+     {
+      "param": "ctrl.8.dest",
+      "atMost": 45
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn1",
+   "rect": [
+    492,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn1",
+   "tip": "VC8 by KN1",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn2",
+   "rect": [
+    535,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn2",
+   "tip": "VC8 by KN2",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn3",
+   "rect": [
+    578,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn3",
+   "tip": "VC8 by KN3",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_kn4",
+   "rect": [
+    621,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.kn4",
+   "tip": "VC8 by KN4",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc1",
+   "rect": [
+    674,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc1",
+   "tip": "VC8 by MC1",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc2",
+   "rect": [
+    717,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc2",
+   "tip": "VC8 by MC2",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc3",
+   "rect": [
+    760,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc3",
+   "tip": "VC8 by MC3",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mc4",
+   "rect": [
+    803,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mc4",
+   "tip": "VC8 by MC4",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_fc",
+   "rect": [
+    858,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.fc",
+   "tip": "VC8 by the foot controller (FC)",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_bc",
+   "rect": [
+    904,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.bc",
+   "tip": "VC8 by the breath controller (BC)",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_mw",
+   "rect": [
+    986,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.mw",
+   "tip": "VC8 by the modulation wheel (MW)",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_cat",
+   "rect": [
+    1052,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.cat",
+   "tip": "VC8 by channel aftertouch (CAT)",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_pat",
+   "rect": [
+    1110,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.pat",
+   "tip": "VC8 by polyphonic aftertouch (PAT)",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  },
+  {
+   "type": "button",
+   "name": "vc_8_pb",
+   "rect": [
+    1168,
+    494,
+    24,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "toggle": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "ctrl.8.src.pb",
+   "tip": "VC8 by pitch bend (PB)",
+   "enableIf": {
+    "param": "ctrl.8.dest",
+    "notEquals": 0
+   }
+  }
+ ]
+}

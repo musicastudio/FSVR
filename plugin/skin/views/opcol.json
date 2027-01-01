@@ -2289,7 +2289,7 @@
     "goto": "page_mod_matrix",
     "stack": "pages"
    },
-   "tip": "LFOs, Formant and FM control, and controller sets"
+   "tip": "LFOs, Formant and FM control"
   },
   {
    "type": "plate",
@@ -2433,7 +2433,7 @@
     "goto": "page_pitch",
     "stack": "pages"
    },
-   "tip": "Tuning, portamento and the pitch EG"
+   "tip": "Note shift and the pitch EG"
   },
   {
    "type": "plate",
