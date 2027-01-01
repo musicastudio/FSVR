@@ -387,6 +387,10 @@ With `skin.json` `"scales": [0.5, 0.75, 1, 1.5, 2]` the skin is drawn at each sc
 
 Without `"scales"` the runtime draws at scale 1 into a buffer and presents it at an integer scale 1..4 with nearest-neighbour pixel replication, so the artwork stays sharp. A `scale` action offers the scales either way. In the standalone the scale chosen is drawn at the one nearest to it times the display's own factor (`Editor::setDisplayScale`, from the app's `set_scale`: DPI over 96 on Windows), so 1x looks the same size on a 100% and a 200% display; the scale saved and shown stays the one chosen.
 
+## Themes
+
+A product may embed named themes over its base skin: `skin.json` `"themes": { "param": "gui.theme", "names": ["light", "dark"] }` maps the param's values to `loadSkin(theme)` names. A theme's files are overlaid on the base skin by path; its `skin.json` is merged partially into the base one, recursively for objects, replacing arrays and scalars, and a `null` removes an inherited member. The embedded themes are declared by the product (FSVR's `plugin/plugin.cpp`); a folder chosen by `HOLLOW_SKIN_DIR` is used as-is and live reloads.
+
 ## Live editing
 
 When the environment variable `HOLLOW_SKIN_DIR` points at a skin folder, the runtime loads the skin from there instead of the copy embedded in the plug-in, and reloads it about once a second when any file's modification time changes. Point it at the skin folder (`hollow.py run` points FSVR's standalone at `../FSVR/plugin/skin`), open the standalone, and edits saved from the web editor appear in the running plug-in.

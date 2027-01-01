@@ -37908,5 +37908,18 @@
   "default": 0,
   "steps": 2097152,
   "host": false
+ },
+ {
+  "id": "gui.theme",
+  "name": "Theme",
+  "min": 0,
+  "max": 1,
+  "steps": 1,
+  "labels": [
+   "Light",
+   "Dark"
+  ],
+  "default": 0,
+  "host": false
  }
 ]

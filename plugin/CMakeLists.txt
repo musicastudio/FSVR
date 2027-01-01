@@ -44,6 +44,11 @@ hollow_add_plugin(fsvr
   WINDOWS_ICON "${PROJECT_SOURCE_DIR}/icon.ico"
   MACOS_ICON "${PROJECT_SOURCE_DIR}/icon.icns"
   BIN "${FSVR_BIN}")
+
+# The dark theme's files travel as an overlay on the default light skin; skin.json "themes" and Options >
+# Display > Theme pick between them, and the choice is kept in Settings.json.
+hollow_embed_skin_named("${CMAKE_CURRENT_SOURCE_DIR}/skin_dark" "${CMAKE_CURRENT_BINARY_DIR}/fsvr_skin_dark.cpp" kDarkSkinFiles kDarkSkinFileCount)
+target_sources(fsvr_lib PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/fsvr_skin_dark.cpp")
 target_sources(fsvr_lib PRIVATE preset_features.cpp sounds.cpp)
 
 target_sources(fsvr_lib PRIVATE bank_info.cpp)

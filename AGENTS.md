@@ -30,7 +30,7 @@ The path tells you what a difference from a real FS1R means.
 | `src/kernel/` | **Ours**: the scalar code of `filters/` (and in time `tonegen/`) a few lanes at a time, compiled once per instruction set | nothing; a hash that moves means a lane is not the scalar code, and `dsp_check` says so |
 | `src/engine/tuning.h` | our cost knobs | nothing, and changing one must not alter the output |
 | `plugin/` | the plug-in: processor, bank manager, Import Audio | it never models synthesis, see below |
-| `plugin/skin/` | the editor, edited in place with Hollow's web editor | nothing; the hardware has no opinion (`docs/editor.md`) |
+| `plugin/skin/`, `plugin/skin_dark/` | the editor (base light skin and dark overlay), edited in place with Hollow's web editor | nothing; the hardware has no opinion (`docs/editor.md`) |
 | `hollow/` | the plug-in framework, Hollow's `framework/` | nothing. Keep it in step with Hollow's copy |
 | `synp/` | the patch file format, synp: a git submodule of its own repository; the build adds its format, `synp/cpp` | nothing. Never edited here: change synp, then move the submodule to that commit |
 | `tests/` | the checks `build.bat test`, `build.bat plugin` and CI run | |
@@ -49,7 +49,7 @@ The path tells you what a difference from a real FS1R means.
 
 **The plugin never models synthesis.** It moves parameter values in and out of the engine as sysex, exactly as a hardware editor would, and learns state back from the engine's own bulk dumps. If you find yourself computing audio in `plugin/`, you are in the wrong layer. The morph square blends voice bytes into a voice bulk and Import Audio writes Fseq bytes on the scales `fsvr::Device` gives it; neither renders anything.
 
-**Generated files are generated.** Do not hand-edit the banks in `plugin/generated/`, nor `src/fs1r/tables.h` or `rom_tables.*`. Change the generator or its source and re-run it; `plugin/generated/README.md` names each generator. `plugin/skin/` is not generated: it is the source, edited in place with the web editor of the Hollow project beside this repository (`python hollow.py editor` there opens it by default). Its params and `data/fs1r_sysex.json` were made from `plugin/generated/parameterDescriptions_fs1r.json` once, so a change to a parameter reaches the skin only by editing it there.
+**Generated files are generated.** Do not hand-edit the banks in `plugin/generated/`, nor `src/fs1r/tables.h` or `rom_tables.*`. Change the generator or its source and re-run it; `plugin/generated/README.md` names each generator. `plugin/skin/` is not generated: it is the source, edited in place with the web editor of the Hollow project beside this repository (`python hollow.py editor` there opens it by default). Its params and `data/fs1r_sysex.json` were made from `plugin/generated/parameterDescriptions_fs1r.json` once, so a change to a parameter reaches the skin only by editing it there. `plugin/skin_dark/` is the dark theme's overlay: only images that differ and a partial `skin.json` (null removes an inherited key), loaded by Hollow over `plugin/skin`.
 
 **Scale is not fidelity.** `src/engine/tuning.h` holds knobs that trade CPU for nothing else. If changing one moves a measurement, the value is wrong, not the hardware's.
 

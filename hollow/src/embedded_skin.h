@@ -11,4 +11,12 @@ struct EmbeddedFile {
 };
 extern const EmbeddedFile kSkinFiles[];
 extern const size_t kSkinFileCount;
+// A named theme's files, overlaid on kSkinFiles by path. The first theme is the product's default.
+struct EmbeddedSkinTheme {
+    const char* name;
+    const EmbeddedFile* files;
+    size_t count;
+};
+extern const EmbeddedSkinTheme kSkinThemes[];
+extern const size_t kSkinThemeCount;
 } // namespace hollow

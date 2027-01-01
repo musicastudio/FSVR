@@ -23,6 +23,9 @@ DRUM_PX = 48       # drum radius; must match the Drum mesh in wheel.blend
 def run(scales=kit.SCALES, which=('h', 'v')):
     sc = bpy.context.scene
     D = bpy.data
+    if kit.DARK:
+        bsdf = next(n for n in D.materials["DrumMat"].node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        bsdf.inputs['Base Color'].default_value = (0.026, 0.032, 0.039, 1)
     drum = D.objects["Drum"]
     turn = D.objects.get("Turn")
     if turn is None:   # everything but the camera and the lamps turns a quarter clockwise: the wheel's up is right

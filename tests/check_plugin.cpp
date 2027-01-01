@@ -1910,6 +1910,17 @@ int main() {
                   "Load Last Patch off, the standalone reopened on \"%s\", not the Init Patch", s.data("perf.name").c_str());
             CHECK(s.is("master.volume", 100), "Master Volume came back as %g in the reopened standalone, not 100", s.get("master.volume"));
         }
+        // Theme (Options > Display) is a per-user option in Settings.json, Light by default.
+        {
+            Rig s;
+            CHECK(s.is("gui.theme", 0), "Theme did not default to Light");
+        }
+        {
+            const std::string theme = "{\"theme\": 1}\n";
+            writeBytes(tmp / "Settings.json", std::vector<uint8_t>(theme.begin(), theme.end()));
+            Rig s;
+            CHECK(s.is("gui.theme", 1), "Settings.json's Theme did not reach the instance");
+        }
         std::string settings = "{\"loadLast\": 1}\n";
         writeBytes(tmp / "Settings.json", std::vector<uint8_t>(settings.begin(), settings.end()));
         {

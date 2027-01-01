@@ -377,6 +377,7 @@ struct TipStyle {                // skin.json "tooltip"; off = native tooltips
 class Skin {
 public:
     std::string name, root, dir;  // dir: folder it came from (live reload), empty when embedded
+    std::string themeName;        // the embedded theme this load came from ("" for a folder or none)
     // skin.json "density": pixels per unit of the runtime's own geometry (the custom kinds' drawings,
     // menu and tooltip chrome, defaults of pixel fields, drag rates). 1.5 for a skin drawn at 1.5x.
     double density = 1;
@@ -412,6 +413,8 @@ public:
     std::string closeModal;                        // skin.json "close": the standalone's close asks this modal
     Cond closeIf;                                  // first, while this holds
     std::string settingsView;                      // skin.json "standalone": its audio and MIDI settings as a modal
+    std::string themeParam;                        // skin.json "themes": the internal param its value picks the theme
+    std::vector<std::string> themeNames;           // and the embedded theme each value names
     int icon = -1;                                 // and the app window's icon, where the platform sets one (Linux)
     std::vector<Binding> keys;                     // skin.json "keys": keyboard shortcuts, in the order given
     // skin.json "drop": a file dropped on the window goes to the text data key of the first rule naming its
@@ -588,6 +591,7 @@ public:
     Gui(const Skin* skin, State& state, Editor::Host* host, const std::string& root = "");
     ~Gui();
     void setSkin(const Skin* skin);              // live reload: rebuild, keeping the GUI state
+    void syncTheme();                            // switch to the theme the themes param now names
     int width() const { return w_; }             // canvas size (root view, at the skin's scale)
     int height() const { return h_; }
     int scale() const { return scale_; }         // pixel repeats from canvas to window (1 for a skin with "scales")
@@ -731,6 +735,8 @@ private:
     State& state_;
     Editor::Host* host_;
     std::shared_ptr<Skin> owned_;
+    int themeShown_ = -1;                        // the themes param value last seen; -1 until first synced
+    bool themeBusy_ = false;
     std::string rootName_, savedUi_, tip_;
     Node root_;
     Vars vars_;

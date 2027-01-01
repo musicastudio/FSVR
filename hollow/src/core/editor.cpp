@@ -829,6 +829,7 @@ void Gui::invalidate(Rect r) {
 }
 
 const std::vector<uint32_t>& Gui::pixels() {
+    syncTheme();
     if (!dirty_.empty()) {
         Canvas c{canvas_.data(), w_, h_, dirty_};
         dirty_ = {};
@@ -4276,6 +4277,7 @@ void Gui::frame() {
 }
 
 void Gui::tick() {
+    syncTheme();
     ++ticks_;
     auto now = Clock::now();
     if (live(press_) && wid(press_).kind == Kind::Button && wid(press_).press == PressRepeat) {
@@ -4690,6 +4692,31 @@ void Gui::setSkin(const Skin* skin) {
     skin_ = zoomed_ ? zoomed_.get() : base_;
     applyUi(ui);
     if (w != w_ || h != h_) resizeWindow();
+    invalidateAll();
+}
+
+// The Options page's Theme (skin.json "themes"): the internal param names one of the embedded themes.
+// Switching keeps the open page, vars, scroll and scale through uiJson/applyUi.
+void Gui::syncTheme() {
+    if (themeBusy_ || isPopup_ || !base_) return;
+    if (!base_->dir.empty() || (owned_ && !owned_->dir.empty())) return;   // live from a folder: that folder is the theme
+    const Skin* s = base_;
+    if (s->themeParam.empty() || s->themeNames.empty()) return;
+    const int p = state_.indexOf(s->themeParam);
+    if (p < 0) return;
+    const int v = (int)std::lround(state_.get((size_t)p));
+    if (themeShown_ >= 0 && v == themeShown_) return;
+    if (v < 0 || v >= (int)s->themeNames.size()) { themeShown_ = v; return; }
+    const std::string& want = s->themeNames[(size_t)v];
+    if (s->themeName == want) { themeShown_ = v; return; }
+    themeShown_ = v;
+    themeBusy_ = true;
+    auto next = loadSkin(want);
+    if (next && next.get() != base_) {
+        setSkin(next.get());
+        owned_ = next;
+    }
+    themeBusy_ = false;
 }
 
 // ---- Editor and offscreen rendering --------------------------------------------------------------
@@ -4700,6 +4727,7 @@ struct Editor::Impl {
     Impl(std::shared_ptr<Skin> skin, State& state, Host& host) : gui(skin.get(), state, &host) {
         gui.watch(std::move(skin));
         gui.applyUi(state.ui());
+        gui.syncTheme();
     }
 };
 
@@ -4782,8 +4810,14 @@ bool renderView(const Skin& skin, const std::string& view, std::vector<uint8_t>&
     if (!skin.view(view)) return false;
     State state(skin.params);
     if (!stateBlob.empty()) state.load(stateBlob);
+    else if (!skin.themeParam.empty() && !skin.themeName.empty()) {
+        auto it = std::find(skin.themeNames.begin(), skin.themeNames.end(), skin.themeName);
+        int p = state.indexOf(skin.themeParam);
+        if (it != skin.themeNames.end() && p >= 0) state.set((size_t)p, (double)(it - skin.themeNames.begin()));
+    }
     Gui gui(&skin, state, nullptr, view);
     if (!stateBlob.empty()) gui.applyUi(state.ui());   // its vars and pages too
+    gui.syncTheme();
     if (scale > 0 && !skin.scales.empty()) gui.setScale(scale);
     const std::vector<uint32_t>& px = gui.pixels();
     width = gui.width();

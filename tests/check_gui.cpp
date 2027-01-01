@@ -171,18 +171,33 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
         else clickAt(x, y);
         return true;
     }
-    bool tabLit(const std::string& tab) {   // a page tab sunk into the well (its grey floor), not raised (the bright aqua)
+    bool lightTheme() const { return gui.skin().themeName == "light" || gui.skin().themeName.empty(); }
+    uint32_t selectFill() const { return lightTheme() ? 0x82ca9c : 0x23565c; }
+    uint32_t rowFill() const { return lightTheme() ? 0x434f50 : 0x242a30; }
+    uint32_t gapFill() const { return lightTheme() ? 0x3a4546 : 0x1a1f24; }
+    uint32_t litColour() const { return lightTheme() ? 0x2fb487 : 0x56c4d6; }
+    bool tabLit(const std::string& tab) {   // the chosen page tab: rimmed in cyan in the dark theme, sunk into the grey floor in the light
         Rect r;
         if (!gui.widgetRect(tab, r)) return false;
-        const uint32_t p = gui.pixels()[(size_t)(r.y + r.h / 3) * gui.width() + r.x + 12];
-        return (77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8 < 180;
+        const auto& px = gui.pixels();
+        if (lightTheme()) {
+            const uint32_t p = px[(size_t)(r.y + r.h / 3) * gui.width() + r.x + 12];
+            return (77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8 < 180;
+        }
+        for (int y = r.y + 1; y < r.y + 7; ++y)
+            for (int x = r.x + 16; x < r.x + r.w - 16; ++x) {
+                const uint32_t p = px[(size_t)y * gui.width() + x];
+                const int cr = p >> 16 & 255, cg = p >> 8 & 255, cb = p & 255;
+                if (cg > cr + 12 && cb > cr + 12 && cg > 70) return true;
+            }
+        return false;
     }
-    bool lit(const std::string& list, int n) {   // row n drawn in the browser's lit green (its selectFill)
+    bool lit(const std::string& list, int n) {   // row n drawn in the browser's lit colour (its selectFill)
         Rect r;
         if (!gui.widgetRect(list, r)) return false;
         const auto& px = gui.pixels();
         const int x = r.x + r.w - 20, y = r.y + n * 25 + 4;   // over a bank's lock
-        return (px[(size_t)y * gui.width() + x] & 0xffffff) == 0x82ca9c;
+        return (px[(size_t)y * gui.width() + x] & 0xffffff) == selectFill();
     }
     void drag(int x, int y, int dx, int dy) {
         gui.mouseMove(x, y, false);
@@ -232,7 +247,7 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
             for (int y = std::max(r.y + k * 25, r.y + 3); y < r.y + k * 25 + 23 && !ink; ++y)
                 for (int x = r.x + 3; x < r.x + 200 && !ink; ++x) {   // short of what an empty list says
                     const uint32_t p = px[(size_t)y * gui.width() + x] & 0xffffff;
-                    ink = p != 0x434f50 && p != 0x82ca9c && p != 0x3a4546;
+                    ink = p != rowFill() && p != selectFill() && p != gapFill();
                 }
             n += ink;
         }
@@ -1441,7 +1456,7 @@ int main() {
                         // The dot under the pointer outlines the fields it sets, and a field under it haloes the dot
                         Rect f;
                         CHECK(u.rect("pages/both/eq_mid_gain_value", f), "no eq_mid_gain_value");
-                        auto outlined = [&] { return (u.gui.pixels()[(size_t)f.y * u.gui.width() + f.x + f.w / 2] & 0xffffff) == 0x2fb487; };
+                        auto outlined = [&] { return (u.gui.pixels()[(size_t)f.y * u.gui.width() + f.x + f.w / 2] & 0xffffff) == u.litColour(); };
                         auto halo = [&] {   // the pixels around the dot
                             std::vector<uint32_t> v;
                             for (int y = mid - 8; y <= mid + 8; ++y)
@@ -1519,6 +1534,58 @@ int main() {
             CHECK(u.until([&] { return has("\"poly\": 3"); }), "Settings.json did not follow Polyphony");
             u.set("opt.poly", 0);
             u.shot("options");
+            // Theme: Light is the default; Options > Display switches the overlay at once, keeps the page/vars/scroll/scale,
+            // writes the choice to Settings.json, and back again to Light. A HOLLOW_SKIN_DIR folder is used as-is.
+            if (u.gui.skin().dir.empty()) {
+                CHECK(u.gui.skin().themeName == "light" && u.is("gui.theme", 0), "Theme did not open on Light (skin %s, value %g)",
+                      u.gui.skin().themeName.c_str(), u.get("gui.theme"));
+                const std::string uiBefore = u.ui();
+                u.click("pages/list/display/theme_dark");
+                CHECK(u.until([&] { return u.gui.skin().themeName == "dark" && has("\"theme\": 1"); }),
+                      "Dark theme left the skin %s", u.gui.skin().themeName.c_str());
+                CHECK(u.shows("pages/list/display/theme_dark") && u.shows("pages/list/display/theme_light"),
+                      "the theme picker left the Options page");
+                CHECK(u.ui() == uiBefore, "the theme switch changed the GUI state");
+                CHECK(u.gui.skin().colours.at("select_fill") == "#23565cff" && u.gui.skin().colours.at("op1") == "#5276b8ff",
+                      "the dark skin's palette was not overlaid");
+                CHECK(u.tabLit("tab_options"), "the Options tab is not lit in dark");
+                u.shot("options_dark");
+                {   // the browser's chosen row is dark here, so the bank's fold arrow is light on it, as its name is
+                    u.click("tab_browser");
+                    u.row("pages/library/banks", 0);
+                    u.settle();
+                    Rect r;
+                    CHECK(u.rect("pages/library/banks", r) && u.lit("pages/library/banks", 0), "the dark browser does not light the chosen bank");
+                    CHECK((u.gui.pixels()[(size_t)(r.y + 11) * u.gui.width() + r.x + 5] & 0xff00) > 0xc000, "the chosen bank's mark is dark on its dark row");
+                    u.shot("library_dark");
+                    const double grid = u.get("browse.grid");
+                    u.set("browse.grid", 1);
+                    u.settle();
+                    u.shot("library_grid_dark");
+                    u.set("browse.grid", grid);
+                    u.click("tab_options");
+                }
+                {
+                    auto dark = loadSkin("dark");
+                    CHECK(dark && dark->themeName == "dark", "loadSkin(dark) did not select the dark theme");
+                    Json merged;
+                    CHECK(dark && dark->files && parseJson(dark->files->at("skin.json"), merged) &&
+                          !merged["fonts"]["library_row_active_12"].has("shadow") && merged["colours"]["lit"].str() == "#56c4d6ff" &&
+                          merged["fonts"]["label_white_13"]["shadow"]["colour"].str() == "#00000066" &&
+                          merged["fonts"]["label_white_13"]["shadow"]["offset"][0].num() == 1,
+                          "the dark skin.json was not partially merged (null deletion, nested merge or palette missing)");
+                    auto light = loadSkin("light");
+                    CHECK(light && light->themeName == "light" && light->colours.at("select_fill") == "#82ca9cff",
+                          "loadSkin(light) did not select the base theme");
+                    auto def = loadSkin("");
+                    CHECK(def && def->themeName == "light", "loadSkin() did not default to the first theme");
+                    auto scaled = dark ? scaledSkin(*dark, 0.75) : nullptr;
+                    CHECK(scaled && scaled->themeName == "dark", "a scaled theme load lost its theme name");
+                }
+                u.click("pages/list/display/theme_light");
+                CHECK(u.until([&] { return u.gui.skin().themeName == "light" && has("\"theme\": 0"); }),
+                      "Light theme left the skin %s", u.gui.skin().themeName.c_str());
+            }
         }
 
         // ---- the operator panel: it picks the operator the operator page shows, and draws the engine's wave
@@ -2584,7 +2651,7 @@ int main() {
                     return r.x + (int)((i + 0.4) * r.w / 75);
                 };
                 u.drag(keyX(40), r.y + r.h - 3, keyX(100) - keyX(40), 0);
-                auto keyLit = [&](int n) { return (u.gui.pixels()[(size_t)(r.y + r.h - 3) * u.gui.width() + keyX(n)] & 0xffffff) == 0x82ca9c; };
+                auto keyLit = [&](int n) { return (u.gui.pixels()[(size_t)(r.y + r.h - 3) * u.gui.width() + keyX(n)] & 0xffffff) == u.selectFill(); };
                 CHECK(u.get("part.note_low.p1") > 90 && u.get("part.note_high.p1") == 80, "dragging the low key past the high one gave %g to %g",
                       u.get("part.note_low.p1"), u.get("part.note_high.p1"));
                 CHECK(keyLit(21) && keyLit(77) && !keyLit(84) && keyLit(120), "an inverted range lit keys 21 %d, 77 %d, 84 (in the gap) %d, 120 %d",
@@ -3021,7 +3088,7 @@ int main() {
                 u.clickAt(cell(4), strip.y + 11);
                 CHECK(u.until([&] { return u.lines("live.browse.perf.list") == 1; }), "a click on green lists %d performances", u.lines("live.browse.perf.list"));
                 u.settle();
-                CHECK((u.gui.pixels()[(size_t)(strip.y + 1) * u.gui.width() + cell(4)] & 0xffffff) == 0x82ca9c, "the chosen colour is not lit");
+                CHECK((u.gui.pixels()[(size_t)(strip.y + 1) * u.gui.width() + cell(4)] & 0xffffff) == u.selectFill(), "the chosen colour is not lit");
                 u.shot("library_colours");
                 u.drag(list.x + 60, list.y + 11, cell(0) - list.x - 60, strip.y + 11 - list.y - 11);
                 CHECK(u.until([&] { return u.data("live.mark.perf").empty(); }), "a drag onto All left \"%s\"", u.data("live.mark.perf").c_str());
@@ -3406,7 +3473,7 @@ int main() {
                 int n = 0;
                 bool was = false;
                 for (int y = r.y + 3; y < r.y + r.h - 3; ++y) {   // inside the focus ring
-                    const bool on = (px[(size_t)y * u.gui.width() + r.x + r.w - 20] & 0xffffff) == 0x82ca9c;
+                    const bool on = (px[(size_t)y * u.gui.width() + r.x + r.w - 20] & 0xffffff) == u.selectFill();
                     n += on && !was;
                     was = on;
                 }

@@ -75,6 +75,20 @@ function(hollow_embed_skin skin out)
     VERBATIM)
 endfunction()
 
+# A named table, for a product with more than one embedded skin (a theme's files, overlaid on its base skin):
+# the same generator, table kSkinFiles/kSkinFileCount unless TABLE/COUNT say otherwise.
+function(hollow_embed_skin_named skin out table count)
+  set(files "")
+  if(skin)
+    _hollow_skin_files(files "${skin}" CONFIGURE_DEPENDS)
+  endif()
+  add_custom_command(OUTPUT "${out}"
+    COMMAND "${CMAKE_COMMAND}" "-DSKIN=${skin}" "-DOUT=${out}" "-DTABLE=${table}" "-DCOUNT=${count}" -P "${CMAKE_CURRENT_FUNCTION_LIST_FILE}"
+    DEPENDS ${files} "${CMAKE_CURRENT_FUNCTION_LIST_FILE}"
+    COMMENT "Embedding skin ${skin}"
+    VERBATIM)
+endfunction()
+
 function(hollow_embed_files out table count)
   cmake_parse_arguments(E "" "" "FILES" ${ARGN})
   string(REPLACE ";" "|" list "${E_FILES}")

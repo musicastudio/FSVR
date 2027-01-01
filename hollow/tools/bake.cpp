@@ -24,6 +24,8 @@
 namespace hollow {
 const EmbeddedFile kSkinFiles[] = {{"", nullptr, 0}};
 const size_t kSkinFileCount = 0;
+const EmbeddedSkinTheme kSkinThemes[] = {{"", nullptr, 0}};
+const size_t kSkinThemeCount = 0;
 // No product either: the Linux window code names the standalone's window by it, which a tool never opens.
 const Info& pluginInfo() { static const Info i{"", "", "", "", "", ""}; return i; }
 }

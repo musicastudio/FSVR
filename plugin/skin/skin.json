@@ -1074,6 +1074,13 @@
   "modal": "dialog_quit",
   "if": "gui.edited"
  },
+ "themes": {
+  "param": "gui.theme",
+  "names": [
+   "light",
+   "dark"
+  ]
+ },
  "standalone": {
   "settings": "options_audio",
   "icon": "app_icon"

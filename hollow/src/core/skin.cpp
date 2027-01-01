@@ -1194,6 +1194,10 @@ std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* e
     skin->closeModal = sj["close"]["modal"].str();
     skin->closeIf = Loader::cond(sj["close"]["if"]);
     skin->settingsView = sj["standalone"]["settings"].str();
+    if (const Json& tj = sj["themes"]; tj.type == Json::Object) {   // "themes": { "param": "gui.theme", "names": ["light", "dark"] }
+        skin->themeParam = tj["param"].str();
+        for (auto& n : tj["names"].items) skin->themeNames.push_back(n.str());
+    }
     skin->icon = ld.image(sj["standalone"]["icon"].str());
     // "steppers": { "width": 9, "plates": { "<plate image>": ["<down image>", "<up image>"], ... } }
     if (const Json& st = sj["steppers"]; st.type == Json::Object) {
@@ -1314,7 +1318,10 @@ std::shared_ptr<Skin> loadSkinDir(const std::string& dir, std::string* error) {
 std::shared_ptr<Skin> scaledSkin(const Skin& base, double scale, std::string* error) {
     if (!base.files) return nullptr;
     auto skin = loadFiles(base.files, error, scale);
-    if (skin) skin->dir = base.dir;
+    if (skin) {
+        skin->dir = base.dir;
+        skin->themeName = base.themeName;
+    }
     return skin;
 }
 
@@ -1329,7 +1336,25 @@ uint64_t skinDirStamp(const std::string& dir) {
     return h;
 }
 
-std::shared_ptr<Skin> loadSkin() {
+// A theme's skin.json lays itself over the base one: objects merge recursively, arrays and scalars replace,
+// and a null removes the inherited member.
+static void mergeSkinJson(Json& base, const Json& over) {
+    if (base.type != Json::Object || over.type != Json::Object) { base = over; return; }
+    for (const auto& m : over.members) {
+        auto at = std::find_if(base.members.begin(), base.members.end(), [&](const auto& kv) { return kv.first == m.first; });
+        if (m.second.type == Json::Null) {
+            if (at != base.members.end()) base.members.erase(at);
+        } else if (at != base.members.end() && at->second.type == Json::Object && m.second.type == Json::Object) {
+            mergeSkinJson(at->second, m.second);
+        } else if (at != base.members.end()) {
+            at->second = m.second;
+        } else {
+            base.members.push_back(m);
+        }
+    }
+}
+
+std::shared_ptr<Skin> loadSkin(const std::string& theme) {
     std::string err;
 #if defined(_MSC_VER)
 #pragma warning(suppress : 4996)   // getenv is fine here: read once, never stored
@@ -1341,8 +1366,50 @@ std::shared_ptr<Skin> loadSkin() {
     }
     auto files = std::make_shared<Files>();
     for (size_t i = 0; i < kSkinFileCount; ++i) (*files)[kSkinFiles[i].path].assign((const char*)kSkinFiles[i].data, kSkinFiles[i].size);
+    std::string name;
+    const EmbeddedSkinTheme* overlay = nullptr;
+    if (kSkinThemeCount > 0) {
+        size_t pick = 0;
+        bool found = theme.empty();
+        for (size_t i = 0; !theme.empty() && i < kSkinThemeCount; ++i)
+            if (theme == kSkinThemes[i].name) { pick = i; found = true; break; }
+        if (!found) std::fprintf(stderr, "hollow: unknown theme %s, using %s\n", theme.c_str(), kSkinThemes[0].name);
+        name = kSkinThemes[pick].name;
+        overlay = &kSkinThemes[pick];
+    }
+    if (overlay && overlay->files) {
+        std::string overSkin;
+        for (size_t i = 0; i < overlay->count; ++i) {
+            const EmbeddedFile& f = overlay->files[i];
+            if (std::string(f.path) == "skin.json") overSkin.assign((const char*)f.data, f.size);
+        }
+        bool overlayOk = true;
+        if (!overSkin.empty()) {
+            Json baseJson, overJson;
+            std::string e;
+            auto baseAt = files->find("skin.json");
+            bool ok = false;
+            if (baseAt == files->end()) e = "missing";
+            else if (parseJson(baseAt->second, baseJson, &e)) ok = parseJson(overSkin, overJson, &e);
+            if (ok && baseJson.type == Json::Object && overJson.type == Json::Object) {
+                mergeSkinJson(baseJson, overJson);
+                (*files)["skin.json"] = writeJson(baseJson);
+            } else {
+                if (e.empty()) e = "not an object";
+                std::fprintf(stderr, "hollow: theme %s skin.json: %s\n", name.c_str(), e.c_str());
+                overlayOk = false;
+                if (kSkinThemeCount > 0) name = kSkinThemes[0].name;
+            }
+        }
+        if (overlayOk)
+            for (size_t i = 0; i < overlay->count; ++i) {
+                const EmbeddedFile& f = overlay->files[i];
+                if (std::string(f.path) != "skin.json") (*files)[f.path].assign((const char*)f.data, f.size);
+            }
+    }
     auto skin = loadFiles(files, &err);
     if (!skin) skin = std::make_shared<Skin>();   // an empty skin still opens, as a blank window
+    if (skin) skin->themeName = name;
     if (env && *env) skin->dir = env;              // keep watching the folder until it loads
     return skin;
 }

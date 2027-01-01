@@ -39,7 +39,7 @@ Parameters are declared in the skin's `params.json`, not in code: the processor 
 
 ## 2. The skin
 
-Start from any existing skin or from nothing: `skin.json` (name, root view), `params.json`, `views/main.json`, and images under `images/<group>/`. Open it in the editor (`python editor/serve.py path/to/skin`) and build the GUI there; [skin-format.md](skin-format.md) is the reference and [naming.md](naming.md) the naming rules. A widget binds to a parameter with `"param": "<id>"`; pages are views shown in an `embed` that navigation buttons switch with `goto` actions.
+Start from any existing skin or from nothing: `skin.json` (name, root view), `params.json`, `views/main.json`, and images under `images/<group>/`. Open it in the editor (`python editor/serve.py path/to/skin`) and build the GUI there; [skin-format.md](skin-format.md) is the reference and [naming.md](naming.md) the naming rules. A widget binds to a parameter with `"param": "<id>"`; pages are views shown in an `embed` that navigation buttons switch with `goto` actions. A product with named themes embeds each as an overlay table and lists them for `loadSkin(theme)`; `skin.json` `"themes"` names them through a param.
 
 ## 3. The build
 

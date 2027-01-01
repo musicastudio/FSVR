@@ -39,6 +39,14 @@
 namespace hollow {   // the factory banks, embedded by plugin/CMakeLists.txt
 extern const EmbeddedFile kFactoryFiles[];
 extern const size_t kFactoryFileCount;
+// The dark theme's files, overlaid on the default light skin (kSkinFiles) by loadSkin(theme).
+extern const EmbeddedFile kDarkSkinFiles[];
+extern const size_t kDarkSkinFileCount;
+const EmbeddedSkinTheme kSkinThemes[] = {
+    {"light", nullptr, 0},
+    {"dark", kDarkSkinFiles, kDarkSkinFileCount},
+};
+const size_t kSkinThemeCount = sizeof kSkinThemes / sizeof kSkinThemes[0];
 }
 
 namespace fsvr {
@@ -658,7 +666,7 @@ private:
     // Options (page_options): kept for every instance, not with a session, in <Documents>/FSVR/Settings.json under
     // these keys, then "scale", the GUI scale a new window opens at
     static constexpr std::pair<const char*, const char*> kOptions[] = {
-        {"keysTop", "gui.keys_top"}, {"egModern", "gui.eg_modern"}, {"loadLast", "opt.load_last"}, {"speed", "opt.speed"}, {"filter32", "opt.filter32"},
+        {"keysTop", "gui.keys_top"}, {"egModern", "gui.eg_modern"}, {"theme", "gui.theme"}, {"loadLast", "opt.load_last"}, {"speed", "opt.speed"}, {"filter32", "opt.filter32"},
         {"poly", "opt.poly"}};
     static constexpr size_t kScale = sizeof kOptions / sizeof kOptions[0];
     static constexpr int kPoly[4] = {32, 64, 96, 128};   // opt.poly's steps, the voices Device::setPolyphony gets

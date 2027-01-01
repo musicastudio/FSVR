@@ -3,17 +3,20 @@
 # rasterized at its own size, so the box is as sharp at 2x as at 1x. The font files stay beside the Installer
 # (../../Installer, not in this repository): the free edition, with the few marks it lacks (BORROWED) taken from
 # the licensed one; every other code in the strips is blank.
-#   python blender/scripts/aw_font.py       (from the repo root, needs Pillow)
+#   python blender/scripts/aw_font.py       (from the repo root, needs Pillow; FSVR_THEME=dark writes the dark strips)
 from pathlib import Path
-import math
+import math, os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-SKIN = ROOT / 'plugin' / 'skin'
+THEME = os.environ.get('FSVR_THEME', 'light').lower()
+if THEME not in ('light', 'dark'):
+    raise SystemExit('FSVR_THEME must be light or dark')
+SKIN = ROOT / 'plugin' / ('skin_dark' if THEME == 'dark' else 'skin')
 TTF = ROOT.parent / 'Installer' / 'Analog Whispers FREE.ttf'
 LICENSED = ROOT.parent / 'Installer' / 'Analog Whispers.ttf'
 BORROWED = "'+;:/()"
-BLACK, GREY = (0, 0, 0), (0x78, 0x74, 0x78)   # the installer's colours (Installer/ui.go)
+BLACK, GREY = ((232, 239, 242), (158, 170, 179)) if THEME == 'dark' else ((0, 0, 0), (0x78, 0x74, 0x78))   # installer ink, or the dark skin's light strips
 SCALES = [0.5, 0.75, 1, 1.5, 2]   # kit.SCALES; kit itself needs Blender
 
 

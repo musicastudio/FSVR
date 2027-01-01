@@ -45,8 +45,9 @@ struct ParamDef {
 
 class Skin;                               // a loaded skin; opaque outside the core
 
-// The product's skin: the copy embedded at build time, or HOLLOW_SKIN_DIR when set.
-std::shared_ptr<Skin> loadSkin();
+// The product's skin: the copy embedded at build time, or HOLLOW_SKIN_DIR when set. A named theme overlays
+// its embedded files on the base skin; "" is the product's first theme.
+std::shared_ptr<Skin> loadSkin(const std::string& theme = {});
 const std::vector<ParamDef>& skinParams(const Skin&);
 class State;
 // A fresh instance's default MIDI assignments (the skin's learn.defaults); the formats call it once
