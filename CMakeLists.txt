@@ -1,5 +1,5 @@
 # fsvrLib          the engine, no Windows, no host, no GUI. This is what the plug-in links.
-# fsvr_console     the test console (WinMM, Windows only), built into bin/.
+# fsvr_console     the test console (WinMM on Windows, ALSA on Linux), built into bin/.
 # fsvr_render      offline renders of a MIDI file or a held note on any platform, into bin/.
 # wavetrace        a voice's operators sample by sample at several notes, into bin/.
 # perfbench        the engine's cost on fixed scenarios, its output hashed, into bin/ (docs/performance.md).
@@ -191,7 +191,16 @@ if(WIN32)
   add_test(NAME engine-sse2 COMMAND fsvr_console -selftest)
   set_tests_properties(engine-sse2 PROPERTIES ENVIRONMENT FSVR_SIMD=sse2)
 else()
-  message(STATUS "fsvr_console needs WinMM; building fsvrLib only")
+  # On Linux the console is ALSA's, where libasound's headers are installed (libasound2-dev).
+  find_package(ALSA)
+  find_package(Threads)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND ALSA_FOUND)
+    add_executable(fsvr_console src/console/alsa.cpp)
+    target_link_libraries(fsvr_console PRIVATE fsvrLib ALSA::ALSA Threads::Threads)
+    set_target_properties(fsvr_console PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${FSVR_BIN}>")
+  else()
+    message(STATUS "fsvr_console needs WinMM or ALSA; building fsvrLib only")
+  endif()
   add_executable(engine_selftest tests/engine_selftest.cpp)
   target_link_libraries(engine_selftest PRIVATE fsvrLib)
   add_test(NAME engine COMMAND engine_selftest)

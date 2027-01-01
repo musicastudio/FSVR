@@ -78,7 +78,7 @@ Each night `.github/workflows/nightly.yml` takes the newest build of `main` that
 CMake 3.24 or later everywhere, C++17. `synp/`, the patch file format, is a git submodule: clone with `--recurse-submodules`, or run `git submodule update --init` once in a clone without it. The engine, the console and the self checks need nothing else:
 
 ```bash
-cmake -B build/cmake -S .                 # fsvrLib, bin/fsvr_render, and bin/fsvr_console on Windows
+cmake -B build/cmake -S .                 # fsvrLib, bin/fsvr_render, and bin/fsvr_console on Windows and, with libasound2-dev, on Linux
 cmake --build build/cmake --config Release
 ctest --test-dir build/cmake -C Release   # the self checks
 ```
@@ -107,7 +107,7 @@ Everything meant to be run lands in `bin/`; objects and the test binaries go to 
 
 ### The console
 
-`bin/fsvr_console` is the test harness on top of the engine library. It is Windows only, since it uses WinMM for MIDI and waveOut for audio, but its offline render path needs no devices at all.
+`bin/fsvr_console` is the test harness on top of the engine library. On Windows it uses WinMM for MIDI and waveOut for audio, and its offline render path needs no devices at all. On Linux it is ALSA's, with no window, and `bin/fsvr_render` does the offline renders.
 
 ```bat
 fsvr_console -l                                     list MIDI ports
