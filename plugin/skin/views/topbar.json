@@ -893,6 +893,34 @@
    "tip": "MIDI in"
   },
   {
+   "type": "meter",
+   "name": "lcd_send",
+   "rect": [
+    422,
+    79,
+    12,
+    16
+   ],
+   "image": "displays/lcd_send",
+   "key": "live.midi.tx",
+   "surface": false,
+   "tip": "MIDI to the FS1R"
+  },
+  {
+   "type": "meter",
+   "name": "lcd_receive",
+   "rect": [
+    434,
+    79,
+    12,
+    16
+   ],
+   "image": "displays/lcd_receive",
+   "key": "live.midi.rx",
+   "surface": false,
+   "tip": "MIDI from the FS1R"
+  },
+  {
    "type": "plate",
    "name": "lcd_poly_label",
    "rect": [
