@@ -5,6 +5,7 @@
 // browser's right-click menus. Exits non-zero on any failure.
 //   build/<dir>/Release/check_plugin      (ctest runs it as "plugin")
 #include <hollow/hollow.h>
+#include "library_search.h"
 #include "patchfile.h"
 #include <algorithm>
 #include <array>
@@ -233,7 +234,25 @@ static void packsIn(const std::string& folder) {   // for the instances made fro
 #endif
 }
 
-int main() {
+// Another version of FSVR on the same library, in a process of its own as in a DAW: it has other built-in files and knows no effect types.
+static int older(const fs::path& folder) {
+    fsvr::LibrarySearch search;
+    std::string err;
+    const auto read = [](const std::string&, std::vector<uint8_t>& out) { out = {0xF0, 0x7D, 0, 0xF7}; return true; };
+    if (!search.open((folder / "").u8string(), (folder / "Library").u8string(), {"Older/a.syx"}, read, fsvr::Bank{}, {}, err)) return 1;
+    synp::json::Value look = synp::json::Value::object();
+    look.set("op", synp::json::Value::string("refresh"));
+    bool looked = false;
+    search.call(look, [&](const synp::json::Value&) { looked = true; });
+    for (int k = 0; k < 6000 && !looked; ++k) {
+        search.poll();
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    }
+    return !looked;
+}
+
+int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--older") return older(argv[2]);
     const fs::path tmp = fs::temp_directory_path() / ("fsvr_check_plugin_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));   // runs side by side
     std::error_code ec;
     fs::remove_all(tmp, ec);
@@ -2196,8 +2215,8 @@ int main() {
 
     // The Effects page's preset menus. A type's menu follows its type, its presets in one list, or in submenus when there are many;
     // a pick writes its words and the caption names it; a setting no entry has reads "Custom"; the user's own
-    // save, recall and delete through FxPresets.json; and Effects From writes a performance's whole section, types
-    // and all.
+    // save, recall and delete through FxPresets.json; and Load Effects from Performance writes a performance's whole
+    // section, types and all.
     {
         Rig s;
         auto menu = [&](const char* blk) { return s.data(("live.fx." + std::string(blk) + ".presets").c_str()); };
@@ -2259,25 +2278,92 @@ int main() {
         s.set("fx.rev.type", 3);   // Room1
         CHECK(s.until([&] { return caption("rev") == "Init" && line(menu("rev"), "\nGarage\n"); }), "Room1 shows \"%s\"", caption("rev").c_str());
         CHECK(s.until([&] { return s.is("fx.rev.preset", 0); }), "Room1's menu marks choice %g, not its Init", s.get("fx.rev.preset"));
-        // Effects From: Shaman's section onto Snow Decay, its three types and the rest
-        const int shaman = choiceIn(s.data("live.fx.section.presets"), "3-Band EQ>HM Enhncer / Echo>Shaman");
-        CHECK(shaman >= 0, "Effects From has no Shaman under 3-Band EQ, HM Enhncer / Echo");
+        // Load Effects from Performance: Shaman's section onto Snow Decay, its three types and the rest
+        const char* list = "live.fxfrom.list";
+        auto at = [&](const char* name) { return rowOf(s, list, name, 1); };
+        auto field = [&](int row, int k) {   // of the list's row, from 1
+            std::istringstream rows(s.data(list));
+            std::string l, c;
+            for (int n = 0; n < row && std::getline(rows, l);) ++n;
+            std::istringstream cells(l);
+            for (int n = 0; n <= k; ++n) std::getline(cells, c, '\t');
+            return c;
+        };
+        auto ask = [&](const char* r) { s.st->setData("fxp.request", r); };
+        ask("from:open");
+        CHECK(s.until([&] { return s.data("hollow.modal") == "fx_from" && at("Shaman") && at("Force Field") && at("Mitosis"); }), "Browse... opened \"%s\" with %d performances",
+              s.data("hollow.modal").c_str(), s.lines(list));
+        s.st->setData("hollow.modal", "");
+        const int all = s.lines(list);
+        CHECK(all >= 896 && s.data("live.fxfrom.count") == std::to_string(all) + " performances", "the list holds %d performances and says \"%s\"", all, s.data("live.fxfrom.count").c_str());
+        CHECK(field(at("Shaman"), 2) == "3-Band EQ" && field(at("Shaman"), 3) == "HM Enhncer" && field(at("Shaman"), 4) == "Echo" && field(at("Shaman"), 5) == "Yamaha FS1R",
+              "Shaman's row reads %s / %s / %s in %s", field(at("Shaman"), 2).c_str(), field(at("Shaman"), 3).c_str(), field(at("Shaman"), 4).c_str(), field(at("Shaman"), 5).c_str());
+        // by insertion first; another column, and the same again the other way round
+        CHECK(field(1, 2) == "2WayRotary" && field(all, 2) == "Tremolo" && s.is("fx.from.sort", 2), "the insertions run from %s to %s", field(1, 2).c_str(), field(all, 2).c_str());
+        ask("from:sort:reverb");
+        CHECK(s.until([&] { return field(1, 4) == "Basement"; }) && field(all, 4) == "White Room" && s.is("fx.from.sort", 6), "the reverbs run from %s to %s", field(1, 4).c_str(), field(all, 4).c_str());
+        ask("from:sort:reverb");
+        CHECK(s.until([&] { return field(1, 4) == "White Room"; }) && field(all, 4) == "Basement" && s.is("fx.from.sort", 7), "back again they run from %s to %s", field(1, 4).c_str(), field(all, 4).c_str());
+        // each word in any column
+        s.st->setData("live.fxfrom.filter", "flanger hall");
+        CHECK(s.until([&] { return s.lines(list) > 0 && s.lines(list) < all / 4; }), "flanger hall lists %d performances", s.lines(list));
+        for (int n = 1; n <= s.lines(list); ++n) {
+            std::string cells;
+            for (int k = 1; k <= 5; ++k) cells += field(n, k) + "|";
+            CHECK(line(cells, "Flanger") && line(cells, "Hall"), "flanger hall lists %s", cells.c_str());
+        }
+        s.st->setData("live.fxfrom.filter", "xyzzy");
+        CHECK(s.until([&] { return s.lines(list) == 0; }) && s.data("live.fxfrom.empty") == "Nothing matches", "xyzzy lists %d performances, \"%s\"", s.lines(list), s.data("live.fxfrom.empty").c_str());
+        // the star: put on here, and the only one shown
+        s.st->setData("live.fxfrom.filter", "");
+        CHECK(s.until([&] { return s.lines(list) == all; }), "with no text the list holds %d performances, not %d", s.lines(list), all);
+        s.st->setData("live.star.click.fxfrom", "A002\t1\t1");
+        CHECK(s.until([&] { return s.data("live.star.fxfrom") == "A002\t1\n"; }), "the stars are \"%s\"", s.data("live.star.fxfrom").c_str());
+        s.set("fx.from.starred", 1);
+        CHECK(s.until([&] { return s.lines(list) == 1 && at("Shaman") == 1; }), "the starred ones are %d", s.lines(list));
+        s.set("fx.from.starred", 0);
+        s.st->setData("live.star.click.fxfrom", "A002\t1\t2");
+        CHECK(s.until([&] { return s.data("live.star.fxfrom").empty() && s.lines(list) == all; }), "the star stayed: \"%s\"", s.data("live.star.fxfrom").c_str());
+        // another version of FSVR keeps the same catalog and writes it its own way: opening the list puts it right
+        std::string older = "\"" + std::string(argv[0]) + "\" --older \"" + tmp.string() + "\"";
+#ifdef _WIN32
+        older = "\"" + older + "\"";   // cmd takes the outer quotes off
+#endif
+        CHECK(std::system(older.c_str()) == 0, "the other version did not look through the library");
+        s.st->setData(list, "");
+        ask("from:open");
+        CHECK(s.until([&] { return s.lines(list) == all && at("Shaman") && field(at("Shaman"), 2) == "3-Band EQ"; }, 30000), "after another version the list holds %d performances, Shaman into \"%s\"",
+              s.lines(list), field(at("Shaman"), 2).c_str());
+        s.st->setData("hollow.modal", "");
         for (const char* pan : {"fx.ins.pan", "fx.var.pan", "fx.rev.pan"}) s.set(pan, s.get(pan) + (s.get(pan) > 20 ? -10 : 10));   // the section's pans, not Snow Decay's
-        pick("section", shaman);
-        CHECK(s.until([&] { return s.is("fx.ins.type", 21) && s.is("fx.var.type", 14) && s.is("fx.rev.type", 15) && !caption("rev").empty() && !caption("var").empty() && !caption("ins").empty() && caption("section") == "Shaman"; }),
-              "Shaman's section left the types at %g, %g, %g and the captions \"%s\", \"%s\", \"%s\", \"%s\"", s.get("fx.ins.type"), s.get("fx.var.type"), s.get("fx.rev.type"),
-              caption("ins").c_str(), caption("var").c_str(), caption("rev").c_str(), caption("section").c_str());
-        // and it is Shaman's: loading Shaman itself moves no type, send, pan, return or EQ, and names the same three settings
         auto section = [&] {
             std::vector<double> v;
             for (int k = 0; k < (int)s.st->size(); ++k) {
                 const std::string& id = s.st->def((size_t)k).id;
                 const size_t p = id.rfind(".p");   // a slot word, fx.ins.p3, which the new types' own values may move; fx.ins.pan is not one
-                if (id.rfind("fx.", 0) == 0 && id.find(".preset") == std::string::npos && !(p != std::string::npos && p + 2 < id.size() && std::isdigit((unsigned char)id[p + 2])))
+                if (id.rfind("fx.", 0) == 0 && id.rfind("fx.from", 0) != 0 && id.find(".preset") == std::string::npos &&
+                    !(p != std::string::npos && p + 2 < id.size() && std::isdigit((unsigned char)id[p + 2])))
                     v.push_back(s.st->get((size_t)k));
             }
             return v;
         };
+        s.until([] { return false; }, 300);
+        const std::vector<double> mixed = section();
+        ask("from:open");
+        s.until([&] { return s.data("hollow.modal") == "fx_from"; });
+        s.st->setData("hollow.modal", "");
+        s.set("fx.from", at("Shaman"));
+        CHECK(s.until([&] { return s.is("fx.ins.type", 21) && s.is("fx.var.type", 14) && s.is("fx.rev.type", 15) && !caption("rev").empty() && !caption("var").empty() && !caption("ins").empty() && caption("section") == "Shaman"; }),
+              "Shaman's section left the types at %g, %g, %g and the captions \"%s\", \"%s\", \"%s\", \"%s\"", s.get("fx.ins.type"), s.get("fx.var.type"), s.get("fx.rev.type"),
+              caption("ins").c_str(), caption("var").c_str(), caption("rev").c_str(), caption("section").c_str());
+        CHECK(s.until([&] { return s.is("fx.from", at("Shaman")); }), "the row lit is %g, not Shaman's %d", s.get("fx.from"), at("Shaman"));
+        // Revert brings back what was there when it opened, and Shaman's can be had again
+        ask("from:revert");
+        CHECK(s.until([&] { return section() == mixed && caption("section") == "Custom" && s.is("fx.from", 0); }), "Revert left the types at %g, %g, %g, the caption \"%s\" and row %g", s.get("fx.ins.type"), s.get("fx.var.type"),
+              s.get("fx.rev.type"), caption("section").c_str(), s.get("fx.from"));
+        s.set("fx.from", at("Shaman"));
+        CHECK(s.until([&] { return s.is("fx.rev.type", 15) && caption("section") == "Shaman"; }), "Shaman's again reads \"%s\"", caption("section").c_str());
+        // and it is Shaman's: loading Shaman itself moves no type, send, pan, return or EQ, and names the same three settings
         s.until([] { return false; }, 600);   // the engine's own values for the new types, read back, then the section's over them
         const std::vector<double> applied = section();
         const std::string names[3] = {caption("ins"), caption("var"), caption("rev")};
@@ -2289,24 +2375,36 @@ int main() {
         // a knob turned: the section is no longer Shaman's
         s.set("fx.rev.return", s.get("fx.rev.return") > 50 ? 20 : 100);
         CHECK(s.until([&] { return caption("section") == "Custom"; }), "a turned Return left Effects From at \"%s\"", caption("section").c_str());
-        // Random: another section, named, and the menu's mark on it
+        // Random: other effects, named
         for (int round = 0; round < 2; ++round) {
-            const double before = s.get("fx.section.preset");
-            s.st->setData("fxp.request", "random:section");
-            CHECK(s.until([&] { return s.get("fx.section.preset") != before && !caption("section").empty() && caption("section") != "Custom"; }),
-                  "Random left choice %g and the caption \"%s\"", s.get("fx.section.preset"), caption("section").c_str());
+            const std::vector<double> before = section();
+            ask("random:section");
+            CHECK(s.until([&] { return section() != before && !caption("section").empty() && caption("section") != "Custom"; }), "Random left the caption \"%s\"", caption("section").c_str());
         }
-        // saved as it is, the section has two names: the one saved, then the one picked again; the mark goes with it
-        const int random = (int)s.get("fx.section.preset");
-        const std::string was = caption("section");
+        // performances that share their effects: the one picked names them, and the one loaded does
+        for (const char* name : {"Mitosis", "Force Field"}) {
+            s.set("fx.from", at(name));
+            CHECK(s.until([&] { return caption("section") == name && s.is("fx.from", at(name)); }), "%s picked reads \"%s\", row %g", name, caption("section").c_str(), s.get("fx.from"));
+        }
+        const std::string code = field(at("Mitosis"), 0);
+        CHECK(code[0] != 'U', "Mitosis is %s, no factory performance", code.c_str());
+        s.set("perf.bank", 0);
+        s.set("perf.program", (code[0] - 'A') * 128 + std::atoi(code.c_str() + 1) - 1);
+        CHECK(s.until([&] { return caption("section") == "Mitosis" && s.is("fx.from", at("Mitosis")); }), "Mitosis loaded reads \"%s\", row %g", caption("section").c_str(), s.get("fx.from"));
+        // saved as it is, the section has two names: the one saved, then the one picked again; the menu marks the user's own alone
         s.st->setData("fxp.block", "section");
         s.st->setData("fxp.new_name", "Twin");
         s.st->setData("fxp.request", "save");
-        CHECK(s.until([&] { return caption("section") == "Twin" && s.is("fx.section.preset", 0); }), "the section saved reads \"%s\", choice %g",
+        CHECK(s.until([&] { return caption("section") == "Twin" && s.is("fx.section.preset", 0) && s.is("fx.from", 0); }), "the section saved reads \"%s\", choice %g",
               caption("section").c_str(), s.get("fx.section.preset"));
-        pick("section", random + 1);   // Mine stands above it now
-        CHECK(s.until([&] { return caption("section") == was && s.is("fx.section.preset", random + 1); }), "\"%s\" picked over its twin reads \"%s\", choice %g",
+        const std::string was = "Mitosis";
+        s.set("fx.from", at(was.c_str()));
+        CHECK(s.until([&] { return caption("section") == was && !s.is("fx.section.preset", 0); }), "\"%s\" picked over its twin reads \"%s\", choice %g",
               was.c_str(), caption("section").c_str(), s.get("fx.section.preset"));
+        pick("section", 0);
+        CHECK(s.until([&] { return caption("section") == "Twin"; }), "Twin picked reads \"%s\"", caption("section").c_str());
+        s.set("fx.from", at(was.c_str()));
+        s.until([&] { return caption("section") == was; });
         // a session brought back clears what the processor shows: the menus and the names are written again
         const std::string rev = caption("rev");
         s.st->load(s.st->save());
@@ -2321,7 +2419,7 @@ int main() {
         };
         auto has = [&](const char* name) { return line(bytes(file), "\"" + std::string(name) + "\""); };
         Rig other;
-        CHECK(other.until([&] { return line(other.data("live.fx.section.presets"), "\nTwin\n"); }), "a second instance does not list Twin");
+        CHECK(other.until([&] { return line(other.data("live.fx.section.presets"), "#Mine\nTwin\n"); }), "a second instance does not list Twin");
         save(s, "From One");
         CHECK(s.until([&] { return has("From One"); }), "the first instance saved nothing");
         save(other, "From Two");

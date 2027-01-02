@@ -825,54 +825,84 @@ int main() {
                     u.shot("fx_preset_phaser");
                     u.gui.keyDown(KeyEscape, false, false);
                 }
-                // Effects from... lists the insertion types in one column, as long as nobody has saved their own; its
-                // 3-Band EQ submenu, 79 chains, in columns of an even share
-                if (u.click("pages/fx_section_preset")) {
+                // A submenu by the arrows, and by the mouse, which keeps it open across the menu's edge and a row passed on the way to it
+                if (u.click("pages/ins_preset")) {
                     const std::vector<std::string> top = u.gui.menuLabels();
-                    const size_t rows = top.size();
-                    const int left = rows ? u.gui.menuItemRect(0, 0).x : -1, last = rows ? u.gui.menuItemRect(0, (int)rows - 1).x : -2;
-                    CHECK(rows > 30 && left == last, "Effects from...'s %zu rows stand in more than one column", rows);
-                    u.run(2);
-                    u.shot("fx_section_menu");
-                    int downs = 0, eq = -1;
-                    for (const std::string& l : top) {
-                        if (l == "-" || l.rfind("From performances", 0) == 0) continue;   // what the arrows pass over
-                        ++downs;
-                        if (eq < 0 && l == "3-Band EQ") eq = downs;
-                    }
+                    const int row = int(std::find(top.begin(), top.end(), "Stages") - top.begin());
                     u.gui.keyDown(KeyHome, false, false);
-                    for (int k = 1; k < eq; ++k) u.gui.keyDown(KeyDown, false, false);
-                    u.gui.keyDown(KeyRight, false, false);
-                    const std::vector<std::string> chains = u.gui.menuLabels();
-                    const size_t subs = chains.size();
-                    CHECK(eq > 0 && subs > 36 && chains != top, "the arrows reached a 3-Band EQ submenu of %zu items", subs);
-                    std::map<int, size_t> cols;   // its rows by column: shared evenly, none left nearly empty
-                    for (size_t k = 0; k < subs; ++k) ++cols[u.gui.menuItemRect(1, (int)k).x];
-                    size_t fewest = subs, most = 0;
-                    for (auto& c : cols) fewest = std::min(fewest, c.second), most = std::max(most, c.second);
-                    CHECK(cols.size() > 1 && most - fewest <= 1, "3-Band EQ's %zu rows stand in %zu columns of %zu to %zu", subs, cols.size(), fewest, most);
-                    u.run(2);
-                    u.shot("fx_section_sub");
+                    for (int k = 0; k < (int)top.size() && u.gui.menuLabels() == top; ++k) {
+                        u.gui.keyDown(KeyRight, false, false);
+                        if (u.gui.menuLabels() == top) u.gui.keyDown(KeyDown, false, false);
+                    }
+                    CHECK(u.gui.menuLabels() != top, "the arrows reached no submenu of Phaser1's");
                     u.gui.keyDown(KeyEscape, false, false);
-                    // By the mouse the submenu stays open across the menu's edge and a row passed on the way to it
-                    u.click("pages/fx_section_preset");
-                    const int row = int(std::find(top.begin(), top.end(), "3-Band EQ") - top.begin());
+                    u.gui.keyDown(KeyEscape, false, false);
+                    u.click("pages/ins_preset");
                     const Rect from = u.gui.menuItemRect(0, row), menu = u.gui.menuItemRect(0, -1);
                     const int fy = from.y + from.h / 2, below = fy + from.h;   // the row's middle, and the next row's
-                    const auto open = [&] { return u.gui.menuLabels() == chains; };
                     u.gui.mouseMove(from.x + 10, fy, false);
-                    CHECK(open(), "the pointer on 3-Band EQ opened no submenu");
+                    const std::vector<std::string> stages = u.gui.menuLabels();
+                    const auto open = [&] { return u.gui.menuLabels() == stages; };
+                    CHECK(stages != top, "the pointer on Stages opened no submenu");
                     u.gui.mouseMove(menu.x + menu.w - 1, fy, false);
                     CHECK(open(), "the menu's right edge closed the submenu");
                     u.gui.mouseMove(from.x + 10, fy, false);
                     u.gui.mouseMove(from.x + from.w - 4, below, false);
                     CHECK(open(), "a row passed on the way to the submenu closed it");
                     const Rect sub = u.gui.menuItemRect(1, -1);
-                    u.gui.mouseMove(sub.x + 2, sub.y + 2, false);   // its edge: a row there is a submenu of its own, and opens it
+                    u.gui.mouseMove(sub.x + 2, sub.y + 2, false);
                     CHECK(open(), "the submenu closed as the pointer reached it");
                     u.gui.mouseMove(from.x + 10, below, false);   // back to the next row: it takes over
-                    CHECK(!open(), "the row under 3-Band EQ did not take over from its submenu");
+                    CHECK(!open(), "the row under Stages did not take over from its submenu");
                     u.gui.keyDown(KeyEscape, false, false);
+                    u.gui.keyDown(KeyEscape, false, false);
+                }
+                // The whole section's menu is the user's own, with its Save
+                if (u.click("pages/fx_section_preset")) {
+                    const std::vector<std::string> top = u.gui.menuLabels();
+                    CHECK(top.size() == 3 && top[0] == "None saved yet" && top[2] == "Save the effects as...", "the whole section's menu has %zu rows", top.size());
+                    u.run(2);
+                    u.shot("fx_section_menu");
+                    u.gui.keyDown(KeyEscape, false, false);
+                }
+                // Browse... beside it lists every performance with its effects: to sort, search, try and take back
+                {
+                    const std::string list = "live.fxfrom.list", name = "live.fx.section.preset_name";
+                    const double types[3] = {u.get("fx.ins.type"), u.get("fx.var.type"), u.get("fx.rev.type")};
+                    const auto first = [&](int k) {   // the top row's cell
+                        std::string row = u.data(list.c_str());
+                        row = row.substr(0, row.find('\n'));
+                        for (; k > 0; --k) row = row.substr(std::min(row.find('\t'), row.size() - 1) + 1);
+                        return row.substr(0, row.find('\t'));
+                    };
+                    u.click("pages/fx_section_browse");
+                    CHECK(u.until([&] { return u.gui.modal() == "fx_from" && first(2) == "2WayRotary"; }), "Browse... opened \"%s\", its first insertion \"%s\"", u.gui.modal().c_str(), first(2).c_str());
+                    u.run(3);
+                    u.shot("fx_from");
+                    u.click(M + "sort_reverb");
+                    CHECK(u.until([&] { return first(4) == "Basement"; }), "a click on Reverb put %s first", first(4).c_str());
+                    u.click(M + "sort_reverb");
+                    CHECK(u.until([&] { return first(4) == "White Room"; }), "another click on Reverb put %s first", first(4).c_str());
+                    u.click(M + "filter");
+                    u.typeKeys("flanger hall", "live.fxfrom.filter");
+                    const size_t every = u.data(list.c_str()).size();
+                    CHECK(u.until([&] { return u.data(list.c_str()).size() < every / 4; }), "flanger hall lists as many as before");
+                    u.run(3);
+                    u.shot("fx_from_search");
+                    Rect at;
+                    const std::string one = first(1);
+                    if (u.rect(M + "list", at)) u.clickAt(at.x + 60, at.y + 11);
+                    CHECK(u.until([&] { return u.data(name.c_str()) == one; }) && u.gui.modal() == "fx_from", "a click on %s took the effects of \"%s\"", one.c_str(), u.data(name.c_str()).c_str());
+                    u.run(3);
+                    u.shot("fx_from_picked");
+                    u.gui.keyDown(KeyDown, false, false);
+                    CHECK(u.until([&] { return u.get("fx.from") == 2; }), "the Down arrow left row %g lit", u.get("fx.from"));
+                    u.click(M + "revert");
+                    CHECK(u.until([&] { return u.get("fx.ins.type") == types[0] && u.get("fx.var.type") == types[1] && u.get("fx.rev.type") == types[2] && u.get("fx.from") == 0; }),
+                          "Revert left the types at %g, %g, %g", u.get("fx.ins.type"), u.get("fx.var.type"), u.get("fx.rev.type"));
+                    u.st->setData("live.fxfrom.filter", "");
+                    u.click(M + "close");
+                    CHECK(u.gui.modal().empty(), "Close did not close it");
                 }
                 // Filters are dragged in the same plots: across the cutoff, up and down the resonance where there is one
                 u.set("fx.rev.type", 2);   // Hall 2: HPF p4, LPF p5, both thru

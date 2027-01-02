@@ -79,7 +79,6 @@ bool FxPresets::load(const std::string& generated) {
             for (auto& e : t["presets"].items) ty.presets.push_back({e["name"].str(), words(e["values"]), e["group"].str()});
             types_[b].push_back(std::move(ty));
         }
-    for (auto& s : j["sections"].items) sections_.push_back({s["name"].str(), words(s["values"]), s["chain"].str()});
     for (int b = 0; b < kBlocks; ++b)
         if (sectionType_[b] < 0) return false;
     return types_[0].size() > 1;
@@ -174,13 +173,8 @@ std::string FxPresets::menu(int block, int type) {
     };
     const std::vector<Entry>* mine = userOf(block, type);
     if (block == kSection) {
-        if (!mine->empty()) m += "#Mine\n";
+        m += mine->empty() ? "#None saved yet\n" : "#Mine\n";
         for (auto& e : *mine) add(menuLine(e.name), e);
-        if (!sections_.empty()) m += (mine->empty() ? "" : "-\n") + std::string("#From performances, by insertion type\n");
-        for (auto& s : sections_) {
-            const size_t a = s.group.find(" / ");
-            add(menuLine(s.group.substr(0, a)) + ">" + menuLine(s.group.substr(a + 3)) + ">" + menuLine(s.name), s);
-        }
     } else {
         if (!mine) return "#No effect\n";
         const Type& t = types_[block][(size_t)type];
@@ -215,22 +209,14 @@ int FxPresets::find(int block, int type, const std::vector<int>& w, const std::s
     return firstMatch({{t.init, 0}, {t.user, 1 + t.presets.size()}, {t.presets, 1}}, applied, same);   // numbered as menu() lists them
 }
 
-// Alike in every byte the types they hold use: a slot the type has not got, or a send effect's Dry/Wet, is
-// whatever the engine left there.
+std::vector<int> FxPresets::normal(std::vector<int> v) const {
+    for (size_t i = 0; i < v.size() && i < sectionSlot_.size(); ++i)
+        if (const std::array<int, 2> s = sectionSlot_[i]; s[0] >= 0 && !written(s[0], v[(size_t)sectionType_[s[0]]], s[1])) v[i] = 0;
+    return v;
+}
+
 int FxPresets::findSection(const std::vector<int>& v, const std::string& applied) const {
-    if (v.size() != sectionParams_.size()) return -1;
-    std::vector<char> counts(v.size());
-    for (size_t i = 0; i < v.size(); ++i) {
-        const std::array<int, 2> s = sectionSlot_[i];
-        counts[i] = s[0] < 0 || written(s[0], v[(size_t)sectionType_[s[0]]], s[1]);
-    }
-    const auto same = [&](const std::vector<int>& e) {
-        if (e.size() != v.size()) return false;
-        for (size_t i = 0; i < v.size(); ++i)
-            if (counts[i] && v[i] != e[i]) return false;
-        return true;
-    };
-    return firstMatch({{userSections_, 0}, {sections_, userSections_.size()}}, applied, same);   // numbered as menu() lists them
+    return firstMatch({{userSections_, 0}}, applied, [&](const std::vector<int>& e) { return normal(e) == v; });   // numbered as menu() lists them
 }
 
 }  // namespace fsvr

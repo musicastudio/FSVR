@@ -11,12 +11,10 @@ Every insertion, variation and reverb type gets:
 - presets: the ones presets/fx/effect_presets.json has for it, named per type, with a group where the
   type has too many for one column.
 
-sections are the distinct effect sections of the factory and bonus performances: the 71 fx params,
-types included, each named after the first performance that has it.
+sectionParams are the 71 params of a performance's whole effect section, types included.
 
 Values are raw words, as the sysex table addresses them. A slot the firmware leaves unrestricted
-(0..16383) is no parameter of its type and is written as 0, so two settings differing only there
-are one.
+(0..16383) is no parameter of its type and is written as 0.
 """
 import json
 import re
@@ -25,8 +23,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ROM = ROOT / "src" / "fs1r" / "rom_tables.cpp"
-FACTORY = sorted((ROOT / "presets" / "performances").glob("*.syx"))
-BONUS = [ROOT / "presets" / "bonus" / f for f in ("1_Best_of_DX.syx", "2_Popular.syx", "3_Cyber.syx", "4_WX5.syx")]
 PARAMS = ROOT / "plugin" / "skin" / "params.json"
 SYSEX = ROOT / "plugin" / "skin" / "data" / "fs1r_sysex.json"
 PRESETS = ROOT / "presets" / "fx" / "effect_presets.json"
@@ -106,35 +102,7 @@ SYS = json.loads(SYSEX.read_text(encoding="utf-8"))
 SECTION = [p["id"] for p in params if p["id"].startswith("fx.") and p["id"] in SYS]   # the performance's effect bytes
 
 
-def word(perf, pid):
-    f = SYS[pid]
-    h, m, lo = f["a"]
-    off = m * 128 + lo        # a performance common address: its byte in the 400-byte bulk
-    v = perf[off] << 7 | perf[off + 1] if f.get("wide") else perf[off]
-    return v >> f.get("s", 0) & ((1 << f["w"]) - 1) if f.get("w") else v
-
-
-# ---- the performances ----------------------------------------------------------------------------
-
-def bulks(blob):
-    i = 0
-    while i < len(blob):
-        j = blob.index(0xF7, i)
-        d = blob[i:j + 1]
-        if len(d) == 411 and d[1] == 0x43 and d[3] == 0x5E and d[6] in (0x10, 0x11):
-            yield d[9:409]
-        i = j + 1
-
-
-PERFS = [d for f in FACTORY + BONUS for d in bulks(f.read_bytes())]
-
-
 # ---- building ------------------------------------------------------------------------------------
-
-def entry_name(names):
-    names = list(dict.fromkeys(names))
-    return names[0] + (f" (+{len(names) - 1})" if len(names) > 1 else "")
-
 
 def build():
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))
@@ -148,19 +116,8 @@ def build():
             used = sum(1 << k for k in range(16) if ROMT[b][t][0][k] != UNUSED)
             types.append({"type": t, "name": tname, "used": used, "init": norm(b, t, ROMT[b][t][1]), "presets": presets[b].get(tname, [])})
         blocks[b] = types
-    sections = {}
-    for d in PERFS:
-        v = {pid: word(d, pid) for pid in SECTION}
-        for b in BLOCKS:   # unused slots as 0, as the per-type lists have them
-            ids = [f"fx.{b}.p{k + 1}" for k in range(16)]
-            v.update(zip(ids, norm(b, v[f"fx.{b}.type"], [v[i] for i in ids])))
-        sections.setdefault(tuple(v.values()), []).append(bytes(d[:12]).decode("latin1").rstrip())
-    chain = lambda v: " / ".join(LABELS[b][v[SECTION.index(f'fx.{b}.type')]] for b in BLOCKS)
-    secs = [{"name": entry_name(u), "chain": chain(v), "values": list(v)} for v, u in sections.items()]
-    secs.sort(key=lambda s: (s["chain"], s["name"].lower()))
-    return {"_generated": "by tools/make_fx_presets.py from presets/fx/effect_presets.json, src/fs1r/rom_tables.cpp and the factory and "
-                          "bonus performances. Do not hand-edit.",
-            "sectionParams": SECTION, "blocks": blocks, "sections": secs}
+    return {"_generated": "by tools/make_fx_presets.py from presets/fx/effect_presets.json and src/fs1r/rom_tables.cpp. Do not hand-edit.",
+            "sectionParams": SECTION, "blocks": blocks}
 
 
 def rows(entries, pad):
@@ -179,7 +136,7 @@ def dump(data):
     """One entry per line, so a diff of the file reads entry by entry."""
     blocks = ",\n".join(f'  "{b}": [\n' + ",\n".join(map(type_text, data["blocks"][b])) + "\n  ]" for b in BLOCKS)
     return (f'{{\n "_generated": {json.dumps(data["_generated"])},\n "sectionParams": {json.dumps(data["sectionParams"])},\n'
-            f' "blocks": {{\n{blocks}\n }},\n "sections": [\n{rows(data["sections"], "  ")}\n ]\n}}\n')
+            f' "blocks": {{\n{blocks}\n }}\n}}\n')
 
 
 def main():
@@ -192,7 +149,7 @@ def main():
         return 0
     OUT.write_text(text, encoding="utf-8", newline="\n")
     counts = {b: sum(len(t.get("presets", [])) for t in d["blocks"][b]) for b in BLOCKS}
-    print(f"wrote {OUT.relative_to(ROOT)}: {counts} effect presets, {len(d['sections'])} sections of {len(PERFS)} performances")
+    print(f"wrote {OUT.relative_to(ROOT)}: {counts} effect presets")
     return 0
 
 

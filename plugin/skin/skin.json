@@ -62,6 +62,7 @@
   "select_fill": "#82ca9cff",
   "message_fill": "#1e2728ff",
   "message_edge": "#96a6aeff",
+  "dialog_ground": "#819297ff",
   "dialog_rim": "#1b2425ff",
   "dialog_title_fill": "#232a2bff",
   "dialog_title_line": "#5d6d6eff",

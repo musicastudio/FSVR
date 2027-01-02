@@ -8,7 +8,7 @@ They are committed rather than built, so the plugin needs no Python at build tim
 |---|---|---|
 | `parameterDescriptions_fs1r.json` | none, written once | the Data List MIDI tables: 893 parameters with sysex addresses and bit layouts. The skin's params were made from it, and it is no longer regenerated |
 | `Yamaha FS1R.synpack`, `FS1R Bonus.synpack` and `Templates.synpack` | `tools/make_packs.py` | the plug-in's built-in banks as sound packs (synp's `format.md`, 7.2): the FS1R's 1408 voices, 384 performances and 90 Fseqs in `presets/` by preset bank, `presets/bonus` by set, `presets/templates.syx`, and the details and covers in `plugin/packs`. The renderers and `tests/check_presets.py` read them too |
-| `fs1r_fx_presets.json` | `tools/make_fx_presets.py` | the Effects page's Preset menus: the firmware's type defaults from `src/fs1r/rom_tables.cpp`, the presets in `presets/fx/effect_presets.json`, and every distinct effect section of the factory and bonus performances |
+| `fs1r_fx_presets.json` | `tools/make_fx_presets.py` | the Effects page's Preset menus: the firmware's type defaults from `src/fs1r/rom_tables.cpp` and the presets in `presets/fx/effect_presets.json` |
 | `contributors.txt` | `tools/contributors.py` | GitHub's contributor list for the repository, less jameshansen, rgwan, WouterVanNifterick, mkruselj (credited by name above it) and bots: the About box's credit line. The build workflow runs it before every build |
 
 To change what is in one of these, change the generator or its source and re-run it. `tests/check_presets.py` reads the banks back and runs under `build.bat test`, so a stale or hand-edited file fails the build.

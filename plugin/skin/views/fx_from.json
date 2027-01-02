@@ -1,0 +1,711 @@
+{
+ "size": [
+  740,
+  500
+ ],
+ "focus": "filter",
+ "fill": {
+  "colour": "@dialog_ground"
+ },
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "title_bar",
+   "rect": [
+    0,
+    0,
+    740,
+    30
+   ],
+   "layer": 1,
+   "fill": {
+    "colour": "@dialog_title_fill"
+   },
+   "text": {
+    "text": "Load Effects from Performance",
+    "font": "caption_white_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    12,
+    1,
+    40,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "title_line",
+   "rect": [
+    0,
+    30,
+    740,
+    1
+   ],
+   "layer": 1,
+   "fill": {
+    "colour": "@dialog_title_line"
+   }
+  },
+  {
+   "type": "button",
+   "name": "close_x",
+   "rect": [
+    710,
+    2,
+    26,
+    26
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/dark_part"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "X",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "action": {
+    "modal": ""
+   },
+   "tip": "Close"
+  },
+  {
+   "type": "plate",
+   "name": "body",
+   "rect": [
+    12,
+    38,
+    716,
+    414
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "backgrounds/library_stripes"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "rim_top",
+   "rect": [
+    0,
+    0,
+    740,
+    1
+   ],
+   "layer": 7,
+   "fill": {
+    "colour": "@dialog_rim"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "rim_bottom",
+   "rect": [
+    0,
+    499,
+    740,
+    1
+   ],
+   "layer": 7,
+   "fill": {
+    "colour": "@dialog_rim"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "rim_left",
+   "rect": [
+    0,
+    0,
+    1,
+    500
+   ],
+   "layer": 7,
+   "fill": {
+    "colour": "@dialog_rim"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "rim_right",
+   "rect": [
+    739,
+    0,
+    1,
+    500
+   ],
+   "layer": 7,
+   "fill": {
+    "colour": "@dialog_rim"
+   }
+  },
+  {
+   "type": "textbox",
+   "name": "filter",
+   "rect": [
+    16,
+    42,
+    480,
+    25
+   ],
+   "layer": 3,
+   "fill": {
+    "colour": "@field_fill"
+   },
+   "key": "live.fxfrom.filter",
+   "editable": true,
+   "editOn": "click",
+   "commit": "typing",
+   "clear": true,
+   "text": {
+    "text": "",
+    "font": "library_field_white_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    7,
+    0,
+    7,
+    2
+   ],
+   "tip": "Shows the performances that hold each of these words in their name, effect types, tags, author or bank: flanger hall"
+  },
+  {
+   "type": "plate",
+   "name": "count",
+   "rect": [
+    506,
+    42,
+    180,
+    25
+   ],
+   "layer": 3,
+   "text": {
+    "text": "{data:live.fxfrom.count|}",
+    "font": "library_header_white_11",
+    "align": "right",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "button",
+   "name": "starred",
+   "rect": [
+    697,
+    44,
+    20,
+    22
+   ],
+   "layer": 3,
+   "param": "fx.from.starred",
+   "toggle": true,
+   "fill": {
+    "image": "library/star_filter"
+   },
+   "tip": "Shows only the starred performances"
+  },
+  {
+   "type": "button",
+   "name": "sort_name",
+   "rect": [
+    12,
+    72,
+    146,
+    22
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Performance",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:sort:name"
+    }
+   },
+   "tip": "Sorts by this column; again, the other way round"
+  },
+  {
+   "type": "plate",
+   "name": "arrow_name_up",
+   "rect": [
+    127,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_up_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 0
+   }
+  },
+  {
+   "type": "plate",
+   "name": "arrow_name_down",
+   "rect": [
+    127,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_down_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 1
+   }
+  },
+  {
+   "type": "button",
+   "name": "sort_insertion",
+   "rect": [
+    158,
+    72,
+    118,
+    22
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Insertion",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:sort:insertion"
+    }
+   },
+   "tip": "Sorts by this column; again, the other way round"
+  },
+  {
+   "type": "plate",
+   "name": "arrow_insertion_up",
+   "rect": [
+    243,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_up_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 2
+   }
+  },
+  {
+   "type": "plate",
+   "name": "arrow_insertion_down",
+   "rect": [
+    243,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_down_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 3
+   }
+  },
+  {
+   "type": "button",
+   "name": "sort_variation",
+   "rect": [
+    276,
+    72,
+    118,
+    22
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Variation",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:sort:variation"
+    }
+   },
+   "tip": "Sorts by this column; again, the other way round"
+  },
+  {
+   "type": "plate",
+   "name": "arrow_variation_up",
+   "rect": [
+    363,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_up_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 4
+   }
+  },
+  {
+   "type": "plate",
+   "name": "arrow_variation_down",
+   "rect": [
+    363,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_down_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 5
+   }
+  },
+  {
+   "type": "button",
+   "name": "sort_reverb",
+   "rect": [
+    394,
+    72,
+    112,
+    22
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Reverb",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:sort:reverb"
+    }
+   },
+   "tip": "Sorts by this column; again, the other way round"
+  },
+  {
+   "type": "plate",
+   "name": "arrow_reverb_up",
+   "rect": [
+    463,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_up_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 6
+   }
+  },
+  {
+   "type": "plate",
+   "name": "arrow_reverb_down",
+   "rect": [
+    463,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_down_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 7
+   }
+  },
+  {
+   "type": "button",
+   "name": "sort_bank",
+   "rect": [
+    506,
+    72,
+    170,
+    22
+   ],
+   "layer": 5,
+   "text": {
+    "text": "Bank",
+    "font": "library_header_white_11",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:sort:bank"
+    }
+   },
+   "tip": "Sorts by this column; again, the other way round"
+  },
+  {
+   "type": "plate",
+   "name": "arrow_bank_up",
+   "rect": [
+    558,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_up_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 8
+   }
+  },
+  {
+   "type": "plate",
+   "name": "arrow_bank_down",
+   "rect": [
+    558,
+    76,
+    9,
+    14
+   ],
+   "layer": 6,
+   "fill": {
+    "image": "buttons/step_down_inv"
+   },
+   "showIf": {
+    "param": "fx.from.sort",
+    "equals": 9
+   }
+  },
+  {
+   "type": "list",
+   "name": "list",
+   "rect": [
+    12,
+    96,
+    716,
+    356
+   ],
+   "layer": 4,
+   "columns": [
+    {
+     "width": 0
+    },
+    {
+     "width": 146
+    },
+    {
+     "width": 118
+    },
+    {
+     "width": 118
+    },
+    {
+     "width": 112
+    },
+    {
+     "width": 170
+    },
+    {
+     "width": 24,
+     "image": "library/star",
+     "tileCell": true,
+     "lookup": "live.star.fxfrom",
+     "click": "live.star.click.fxfrom",
+     "steps": 1,
+     "min": "fx.from.starred"
+    }
+   ],
+   "param": "fx.from",
+   "values": [],
+   "rows": [],
+   "scroll": {
+    "track": "scrollbars/list_track",
+    "thumb": "scrollbars/library_thumb_flat",
+    "width": 14
+   },
+   "rowHeight": 23,
+   "rowGap": 2,
+   "rowFill": "@row_fill",
+   "gapFill": "@gap_fill",
+   "selectFill": "@select_fill",
+   "row": {
+    "font": "library_row_white_12",
+    "valign": "middle"
+   },
+   "selectRow": {
+    "font": "library_row_black_12",
+    "valign": "middle"
+   },
+   "pad": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "dataRows": {
+    "key": "live.fxfrom.list",
+    "first": 1,
+    "row": [
+     "{1}",
+     "{2}",
+     "{3}",
+     "{4}",
+     "{5}",
+     "{6}",
+     ""
+    ]
+   },
+   "view": "live.fxfrom.view",
+   "empty": "{data:live.fxfrom.empty}"
+  },
+  {
+   "type": "button",
+   "name": "revert",
+   "rect": [
+    496,
+    464,
+    112,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Revert",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:revert"
+    }
+   },
+   "tip": "Brings back the effects as they were when this opened"
+  },
+  {
+   "type": "button",
+   "name": "close",
+   "rect": [
+    616,
+    464,
+    112,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Close",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "modal": ""
+   },
+   "tip": "Keeps the effects you hear"
+  }
+ ]
+}

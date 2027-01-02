@@ -147,15 +147,14 @@ def check_fx_presets(fails):
         fresh = gen.dump(gen.build())
     except SystemExit as e:
         fails.append(f"tools/make_fx_presets.py stopped: {e}")
-        return 0, 0
+        return 0
     text = FX.read_text(encoding="utf-8")
     if text != fresh:
         fails.append(f"{FX.name} is not what tools/make_fx_presets.py writes now; run it")
     d = json.loads(text)
-    width = {p["id"]: (p["min"], p["max"]) for p in gen.params}
-    count, clamped = 0, set()
+    count = 0
 
-    def inside(block, t, values, where, strict):
+    def inside(block, t, values, where):
         ranges = gen.ROMT[block][t][0]
         for k, v in enumerate(values):
             lo, hi = ranges[k]
@@ -163,10 +162,7 @@ def check_fx_presets(fails):
                 if v != 0:
                     fails.append(f"{where}: slot {k + 1}, no parameter of the type, is {v}, not 0")
             elif not lo <= v <= hi:
-                pmin, pmax = width[f"fx.{block}.p{k + 1}"]
-                if strict or not pmin <= v <= pmax:
-                    fails.append(f"{where}: slot {k + 1} is {v}, outside {lo}..{hi}")
-                clamped.add((block, t, tuple(values)))
+                fails.append(f"{where}: slot {k + 1} is {v}, outside {lo}..{hi}")
 
     for b in gen.BLOCKS:
         for t in d["blocks"][b][1:]:
@@ -176,15 +172,10 @@ def check_fx_presets(fails):
                 if e["name"] in names or len(e["name"]) > 18:
                     fails.append(f"{where} is there twice, or longer than 18 characters")
                 names.append(e["name"])
-                inside(b, t["type"], e["values"], where, True)
+                inside(b, t["type"], e["values"], where)
                 count += 1
-            inside(b, t["type"], t["init"], f"{b} {t['name']} init", True)
-    at = {p: i for i, p in enumerate(d["sectionParams"])}
-    for s in d["sections"]:
-        for b in gen.BLOCKS:
-            t = s["values"][at[f"fx.{b}.type"]]
-            inside(b, t, [s["values"][at[f"fx.{b}.p{k + 1}"]] for k in range(16)], f"section {s['name']!r} {b}", False)
-    return count, len(clamped)
+            inside(b, t["type"], t["init"], f"{b} {t['name']} init")
+    return count
 
 
 def main():
@@ -193,7 +184,7 @@ def main():
     check_voices(fails, voices)
     check_performances(fails, performances)
     check_fseqs(fails, fseqs)
-    fx, clamped = check_fx_presets(fails)
+    fx = check_fx_presets(fails)
 
     for f in fails:
         print("check_presets: " + f)
@@ -201,8 +192,7 @@ def main():
         print("check_presets: the bundled bank and its index have drifted")
         return 1
     print(f"check_presets: {len(voices)} voices, {len(performances)} performances and {len(fseqs)} Fseqs; names, checksums, "
-          f"bank boundaries and dump shapes all match; {fx} effect presets "
-          f"fit, {clamped} of the performances' settings with a byte the firmware clamps")
+          f"bank boundaries and dump shapes all match; {fx} effect presets fit")
     return 0
 
 

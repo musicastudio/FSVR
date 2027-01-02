@@ -37901,6 +37901,31 @@
   "host": false
  },
  {
+  "id": "fx.from",
+  "name": "Effects From",
+  "min": 0,
+  "max": 1048576,
+  "steps": 1048576,
+  "host": false
+ },
+ {
+  "id": "fx.from.sort",
+  "name": "Effects From Sort",
+  "min": 0,
+  "max": 9,
+  "default": 2,
+  "steps": 9,
+  "host": false
+ },
+ {
+  "id": "fx.from.starred",
+  "name": "Effects From Starred",
+  "min": 0,
+  "max": 1,
+  "steps": 1,
+  "host": false
+ },
+ {
   "id": "perf.step",
   "name": "Performance Step",
   "min": -1048576,

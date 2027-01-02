@@ -1336,7 +1336,7 @@
     "image": "buttons/dropdown_small"
    },
    "text": {
-    "text": "{data:live.fx.section.preset_name|Effects from...}",
+    "text": "{data:live.fx.section.preset_name|No effects}",
     "font": "value_dark_12",
     "valign": "middle"
    },
@@ -1353,13 +1353,50 @@
    "param": "fx.section.preset",
    "itemsData": "live.fx.section.presets",
    "perColumn": 36,
-   "tip": "All three effects and the EQ at once, types and all: as a performance has them, or as you saved them"
+   "tip": "The effects you saved: all three and the EQ at once, types and all. It names what plays, the performance's or your own"
+  },
+  {
+   "type": "button",
+   "name": "fx_section_browse",
+   "rect": [
+    318,
+    29,
+    68,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Browse...",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "from:open"
+    }
+   },
+   "tip": "Load Effects from Performance: lists every performance with its effects, to sort, search and try"
   },
   {
    "type": "button",
    "name": "fx_section_random",
    "rect": [
-    318,
+    390,
     29,
     62,
     22
@@ -1390,7 +1427,7 @@
      "fxp.request": "random:section"
     }
    },
-   "tip": "Another of the menu's settings at random: all three effects and the EQ, types and all"
+   "tip": "The effects of another performance, or of your own, at random: all three and the EQ, types and all"
   },
   {
    "type": "button",

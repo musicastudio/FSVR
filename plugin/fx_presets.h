@@ -1,10 +1,10 @@
-// The Effects page's preset menus: what a type's Preset dropdown and the Effects From dropdown list, what
-// each choice writes, and the name of the setting the effect has now. A preset is only the raw words of
+// The Effects page's preset menus: what a type's Preset dropdown and the whole section's list, what each
+// choice writes, and the name of the setting the effect has now. A preset is only the raw words of
 // the performance's effect bytes, as a hardware editor would send them; nothing here renders.
 //
 // The lists come from plugin/generated/fs1r_fx_presets.json (tools/make_fx_presets.py): per insertion,
-// variation and reverb type the firmware's own values and its presets, grouped where a type has many;
-// and every distinct effect section of the factory and bonus performances. The user's own are kept in FxPresets.json beside the options.
+// variation and reverb type the firmware's own values and its presets, grouped where a type has many.
+// The user's own, and their whole sections, are kept in FxPresets.json beside the options.
 #pragma once
 #include <array>
 #include <string>
@@ -15,7 +15,7 @@ namespace fsvr {
 class FxPresets {
 public:
     static constexpr int kBlocks = 3;                  // insertion, variation, reverb, as Block numbers them
-    static constexpr int kSection = kBlocks;           // the Effects From menu, where a block number is asked
+    static constexpr int kSection = kBlocks;           // the whole section's menu, where a block number is asked
     static const char* const kBlock[kBlocks + 1];      // "ins", "var", "rev", "section": the params' middle word
     static constexpr int kDryWet = 9;                  // a type's Dry/Wet slot, which the variation and reverb hold at full wet
 
@@ -23,7 +23,7 @@ public:
     struct Entry {
         std::string name;
         std::vector<int> values;
-        std::string group;             // the submenu it is in, "" for none; a section's chain
+        std::string group;             // the submenu it is in, "" for none
     };
 
     static int blockOf(const std::string& menu);       // its number in kBlock, -1 for anything else
@@ -52,8 +52,10 @@ public:
     int sectionType(int block) const { return sectionType_[block]; }   // where the block's type is among sectionParams()
     // The i-th section param's block and slot when it is one of a type's sixteen words, else {-1, -1}.
     std::array<int, 2> sectionSlot(size_t i) const { return sectionSlot_[i]; }
-    // Which choice of Effects From has these values, one per sectionParams(): the one last applied, else the
-    // user's, else the performances' first. -1 when none has.
+    // A section's values, one per sectionParams(), with 0 for those that say nothing: a slot its type has not got, or a
+    // send effect's Dry/Wet, which hold whatever the engine left there. Two sections are the same when these are.
+    std::vector<int> normal(std::vector<int> v) const;
+    // Which of the user's sections these normal() values are: the one last applied, else the first. -1 for none.
     int findSection(const std::vector<int>& v, const std::string& applied) const;
 
     void addUser(int block, int type, const std::string& name, const std::vector<int>& values);   // a section with block kSection, type 0
@@ -72,7 +74,6 @@ private:
     std::vector<std::string> sectionParams_;
     std::vector<std::array<int, 2>> sectionSlot_;
     int sectionType_[kBlocks] = {-1, -1, -1};
-    std::vector<Entry> sections_;                      // the performances', grouped by chain
     std::vector<Entry> userSections_;
     std::vector<Entry> choices_[kBlocks + 1];          // the last menu built, per block and the sections
     std::vector<Entry>* userOf(int block, int type);   // the user's list for a type, or the sections; null for none

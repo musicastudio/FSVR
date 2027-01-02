@@ -634,17 +634,18 @@ private:
     int P(const std::string& id) const { return st.indexOf(id); }
     int perfProgram = -1, perfBank = -1, perfUser = -1, perfStep = -1, fseqBank = -1, fseqNumber = -1, fseqUser = -1, fseqPart = -1, fseqPos = -1, panic = -1;
     // The Effects page's preset menus (fx_presets.h), in FxPresets' order: insertion, variation, reverb, then the
-    // Effects From menu. A menu choice sets its preset param to the choice's number.
+    // whole section's menu. A menu choice sets its preset param to the choice's number.
     FxPresets fxp;
     int fxPreset[FxPresets::kBlocks + 1] = {-1, -1, -1, -1};
     int fxType[FxPresets::kBlocks + 1] = {-1, -1, -1, -1}, fxSlot[FxPresets::kBlocks][16];   // a section has no type
     std::vector<int> fxSectionParams;                 // fxp.sectionParams() as param indices
     int fxShownType[FxPresets::kBlocks] = {-1, -1, -1};
     std::vector<int> fxShown[FxPresets::kBlocks];
-    std::string fxApplied[FxPresets::kBlocks + 1];   // the name of what a menu last wrote, for the caption; the section's last
-    std::vector<int> fxSectionShown;                  // the section the caption names
+    std::array<std::string, FxPresets::kBlocks + 1> fxApplied;   // the name of what a menu last wrote, for the caption; the section's last
     std::mt19937 fxRandom{std::random_device{}()};    // Random's pick
     bool fxMenusStale = true, fxStale = true;         // the menus, and the captions and marks, are to be written again
+    int fxFromRow = -1, fxFromStarred = -1;           // Load Effects from Performance: the row lit or clicked, its star filter,
+    int fxFromSort = -1;                              // and twice the column of kFxColumns it is sorted by, and 1 more for the other way round
     int partBank[4], partProgram[4], partUser[4], morphX[4], morphY[4], jitterX[4], jitterY[4], morphSeed[4], morphEdit[4];
     int browseBank = -1, browseAll = -1, browseCategory = -1, browsePerf = -1, browseFseq = -1, browseVoice[4], knob[4];
     int browseSimilar[2] = {-1, -1}, browseStarred = -1, browseFiltered = -1;
@@ -705,6 +706,12 @@ private:
         bool operator==(const Target& o) const { return kind == o.kind && user == o.user && factory == o.factory; }
     };
     std::vector<Target> browsed[3];    // the browser's rows: performances, voices, Fseqs
+    struct FxPick {                    // the effects last taken whole, from a performance or the user's own
+        std::vector<int> values;       // as FxPresets::normal has them
+        Target from, on;               // the performance they are of (kind -1: the user's own), and the one loaded then
+    } fxPick;
+    std::vector<int> fxSectionShown;   // the section the caption names, and the performance loaded then
+    Target fxSectionOn;
     LibrarySearch search;              // the worker's
     std::string searched;              // the text it was last asked for
     std::vector<uint8_t> fseqShown;    // the Fseq the page's display last had
@@ -744,6 +751,7 @@ private:
         fseqBank = P("fseq.bank"); fseqNumber = P("fseq.number"); fseqUser = P("fseq.user"); fseqPart = P("fseq.part"); fseqPos = P("fseq.position");
         panic = P("gui.panic");
         for (int b = 0; b <= FxPresets::kSection; ++b) fxPreset[b] = P(std::string("fx.") + FxPresets::kBlock[b] + ".preset");
+        fxFromRow = P("fx.from"); fxFromStarred = P("fx.from.starred"); fxFromSort = P("fx.from.sort");
         for (int b = 0; b < FxPresets::kBlocks; ++b) {
             const std::string blk = std::string("fx.") + FxPresets::kBlock[b];
             fxType[b] = P(blk + ".type");
@@ -1081,7 +1089,10 @@ private:
             {
                 std::lock_guard<std::mutex> g(ctl);
                 starClicks();
-                if (search.poll()) writeRows();
+                if (search.poll()) {
+                    writeRows();
+                    if (fxFromAsked) fxFromAsk();
+                }
                 if (tagsLook != search.changes()) tagsLook = search.changes(), listTags();
             }
             if (n % 2 == 0) harmonics();
@@ -1365,6 +1376,8 @@ private:
         }
         for (int b = 0; b <= FxPresets::kSection; ++b)
             if (moved(fxPreset[b])) fxApply(b, (size_t)std::lround(get(fxPreset[b])));
+        if (moved(fxFromRow)) fxFromTake((size_t)get(fxFromRow));
+        if (fxFromAsked && (moved(fxFromStarred) | (st.data("live.fxfrom.filter") != fxFromText))) fxFromAsk();
         if (moved(browseFocus) && get(browseFocus) >= 1) {
             focus((int)get(browseFocus) - 1);
             put(browseFocus, 0);
@@ -2398,7 +2411,10 @@ private:
         search.find("colours", valueOf({{"marks", colours}}));
         search.find("junk", valueOf({{"junk", Value::string("only")}}));
         search.find("stars", valueOf({{"starred", Value::boolean(true)}}));
-        const bool open = search.open(optionsFile(""), lib.dir, std::move(files), read, factory, err);
+        fsvr::EffectTypes effects;
+        for (int b = 0; b < FxPresets::kBlocks; ++b)
+            for (int t = 0; t < fxp.types(b); ++t) effects[(size_t)b].push_back(fxp.typeName(b, t));
+        const bool open = search.open(optionsFile(""), lib.dir, std::move(files), read, factory, effects, err);
         std::lock_guard<std::mutex> g(ctl);
         readNames();
         if (!open) message("No search and no stars: " + err);
@@ -2430,14 +2446,14 @@ private:
 
     // A star clicked: "code<TAB>1<TAB>count". The count is new with each click, so a click is taken once by its value and the
     // key is never cleared, which would race the editor writing the next one.
-    std::string clickSeen[3];
+    std::string clickSeen[4];
     void starClicks() {
-        static const char* keys[3] = {"live.star.click.perf", "live.star.click.voice", "live.star.click.fseq"};
-        for (int kind = 0; kind < 3; ++kind) {
-            const std::string click = st.data(keys[kind]);
-            if (click.empty() || click == clickSeen[kind]) continue;
-            clickSeen[kind] = click;
-            toggleStar(targetOf(kind, click.substr(0, click.find('\t'))));
+        static const char* keys[4] = {"live.star.click.perf", "live.star.click.voice", "live.star.click.fseq", "live.star.click.fxfrom"};
+        for (int k = 0; k < 4; ++k) {
+            const std::string click = st.data(keys[k]);
+            if (click.empty() || click == clickSeen[k]) continue;
+            clickSeen[k] = click;
+            toggleStar(targetOf(k % 3, click.substr(0, click.find('\t'))));
         }
     }
 
@@ -2659,8 +2675,8 @@ private:
     }
 
     // Under ctl: each block's menu follows its type, and its caption and mark the setting it holds, whoever set it
-    // (a menu, a knob, a performance, the host): "Custom" when no entry has those values. Effects From's follow
-    // the section the same way, and it shows its own name while every effect is off.
+    // (a menu, a knob, a performance, the host): "Custom" when no entry has those values. The whole section's follow
+    // fxShowSection.
     void fxFollow() {
         for (int b = 0; b < FxPresets::kBlocks; ++b) {
             const int t = fxTypeNow(b);
@@ -2671,12 +2687,7 @@ private:
             fxShown[b] = std::move(w);
         }
         if (fxMenusStale) st.setData("live.fx.section.presets", fxp.menu(FxPresets::kSection, 0));
-        if (std::vector<int> v = fxSection(); v != fxSectionShown || fxStale) {
-            bool off = true;
-            for (int b = 0; b < FxPresets::kBlocks; ++b) off &= fxTypeNow(b) == 0;
-            fxShow(FxPresets::kSection, fxp.findSection(v, fxApplied[FxPresets::kSection]), off ? "" : "Custom");
-            fxSectionShown = std::move(v);
-        }
+        if (std::vector<int> v = fxp.normal(fxSection()); v != fxSectionShown || fxStale || !(nowPlaying(0) == fxSectionOn)) fxShowSection(std::move(v));
         fxMenusStale = fxStale = false;
     }
 
@@ -2686,7 +2697,8 @@ private:
         if (!c) return;
         if (b == FxPresets::kSection) {
             fxApplySection(c->values);
-            message("Effects from \"" + c->name + "\"");
+            fxPick = {fxp.normal(c->values), {}, nowPlaying(0)};
+            message("Effects \"" + c->name + "\"");
         } else {
             for (int k = 0; k < 16; ++k)
                 if (fxp.written(b, fxTypeNow(b), k)) fxChoose(fxSlot[b][k], c->values[(size_t)k]);
@@ -2695,11 +2707,184 @@ private:
         fxStale = true;   // also when the choice moved no value
     }
 
+    // The whole section's caption: what it was last taken from, while that performance stays loaded; else the performance
+    // loaded, while its effects are as it has them; else the first of the user's own with these values. The popup lights
+    // the performance named.
+    void fxShowSection(std::vector<int> now) {
+        const Target loaded = nowPlaying(0);
+        const Item* perf = itemOf(loaded);
+        const std::string& last = fxApplied[FxPresets::kSection];
+        const int mine = fxp.findSection(now, last);
+        const bool picked = !last.empty() && loaded == fxPick.on && now == fxPick.values;
+        bool off = true;
+        for (int b = 0; b < FxPresets::kBlocks; ++b) off &= fxTypeNow(b) == 0;
+        int own = -1;
+        std::string name = off ? "" : "Custom";
+        fxLit = {};
+        if (picked && fxPick.from.kind == 0) name = last, fxLit = fxPick.from;
+        else if (picked && mine >= 0) own = mine;
+        else if (perf && fxSectionOf(*perf) == now) name = trimmed(perf->name), fxLit = loaded;
+        else own = mine;
+        fxShow(FxPresets::kSection, own, name.c_str());
+        fxFromLight();
+        fxSectionShown = std::move(now);
+        fxSectionOn = loaded;
+    }
+
+    // A performance's whole section, as the params would hold it.
+    std::vector<int> fxSectionOf(const Item& perf) const {
+        std::vector<int> v;
+        for (int i : fxSectionParams) {
+            if (i < 0) { v.push_back(0); continue; }
+            const Field& f = fields[(size_t)i];
+            const hollow::ParamDef& d = st.def((size_t)i);
+            v.push_back(f.toRaw(std::clamp(f.toPlain(f.word(perf.data())), d.min, d.max)));   // some hold a value past their type's range
+        }
+        return fxp.normal(std::move(v));
+    }
+
+    // A performance's effects, types and all, into the params. Under ctl.
+    void fxTake(const Target& t) {
+        const Item* perf = itemOf(t);
+        if (!perf) return;
+        const std::vector<int> v = fxSectionOf(*perf);
+        fxApplySection(v);
+        fxPick = {v, t, nowPlaying(0)};
+        fxApplied[FxPresets::kSection] = trimmed(perf->name);
+        fxStale = true;
+        message("Effects from \"" + trimmed(perf->name) + "\"");
+    }
+
+    // Random: the effects of any performance but the junk, or any of the user's own, each setting once however many have it,
+    // and never the one it has.
+    void fxAny() {
+        std::map<std::vector<int>, std::pair<Target, size_t>> all;   // the performance, or the user's own by number
+        for (size_t n = 0; n < fxp.choices(FxPresets::kSection); ++n) all.emplace(fxp.normal(fxp.choice(FxPresets::kSection, n)->values), std::pair{Target{}, n});
+        const auto add = [&](const Target& t) {
+            if (!itemOf(t)->ofVoice && markOf(keyOf(t)) != kJunk) all.emplace(fxSectionOf(*itemOf(t)), std::pair{t, size_t(0)});
+        };
+        for (int i = 0; itemOf({0, 0, i}); ++i) add({0, 0, i});
+        for (int n = 1; itemOf({0, n, -1}); ++n) add({0, n, -1});
+        all.erase(fxp.normal(fxSection()));
+        if (all.empty()) return;
+        const auto& [from, mine] = std::next(all.begin(), (std::ptrdiff_t)std::uniform_int_distribution<size_t>(0, all.size() - 1)(fxRandom))->second;
+        if (from.kind < 0) fxApply(FxPresets::kSection, mine);
+        else fxTake(from);
+    }
+
+    // ---- Load Effects from Performance (views/fx_from.json): every performance with its effect types, which synp finds and sorts
+
+    Target fxLit;                         // the performance the section is of, kind -1 for none
+    struct FxRow { Target preset; std::string key; };
+    std::vector<FxRow> fxRows;            // the list's
+    std::string fxFromText;               // the text it was last asked for
+    int fxFromAsked = 0;                  // the last request, the only one whose answer counts; 0 until it was opened
+    struct {
+        std::vector<int> values;
+        std::array<std::string, FxPresets::kBlocks + 1> applied;
+        FxPick pick;
+    } fxWas;                              // the effects as they were when it opened, for its Revert
+
+    // Its columns, as synp sorts by them; the rows alike in one go by the effects in turn, and then by name.
+    static constexpr std::pair<const char*, const char*> kFxColumns[] = {
+        {"name", "name"}, {"insertion", "tag:insertion"}, {"variation", "tag:variation"}, {"reverb", "tag:reverb"}, {"bank", "pack"}};
+
+    void fxFromRequest(const std::string& r) {   // "open"; "revert"; "sort:<column>", the other way round when it is that column's already
+        if (r == "open") {
+            fxWas = {fxSection(), fxApplied, fxPick};
+            fxFromAsk();
+            search.call(valueOf({{"op", Value::string("refresh")}}), [](const Value&) {});   // another version of FSVR may have written the catalog since, without these tags
+            st.setData("hollow.modal", "fx_from");
+        } else if (r == "revert" && !fxWas.values.empty()) {
+            fxApplySection(fxWas.values);
+            fxApplied = fxWas.applied;
+            fxPick = fxWas.pick;
+            fxStale = true;
+            message("The effects are as they were");
+        } else if (r.rfind("sort:", 0) == 0) {
+            for (int c = 0; c < (int)std::size(kFxColumns); ++c)
+                if (r.substr(5) == kFxColumns[c].first) put(fxFromSort, get(fxFromSort) == 2 * c ? 2 * c + 1 : 2 * c);
+            fxFromAsk();
+        }
+    }
+
+    void fxFromAsk() {
+        fxFromText = st.data("live.fxfrom.filter");
+        const int by = (int)get(fxFromSort), column = by / 2;
+        std::vector<std::string> tags(std::begin(fsvr::kEffectTags), std::end(fsvr::kEffectTags)), sort{(by % 2 ? "-" : "") + std::string(kFxColumns[column].second)};
+        for (int c : {1, 2, 3, 0})
+            if (c != column) sort.push_back(kFxColumns[c].second);
+        fxFromPage(valueOf({{"kind", Value::string("performance")}, {"entries", Value::boolean(true)}, {"text", Value::string(fxFromText)},
+                            {"tagWords", Value::strings(tags)}, {"sort", Value::strings(sort)}, {"starred", Value::boolean(get(fxFromStarred) != 0)}}),
+                   ++fxFromAsked, std::make_shared<std::vector<Value>>());
+    }
+
+    // synp answers a page at a time; the last one writes the list.
+    void fxFromPage(Value query, int asked, std::shared_ptr<std::vector<Value>> rows) {
+        static constexpr size_t kPage = 10000;   // the most it answers at once
+        const Value request = valueOf({{"op", Value::string("search")}, {"query", query}, {"fold", Value::boolean(false)}, {"tags", Value::boolean(true)},
+                                       {"offset", Value::number((double)rows->size())}, {"limit", Value::number((double)kPage)}});
+        search.call(request, [this, query, asked, rows](const Value& answer) {
+            if (asked != fxFromAsked) return;
+            const Value* ok = answer.get("ok");
+            const std::vector<Value>* page = ok ? &ok->get("rows")->items : nullptr;
+            if (page) rows->insert(rows->end(), page->begin(), page->end());
+            if (page && page->size() == kPage) return fxFromPage(query, asked, rows);
+            fxFromList(*rows, failure(answer));
+        });
+    }
+
+    void fxFromList(const std::vector<Value>& rows, const std::string& failed) {
+        std::multimap<std::string, Target> presets;   // by key: two banks can hold the same one
+        for (int i = 0; itemOf({0, 0, i}); ++i) presets.emplace(keyOf(Target{0, 0, i}), Target{0, 0, i});
+        for (int n = 1; itemOf({0, n, -1}); ++n)
+            if (!itemOf({0, n, -1})->ofVoice) presets.emplace(keyOf(Target{0, n, -1}), Target{0, n, -1});
+        const auto bankOf = [&](const Target& t) { return refOf(t) ? lib.banks[(size_t)refOf(t)->bank].name : factory.name; };
+        std::string out, stars;
+        fxRows.clear();
+        for (const Value& row : rows) {
+            const std::string key = row.get("key")->str(), bank = row.get("packTitle")->str();
+            const auto [from, end] = presets.equal_range(key);
+            if (from == end) continue;   // the library has changed since: it is asked again
+            auto at = std::find_if(from, end, [&](const auto& p) { return bankOf(p.second) == bank; });
+            if (at == end) at = from;
+            std::string types[3];
+            for (const Value& tag : row.get("tags")->items)
+                for (int b = 0; b < 3; ++b)
+                    if (types[b].empty() && tag.get("key")->str() == fsvr::kEffectTags[b]) types[b] = tag.get("value")->str();
+            const std::string code = codeOf(at->second);
+            out += code + "\t" + row.get("name")->str() + "\t" + types[0] + "\t" + types[1] + "\t" + types[2] + "\t" + bank + "\n";
+            if (row.get("star")->b) stars += code + "\t1\n";
+            fxRows.push_back({at->second, key});
+            presets.erase(at);
+        }
+        st.setData("live.fxfrom.list", out);
+        st.setData("live.star.fxfrom", stars);
+        st.setData("live.fxfrom.count", std::to_string(fxRows.size()) + (fxRows.size() == 1 ? " performance" : " performances"));
+        st.setData("live.fxfrom.empty", !failed.empty() ? failed : fxFromText.empty() && get(fxFromStarred) == 0 ? "No performances" : "Nothing matches");
+        fxFromLight();
+        st.setData("live.fxfrom.view", std::to_string((int)get(fxFromSort)) + " " + fxFromText);   // last: another view starts from its top
+    }
+
+    void fxFromLight() {   // the row of the performance the section is of; a click the worker has not acted on yet stays
+        const auto at = std::find_if(fxRows.begin(), fxRows.end(), [&](const FxRow& r) { return r.preset == fxLit; });
+        const double row = at == fxRows.end() ? 0 : double(at - fxRows.begin() + 1);
+        if (fxFromRow >= 0 && st.get((size_t)fxFromRow) == sel[(size_t)fxFromRow] && get(fxFromRow) != row) put(fxFromRow, row);
+    }
+
+    void fxFromTake(size_t row) {
+        if (row < 1 || row > fxRows.size()) return;
+        const FxRow& r = fxRows[row - 1];
+        if (itemOf(r.preset) && keyOf(r.preset) == r.key) fxTake(r.preset);   // not when the library has changed under the list
+    }
+
     // A preset menu's command: "ask:<menu>", its Save as..., which opens the name dialog; "save", the dialog's
-    // Save; "delete:<menu>:<n>", the user's n-th; "random:<menu>", any choice but the one it has.
+    // Save; "delete:<menu>:<n>", the user's n-th; "random:section", any other effects; "from:...", fxFromRequest's.
     void fxRequest(const std::string& r) {
         std::lock_guard<std::mutex> g(ctl);
         if (r == "save") return fxSave();
+        if (r == "random:section") return fxAny();
+        if (r.rfind("from:", 0) == 0) return fxFromRequest(r.substr(5));
         const size_t c1 = r.find(':'), c2 = r.find(':', c1 == std::string::npos ? r.size() : c1 + 1);
         if (c1 == std::string::npos) return;
         const std::string verb = r.substr(0, c1), menu = r.substr(c1 + 1, c2 - c1 - 1);
@@ -2717,11 +2902,6 @@ private:
             if (name.empty() || !fxReadUser() || !fxp.deleteUser(b, t, name)) return;
             fxWrite();
             message("Deleted the effect preset \"" + name + "\"");
-        } else if (verb == "random") {
-            const size_t now = (size_t)std::lround(get(fxPreset[b])), count = fxp.choices(b), others = count - (now < count);
-            if (others == 0) return;
-            const size_t k = std::uniform_int_distribution<size_t>(0, others - 1)(fxRandom);
-            fxApply(b, k + (k >= now));
         }
     }
 
@@ -2753,6 +2933,7 @@ private:
         if (b < 0 || !fxReadUser()) return;
         fxp.addUser(b, fxTypeNow(b), name, b == FxPresets::kSection ? fxSection() : fxWords(b));
         fxApplied[b] = name;
+        if (b == FxPresets::kSection) fxPick = {fxp.normal(fxSection()), {}, nowPlaying(0)};
         fxWrite();
         message("Saved the effect preset \"" + name + "\"");
     }
