@@ -1,0 +1,8 @@
+{
+ "size": [231, 84],
+ "slice": [6, 6, 6, 6],
+ "light": "studio",
+ "parts": [
+  {"use": "tray", "set": {"rect": [0, 0, 231, 84], "radius": 5, "material": "screen", "wall": "screen_wall", "opacity": 1, "cast": true, "far": [-3.363, -2.137, 237.141, 88.747], "far_radius": 9.078, "near": [-0.005, 0.673, 231.035, 84.335], "near_radius": 4.86}}
+ ]
+}

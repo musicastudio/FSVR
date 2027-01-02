@@ -5,6 +5,7 @@
 #include "../core/core.h"
 #import <Cocoa/Cocoa.h>
 #include <objc/runtime.h>
+#include <pthread.h>
 #include <cmath>
 #include <cstdio>
 
@@ -294,6 +295,7 @@ void platformFrames(PlatformWindow* w, bool on) {
 }
 
 const bool kNativeMenus = true;
+void platformLowPriority() { pthread_set_qos_class_self_np(QOS_CLASS_UTILITY, 0); }
 void platformHold(PlatformWindow*, bool) {}   // the GUI runs on the host's thread
 
 void platformInvalidate(PlatformWindow* w, Rect r) {

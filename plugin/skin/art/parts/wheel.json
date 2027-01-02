@@ -1,0 +1,7 @@
+{
+ "values": {"left": 0, "wide": 0, "near": 0, "far": 0, "rim": 0, "floor": 0, "tilt": 0},
+ "parts": [
+  {"rect": [-2, -11.5, 96, 40], "sides": [0, 1, 0, 1], "edge": [[0, -48], [48, 0]], "smooth": true, "material": "drum"},
+  {"rect": ["$left", -11.5, "$wide", 40], "sides": [0, "$far", 0, "$near"], "edge": [[0, "$rim"], [1, "$floor"]], "tilt": ["$tilt", 0], "mirrors": true, "material": "drum"}
+ ]
+}

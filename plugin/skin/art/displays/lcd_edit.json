@@ -1,0 +1,9 @@
+{
+ "size": [12, 16],
+ "light": "studio",
+ "values": {"on": false},
+ "states": [{}, {"on": true}],
+ "parts": [
+  {"use": "glyph", "set": {"mark": "M6 4L16 4L16 20L6 20Z", "at": [3.0, 4.0, 5.0, 8.0], "high": 0.9, "ink": "lcd_ink"}, "show": "$on"}
+ ]
+}

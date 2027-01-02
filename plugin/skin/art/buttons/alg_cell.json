@@ -1,0 +1,10 @@
+{
+ "size": [24, 24],
+ "slice": [3, 3, 3, 3],
+ "light": "studio",
+ "values": {"face": "button", "on": false},
+ "states": [{}, {"on": true}, {"face": "button_light"}, {"face": "button_light", "on": true}],
+ "parts": [
+  {"use": "slab", "set": {"body": [1, 1, 22, 22], "radius": 2, "edge": [[0, 0], [0.0, 0.9], [0.08, 1.2], [0.3, 1.42], [0.6, 1.5]], "near": [0.996, 1.505, 22.026, 22.251], "near_radius": 1.895, "far": [-1.522, -0.603, 26.606, 25.561], "far_radius": 5.059, "face": "$face", "near_light_at": 0.2, "near_half_at": 0.4, "near_full_at": 0.65, "far_light_at": 0.5, "far_half_at": 1.0, "far_deep_at": 1.5, "far_full_at": 2.25, "rim": [0, 0, 24, 24], "rim_radius": 3, "rimmed": "$on"}}
+ ]
+}

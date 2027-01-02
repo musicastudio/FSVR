@@ -1,0 +1,4 @@
+{
+ "values": {"rect": [0, 0, 41.804, 30.804], "tone": [1.165, 1.103, 1.355, 1.164]},
+ "parts": [{"rect": "$rect", "radius": 2.902, "edge": [[0, 1.2], [0.351, 1.8]], "smooth": true, "material": "matrix_slot", "tone": "$tone"}]
+}

@@ -86,9 +86,29 @@ Gui::Gui(const Skin* skin, State& state, Editor::Host* host, const std::string& 
 }
 
 Gui::~Gui() {   // closed mid-gesture: notes stop, springs return, the host's gesture ends
+    stopAhead();
     closePopup();
     releasePress();
     end();
+}
+
+void Gui::drawAhead() {
+    if (ahead_.joinable()) return;
+    std::vector<size_t> images;   // frames (`moves`) wait until they are shown
+    for (size_t i = 0; i < skin_->images.size(); ++i)
+        if (const Image& img = skin_->images[i]; img.late && !img.moves && !img.late->last && img.late->left) images.push_back(i);
+    aheadStop_ = false;
+    try {
+        ahead_ = std::thread([this, skin = skin_, images = std::move(images)] {
+            platformLowPriority();
+            try { hollow::drawAhead(*skin, images, aheadStop_); } catch (...) {}   // it would end the host; what is missing is drawn when it is shown
+        });
+    } catch (const std::system_error&) {}        // no thread to be had: the same
+}
+
+void Gui::stopAhead() {
+    aheadStop_ = true;
+    if (ahead_.joinable()) ahead_.join();
 }
 
 // ---- the tree of shown views ------------------------------------------------------------------
@@ -388,6 +408,15 @@ int Gui::fullHeight(const Node& n, int i) const {
     return w.fit && s.child && s.child->view ? s.child->h : w.rect.h;
 }
 
+// How high a page is that an embed fits itself to: as high as the picture that fills it, where the two differ only by
+// rounding. The page rounds its own height, a picture cut from the window the two edges it has there.
+static int fittedHeight(const Skin& skin, const View& v) {
+    if (skin.scale == 1 || v.fill.image < 0) return v.h;
+    const Image& img = skin.images[(size_t)v.fill.image];
+    const int h = img.tile(0).h;
+    return !img.sliced && std::abs(h - v.h) == 1 ? h : v.h;
+}
+
 // Each widget's rect: its own, the size of the view it shows ("fit"), its animated height; then
 // "flow": "column" stacks the visible ones in file order from the first widget's y.
 void Gui::flow(Node& n) {
@@ -399,6 +428,7 @@ void Gui::flow(Node& n) {
         if (s.child) {
             flow(*s.child);
             if (w.fit && s.child->view) {
+                if (!s.child->view->flow) s.child->h = fittedHeight(*skin_, *s.child->view);
                 s.r.w = s.child->view->w;
                 s.r.h = s.child->h;
             }
@@ -852,7 +882,7 @@ const std::vector<uint32_t>& Gui::pixels() {
 
 // Fills and widget artwork go through the skin's surface (skin.json "surface"); text never does.
 void Gui::drawFill(Canvas& c, const Fill& f, Rect r, int tile, bool stretch) {
-    if (f.image >= 0) drawImage(c, skin_->images[f.image], f.tile >= 0 ? f.tile : tile, r, stretch, surf(), f.tint);
+    if (f.image >= 0) drawImage(c, skin_->images[f.image], f.tile >= 0 ? f.tile : tile, r, stretch, surf(), f.tint, f.same);
     else if (f.hasColour) fillRect(c, r, f.colour, surf());
 }
 
@@ -974,6 +1004,26 @@ int Gui::buttonTile(const Node& n, int i) const {
     bool hovered = w.hoverTiles && live(hover_) && hover_ == me;
     int group = pressed ? 1 : hovered ? 1 + w.pressedTiles : 0;
     return std::clamp(buttonValue(n, i), 0, states - 1) + states * group;
+}
+
+int Gui::plateTile(const Node& n, int i) const {
+    const Widget& w = n.view->widgets[i];
+    return onIf(n, i) || ((w.source == Widget::MidiIn || w.source == Widget::Modified) && sourceValue(w) == "1");
+}
+
+const Image* Gui::fading(const Node& n, int i) const {
+    const Widget& w = n.view->widgets[i];
+    if ((w.kind != Kind::Plate && w.kind != Kind::Button) || w.fill.image < 0 || w.fill.tile >= 0) return nullptr;
+    const Image& img = skin_->images[w.fill.image];
+    return img.tiles > 1 && (img.fade[0] > 0 || img.fade[1] > 0) ? &img : nullptr;
+}
+
+void Gui::drawState(Canvas& c, const Node& n, int i, const Fill& f, Rect r) {
+    const int tile = n.view->widgets[i].kind == Kind::Plate ? plateTile(n, i) : buttonTile(n, i);   // a dropdown has a button's
+    const Fade* s = n.w[i].fade.get();
+    if (!fading(n, i) || tile > 1 || !s) return drawFill(c, f, r, tile);
+    if (s->on != (tile == 1)) wantFrames();   // the next frame sets it going
+    drawBetween(c, r, s->at, [&](Canvas& to, int t) { drawFill(to, f, r, t); });
 }
 
 bool Gui::onIf(const Node& n, int i) const {
@@ -1175,13 +1225,13 @@ void Gui::paintWidget(Canvas& c, Node& n, int i, Rect r) {
     switch (w.kind) {
     case Kind::Plate: {   // with an onIf: tile 1 and the text's onFont while it holds
         bool on = onIf(n, i);
-        drawFill(c, fill, r, on || ((w.source == Widget::MidiIn || w.source == Widget::Modified) && sourceValue(w) == "1"));
+        drawState(c, n, i, fill, r);
         drawCaption(c, w.text, withData(n, shownText(n, i)), r, w.pad, 0, 0, true, on ? w.text.onFont : -1);
         break;
     }
     case Kind::Button:
     case Kind::Dropdown: {
-        drawFill(c, fill, r, buttonTile(n, i));
+        drawState(c, n, i, fill, r);
         bool pressed = w.pressedTiles && live(press_) && press_ == Hit{&n, i};   // offset only with pressed tiles
         std::string caption = w.source == Widget::Cpu || w.source == Widget::Voices || w.source == Widget::Scale ? sourceValue(w) : s.text;
         if (w.captionFromItem) {
@@ -4240,6 +4290,12 @@ void Gui::checkValues(Node& n, bool frame) {
             if (looked != s.looked) { s.looked = looked; changed = true; }
             if (least != s.least) { s.least = least; s.scroll = 0; s.revealed = -2; changed = true; }
         }
+        if (const Image* img = fading(n, (int)i)) {
+            const bool on = (w.kind == Kind::Button ? buttonTile(n, (int)i) : plateTile(n, (int)i)) == 1;
+            if (!s.fade) s.fade = std::make_unique<Fade>(), s.fade->at = s.fade->on = on;
+            if (s.fade->step(*img, on, false)) changed = true;
+            if (s.fade->moving()) wantFrames();
+        }
         if (w.source == Widget::MidiMap) {   // the list follows the assignments and its CC params
             std::string sig;
             for (auto& row : *listModel(n, (int)i))
@@ -4277,6 +4333,8 @@ void Gui::frame() {
 
 void Gui::tick() {
     ++ticks_;
+    if (window && !isPopup_ && dirty_.empty()) drawAhead();   // it has been shown
+    for (const Image& img : skin_->images) img.letGo();
     auto now = Clock::now();
     if (live(press_) && wid(press_).kind == Kind::Button && wid(press_).press == PressRepeat) {
         // Shortcut: repeats run on this ~30 Hz tick, so the 100 ms period has up to one tick of jitter.
@@ -4402,6 +4460,7 @@ void Gui::setScale(double s) {
         if (chosenScale_ != was) { saveUi(); invalidateAll(); }
         return;
     }
+    stopAhead();
     std::string ui = uiJson(), err;
     auto old = std::move(zoomed_);   // the tree still points into it until applyUi rebuilds
     zoomed_ = z == 1 ? nullptr : scaledSkin(*base_, z, &err);
@@ -4681,6 +4740,7 @@ void Gui::syncDevices() {
 // A new skin at 1x (live reload); a GUI at another scale loads it again at that scale.
 void Gui::setSkin(const Skin* skin) {
     closePopup();   // it draws with the skin going
+    stopAhead();
     std::string ui = uiJson(), err;
     int w = w_, h = h_;
     auto old = std::move(zoomed_);   // the tree still points into it until applyUi rebuilds
@@ -4718,7 +4778,8 @@ bool Editor::attach(void* parent) {
     impl_->parent = parent;
     if (!g.window) {
         g.state().setData(kModalKey, "");   // a new window never opens on a modal an old one left
-        g.window = platformOpen(parent, &g);
+        PlatformWindow* w = platformOpen(parent, &g);
+        if (g.window != w) g.window = w;   // where the window has a thread of its own, it is set before that starts
         if (g.window && g.standalone() && !g.skin().closeModal.empty()) platformWatchClose(g.window);
     }
     return g.window != nullptr;
@@ -4732,6 +4793,7 @@ void Editor::detach() {
     platformHold(impl_->gui.window, false);
     platformClose(impl_->gui.window);
     impl_->gui.window = nullptr;
+    impl_->gui.stopAhead();
 }
 
 int Editor::width() const { return impl_->gui.width() * impl_->gui.scale(); }

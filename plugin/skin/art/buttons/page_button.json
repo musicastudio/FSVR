@@ -1,0 +1,11 @@
+{
+ "size": [116, 38],
+ "view": [0, -0.01],
+ "light": "studio",
+ "values": {"face": "silver", "barred": false},
+ "states": [{}, {"barred": true}, {"face": "silver_light"}, {"face": "silver_light", "barred": true}],
+ "parts": [
+  {"use": "slab", "set": {"body": [1, 1, 114, 35], "radius": 5, "edge": [[0, 0], [0.0, 1.6], [0.188, 2.3], [0.7, 2.812], [1.4, 3.0]], "near": [0.992, 2.01, 114.052, 35.502], "near_radius": 4.79, "far": [-4.045, -2.206, 123.212, 42.121], "far_radius": 11.117, "face": "$face", "look": "slab_light", "bar": [38, 31, 70, 2], "bar_radius": 1, "barred": "$barred", "near_shade": "shade_light", "far_shade": "shade_far_light"}},
+  {"rect": [5.2, 5.2, 27.6, 26.6], "radius": 3.8, "edge": [[0, 3], [0.3, 3.266], [0.8, 3.4]], "material": "socket", "shadow": 0}
+ ]
+}

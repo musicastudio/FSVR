@@ -1,0 +1,6 @@
+{
+ "size": [15, 15],
+ "slice": [4, 4, 4, 4],
+ "light": "studio",
+ "parts": [{"use": "plate", "set": {"rect": [0, 0, 15, 15], "radius": 3, "corner": 3, "height": 1, "bevel": 0.5, "material": "graphite", "rim": "graphite"}}]
+}

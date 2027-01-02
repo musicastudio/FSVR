@@ -296,7 +296,57 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
 
 static const char* const kModal = "hollow_modal/";
 
+// The keyboard strip fills the window's end at every size, below the editor and with the editor hidden: no row bare, none cut off.
+// The strip is one colour here, and nothing lies on it. FSVR_ALL_SIZES in the environment: all from 50% to 200%; else those
+// where a strip's two edges and its page round differently, and the five the skin lists.
+static void checkStrips() {
+    auto files = std::make_shared<std::map<std::string, std::string>>(*loadSkin()->files);
+    for (auto f = files->begin(); f != files->end();)
+        f = f->first.compare(0, 6, "views/") == 0 && f->first != "views/main.json" && f->first.compare(0, 10, "views/keys") != 0 ? files->erase(f) : std::next(f);
+    Skin base;
+    base.files = files;
+    std::map<std::string, std::string> bare, cut;
+    std::string bar;
+    int tried = 0;
+    for (int size = 50; size <= 200; ++size) {
+        const double scale = size / 100.0;
+        const auto apart = [&](int high) { return std::lround((738 + high) * scale) - std::lround(738 * scale) != std::lround(high * scale); };
+        if (!std::getenv("FSVR_ALL_SIZES") && !apart(185) && !apart(214) && size != 50 && size != 75 && size != 100 && size != 150 && size != 200) continue;
+        ++tried;
+        std::string err;
+        const auto skin = scaledSkin(base, scale, &err);
+        CHECK(skin && skin->view("keys") && skin->view("keys_top"), "no skin at %gx", scale);
+        if (!skin) return;
+        for (Image& m : skin->images) m.late.reset(), m.px.assign((size_t)m.w * m.h, 0xff000000);
+        constexpr uint32_t kStrip = 0xffff00ff;
+        for (const char* name : {"keys", "keys_top"}) {
+            View& v = skin->views[name];
+            Image& m = skin->images[(size_t)v.fill.image];
+            v.order.clear(), std::fill(m.px.begin(), m.px.end(), kStrip);
+        }
+        State st(skin->params);
+        for (int top : {0, 1})
+            for (int hidden : {0, 1}) {
+                st.set((size_t)st.indexOf("gui.keys_top"), top), st.set((size_t)st.indexOf("gui.hide_editor"), hidden);
+                Gui gui(skin.get(), st, nullptr, "main");
+                const auto& px = gui.pixels();
+                const int w = gui.width(), h = gui.height(), want = skin->images[(size_t)skin->view(top ? "keys_top" : "keys")->fill.image].tile(0).h;
+                const std::string which = std::string(top ? "larger" : "compact") + (hidden ? ", editor hidden" : "");
+                if (std::count(px.end() - w, px.end(), kStrip) != w) bare[which] += " " + std::to_string(size);
+                else if (h < want || std::count(px.begin(), px.end(), kStrip) != (ptrdiff_t)w * want) cut[which] += " " + std::to_string(size);
+            }
+        st.set((size_t)st.indexOf("gui.hide_editor"), 0), st.set((size_t)st.indexOf("gui.hide_keys"), 1);
+        if (Gui gui(skin.get(), st, nullptr, "main"); gui.height() != std::lround(738 * scale) + std::lround(6 * scale)) bar += " " + std::to_string(size);
+    }
+    const auto sizes = [](const std::string& list) { return (int)std::count(list.begin(), list.end(), ' '); };
+    for (const auto& [which, list] : bare) CHECK(false, "the %s keyboard leaves the window's last row bare at %d sizes (%%):%s", which.c_str(), sizes(list), list.c_str());
+    for (const auto& [which, list] : cut) CHECK(false, "the %s keyboard isn't shown whole at %d sizes (%%):%s", which.c_str(), sizes(list), list.c_str());
+    std::printf("check_gui: the keyboard strip at %d sizes\n", tried);
+    CHECK(bar.empty(), "the bar in place of a hidden keyboard has another height at (%%):%s", bar.c_str());
+}
+
 int main() {
+    checkStrips();
     const fs::path tmp = fs::temp_directory_path() / ("fsvr_check_gui_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));   // runs side by side
     std::error_code ec;
     fs::remove_all(tmp, ec);
@@ -365,6 +415,63 @@ int main() {
         u.click("topbar/show_keys");
         CHECK(u.gui.height() == tall, "Keys did not bring it back");
 
+        {   // a note that comes in takes its key all the way down, whenever the editor looks; a clicked key turns round where it is let go
+            Rect at;
+            CHECK(u.gui.widgetRect("keys/piano", at), "no piano in the window");
+            const auto piano = [&] {
+                std::vector<uint32_t> v;
+                const auto& px = u.gui.pixels();
+                for (int y = at.y; y < at.y + at.h; ++y) v.insert(v.end(), px.begin() + (ptrdiff_t)((size_t)y * u.gui.width() + at.x), px.begin() + (ptrdiff_t)((size_t)y * u.gui.width() + at.x + at.w));
+                return v;
+            };
+            const int x = at.x + at.w / 2, y = at.y + at.h * 9 / 10;   // a white key's front
+            u.gui.mouseMove(x, y, false), u.run();
+            const auto rest = piano();
+            const auto arrived = [&] { u.gui.tick(), std::this_thread::sleep_for(std::chrono::milliseconds(100)), u.gui.tick(); return piano(); };
+            const auto passes = [&](const std::vector<uint32_t>& want) {   // whether it is seen before the keys are at rest again
+                bool seen = false;
+                CHECK(u.until([&] { const auto now = piano(); seen = seen || now == want; return now == rest; }), "a key didn't come back to rest");
+                return seen;
+            };
+            const uint8_t on[3] = {0x90, 60, 100}, off[3] = {0x80, 60, 0};
+            u.st->midiIn(on, 3);
+            const auto down = arrived();
+            u.st->midiIn(off, 3);
+            CHECK(down != rest, "a held note didn't move its key");
+            passes(rest);
+            u.st->midiIn(on, 3), u.gui.tick(), u.st->midiIn(off, 3);
+            CHECK(passes(down), "a short note the editor saw sounding didn't take its key all the way down");
+            u.st->midiIn(on, 3), u.st->midiIn(off, 3);
+            CHECK(u.st->noteOns(60) > 0 && !u.st->noteHeld(60), "a short note left no trace");
+            CHECK(passes(down), "a note over before the editor looked didn't take its key all the way down");
+            u.st->midiIn(on, 3), u.st->midiIn(off, 3);
+            CHECK(u.until([&] { return piano() == down; }), "the key didn't get down");   // and one look more: it is on its way back
+            u.st->midiIn(on, 3), u.gui.tick(), u.st->midiIn(off, 3);
+            CHECK(passes(down), "a key struck again on its way back didn't go all the way down");
+            for (int wait : {3, 7, 12, 17, 23, 30, 41}) {   // a tick and a frame, and only then a painting, as when a window is late
+                bool seen = false, back = false;
+                u.st->midiIn(on, 3);
+                if (wait % 2) u.st->midiIn(off, 3);
+                for (int i = 0; i < 1000 && !back; ++i) {
+                    u.gui.tick(), u.gui.frame();
+                    if (!i) u.st->midiIn(off, 3);
+                    const auto now = piano();
+                    seen = seen || now == down, back = i && now == rest;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(wait));
+                }
+                CHECK(seen && back, "looked at twice before each painting, every %d ms, a short note's key was %s", wait, seen ? "not back at rest" : "never painted all the way down");
+            }
+            u.st->midiIn(on, 3), u.st->midiIn(off, 3), u.gui.tick();
+            for (int i = 0; i < 1000 && u.gui.framing(); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(10)), u.gui.tick(), u.gui.frame();
+            CHECK(!u.gui.framing(), "a piano that is never painted went on asking for frames");
+            CHECK(piano() == rest, "a piano that is never painted kept a key down");
+            u.gui.mouseDown(x, y, false, false, false);
+            CHECK(piano() != rest, "a click moved its key only at the next tick");
+            const auto clicked = arrived();
+            u.gui.mouseUp(x, y, false), passes(rest);
+            u.gui.mouseDown(x, y, false, false, false), u.gui.mouseUp(x, y, false);
+            CHECK(!passes(clicked), "a clicked key let go halfway didn't turn round");
+        }
         // The keyboard lights a key from its note on to its note off and follows no sustain pedal.
         {
             const uint8_t pedalDown[3] = {0xb0, 64, 127}, on[3] = {0x90, 60, 100}, off[3] = {0x80, 60, 0}, pedalUp[3] = {0xb0, 64, 0};
@@ -1993,6 +2100,19 @@ int main() {
             // a dropdown: a press opens its menu and focuses it, Up and Down set the choice above and below, Enter opens the menu
             const std::string form = "op.1.v.form.p1";
             const double formWas = u.get(form);
+            {
+                Rect r;
+                CHECK(u.rect("opcol/form", r), "no Form dropdown in the operator panel");
+                const auto shown = [&](int x, int y) {
+                    u.gui.mouseMove(x, y, false);
+                    std::vector<uint32_t> v;
+                    const auto& px = u.gui.pixels();
+                    for (int row = r.y; row < r.y + r.h; ++row) v.insert(v.end(), px.begin() + (ptrdiff_t)((size_t)row * u.gui.width() + r.x), px.begin() + (ptrdiff_t)((size_t)row * u.gui.width() + r.x + r.w));
+                    return v;
+                };
+                const auto off = shown(1, 1);
+                CHECK(shown(r.x + r.w / 2, r.y + r.h / 2) != off, "the operator panel's Form dropdown didn't light up under the mouse");
+            }
             u.click("pages/form");
             CHECK(!u.gui.menuLabels().empty() && key(KeyEscape) && focus() == "pages/form", "the Form dropdown's press left the focus on \"%s\"", focus().c_str());
             u.shot("focus_dropdown");
@@ -2651,6 +2771,7 @@ int main() {
                 star(3);
                 stars("A002\t1\nA004\t1\n", "a second one");
                 u.shot("library_stars");
+                CHECK(u.until([&] { return u.data("live.message").empty(); }), "the last message stays: \"%s\"", u.data("live.message").c_str());   // it lies over the list's last rows
                 u.clickAt(f.x + f.w / 2, f.y + f.h / 2);
                 u.run(2);
                 CHECK(u.get("browse.starred") == 1 && u.shownRows("pages/library/perfs") == 2, "the star beside the search box shows %d rows, not 2", u.shownRows("pages/library/perfs"));
@@ -3066,6 +3187,7 @@ int main() {
                 int count = 0, place = 0;
                 CHECK(u.shownRows(list) == 17, "the browser shows %d rows with nothing typed", u.shownRows(list));
                 // Clear Filters is there while something narrows the list, and lets all of it go
+                CHECK(u.until([&] { return u.get("browse.filtered") == 0; }), "the list counts as narrowed with nothing to clear");   // the worker writes it after the list
                 CHECK(!u.shows(L + "clear"), "Clear Filters shows with nothing to clear");
                 u.click(L + "starred");
                 filter("xyzzy");

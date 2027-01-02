@@ -1,0 +1,9 @@
+{
+ "size": [44, 26],
+ "light": "studio",
+ "values": {"face": "button", "barred": false},
+ "states": [{}, {"barred": true}, {"face": "button_light"}, {"face": "button_light", "barred": true}],
+ "parts": [
+  {"use": "slab", "set": {"body": [1, 1, 42, 23], "near": [0.992, 2.01, 42.052, 23.502], "far": [-4.045, -2.206, 51.212, 30.121], "bar": [8, 21, 28, 1.6], "face": "$face", "barred": "$barred"}}
+ ]
+}

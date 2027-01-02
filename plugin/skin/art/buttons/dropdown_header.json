@@ -1,0 +1,11 @@
+{
+ "size": [60, 22],
+ "slice": [2, 24, 15, 6],
+ "light": "studio",
+ "values": {"face": "slate"},
+ "states": [{}, {"face": "slate_light"}],
+ "parts": [
+  {"use": "plate", "set": {"rect": [0, 0, 60, 22], "radius": 3, "corner": 3, "height": 1.5, "bevel": 0.6, "material": "$face", "rim": "$face"}},
+  {"use": "glyph", "set": {"mark": "M12 16.2L18.85 9.85L17.15 8.15L12 13.8L6.85 8.15L5.15 9.85Z", "at": [43.005, 8.755, 7.99, 4.695], "high": 1.2, "ink": "mark_dim"}}
+ ]
+}

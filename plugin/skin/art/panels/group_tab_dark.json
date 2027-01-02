@@ -1,0 +1,6 @@
+{
+ "size": [52, 23],
+ "slice": [0, 24, 0, 24],
+ "light": "studio",
+ "parts": [{"use": "plate", "set": {"rounded": false, "shaped": true, "outline": "M2 23Q0 23 1.414 21.586L10.8 12.2L21.05 0.75L21.25 0L30.75 0L30.95 0.75L41.2 12.2L50.586 21.586Q52 23 50 23Z", "fit": [0.828, 0, 50.343, 23], "height": 1.2}}]
+}

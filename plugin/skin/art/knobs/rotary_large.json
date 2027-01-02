@@ -1,0 +1,7 @@
+{
+ "size": [56, 56],
+ "light": "pot",
+ "values": {"turn": 0},
+ "frames": {"count": 128, "set": {"turn": [-135, 135]}},
+ "parts": [{"use": "dial", "set": {"turn": "$turn"}}]
+}

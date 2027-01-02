@@ -1,0 +1,9 @@
+{
+ "size": [17, 17],
+ "light": "studio",
+ "values": {"face": "button", "ink": "mark"},
+ "states": [{}, {"face": "button_light", "ink": "mark_lit"}],
+ "parts": [
+  {"use": "slab", "set": {"body": [1, 1, 15, 14], "near": [0.992, 2.01, 15.052, 14.502], "far": [-4.045, -2.206, 24.212, 21.121], "mark": "M5 8L19 8L12 17Z", "at": [5.0, 5.5, 7.0, 4.5], "marked": true, "near_radius": 2.79, "far_radius": 9.117, "radius": 3, "edge": [[0, 0], [0, 1.629], [0.134, 2.129], [0.5, 2.495], [1, 2.629]], "face": "$face", "ink": "$ink"}}
+ ]
+}

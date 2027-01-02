@@ -1,0 +1,4 @@
+{
+ "values": {"rect": [0, 0, 2, 2], "shadow": 0.44},
+ "parts": [{"rect": "$rect", "edge": [[0, 0.5]], "material": "well_dark", "shadow": "$shadow"}]
+}

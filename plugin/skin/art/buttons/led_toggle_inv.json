@@ -1,0 +1,9 @@
+{
+ "size": [71, 18],
+ "light": "studio",
+ "values": {"face": "silver", "near": "shade_light", "far": "shade_far_light"},
+ "states": [{}, {"face": "mark_lit", "near": "shade_glow", "far": "shade_far_glow"}],
+ "parts": [
+  {"use": "slab", "set": {"body": [27, 3.0, 16, 12], "radius": 2, "edge": [[0, 0], [0.0, 1.2], [0.107, 1.6], [0.4, 1.893], [0.8, 2.0]], "near": [26.995, 3.673, 16.035, 12.335], "near_radius": 1.86, "far": [23.637, 0.863, 22.141, 16.747], "far_radius": 6.078, "face": "$face", "look": "slab_light", "near_light_at": 0.267, "near_half_at": 0.533, "near_full_at": 0.867, "far_light_at": 0.667, "far_half_at": 1.333, "far_deep_at": 2.0, "far_full_at": 3.0, "near_shade": "$near", "far_shade": "$far"}}
+ ]
+}

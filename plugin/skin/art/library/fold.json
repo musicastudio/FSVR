@@ -1,0 +1,11 @@
+{
+ "size": [10, 10],
+ "stretch": [0, 0, 10, 10],
+ "light": "studio",
+ "values": {"ink": "mark_pale", "shut": true, "open": false},
+ "states": [{}, {"shut": false, "open": true}, {"ink": "mark_black"}, {"ink": "mark_black", "shut": false, "open": true}],
+ "parts": [
+  {"polygon": [[3.002, 0.963], [8.1, 5.067], [3.007, 9.149]], "material": "$ink", "shadow": 0, "show": "$shut"},
+  {"polygon": [[1.997, 2.509], [9.166, 2.526], [5.449, 7.506]], "material": "$ink", "shadow": 0, "show": "$open"}
+ ]
+}

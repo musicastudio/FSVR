@@ -1,0 +1,10 @@
+{
+ "values": {"body": [1, 1, 20, 20], "near": [0, 0, 22, 22], "near_radius": 3.79, "far": [0, 0, 24, 24], "far_radius": 10.117, "near_shade": "shade", "far_shade": "shade_far", "cast": true, "far_light_at": 1, "far_half_at": 2, "far_deep_at": 3, "far_full_at": 4.5, "near_light_at": 0.4, "near_half_at": 0.8, "near_full_at": 1.3, "look": "slab_dark", "radius": 4.021, "edge": [[0, 0], [0, 1.326], [0.175, 1.977], [0.651, 2.454], [1.303, 2.629]], "face": "button", "rim": [0.5, 0.5, 21, 21], "rim_radius": 4.5, "rimmed": false, "bar": [8, 8, 8, 1.6], "bar_radius": 0.8, "barred": false, "mark": "M0 0H1V1H0Z", "at": [4, 4, 16, 16], "marked": false, "ink": "mark"},
+ "parts": [
+  {"use": "soft_shadow", "show": "$cast", "set": {"far": "$far", "far_radius": "$far_radius", "far_shade": "$far_shade", "near": "$near", "near_radius": "$near_radius", "near_shade": "$near_shade", "far_light_at": "$far_light_at", "far_half_at": "$far_half_at", "far_deep_at": "$far_deep_at", "far_full_at": "$far_full_at", "near_light_at": "$near_light_at", "near_half_at": "$near_half_at", "near_full_at": "$near_full_at"}},
+  {"rect": "$rim", "radius": "$rim_radius", "edge": [[0, 1.5]], "material": "mark_lit", "shadow": 0, "show": "$rimmed"},
+  {"use": "$look", "set": {"rect": "$body", "radius": "$radius", "edge": "$edge", "material": "$face"}},
+  {"rect": "$bar", "radius": "$bar_radius", "edge": [[0, 2.629]], "material": "mark_lit", "shadow": 0, "show": "$barred"},
+  {"path": "$mark", "fit": "$at", "edge": [[0, 2.629]], "material": "$ink", "shadow": 0, "show": "$marked"}
+ ]
+}

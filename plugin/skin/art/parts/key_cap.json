@@ -1,0 +1,7 @@
+{
+ "values": {"rect": [1, 1, 26, 21], "radius": 6, "edge": [[0, 0], [0, 3], [0.058, 3.585], [0.228, 4.148], [0.506, 4.667], [0.879, 5.121], [1.333, 5.494], [1.852, 5.772], [2.415, 5.942], [3, 6]], "material": "key", "raised": true, "sunk": false, "tone": [1, 1, 1, 1], "tone_sunk": [0.8, 1, 1, 1], "fade": [[-5, 0], [0, 0.8]]},
+ "parts": [
+  {"rect": "$rect", "radius": "$radius", "edge": "$edge", "material": "$material", "tone": "$tone", "shadow": {"along": "in", "stops": "$fade"}, "show": "$raised"},
+  {"rect": "$rect", "radius": "$radius", "edge": "$edge", "material": "$material", "tone": "$tone_sunk", "shadow": {"along": "in", "stops": "$fade"}, "show": "$sunk"}
+ ]
+}

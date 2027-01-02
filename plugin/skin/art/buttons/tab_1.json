@@ -1,0 +1,19 @@
+{
+ "size": [154, 44],
+ "view": [6, 136],
+ "light": "studio",
+ "values": {"open": -1, "face": "aqua", "slope": ["tab_low", "tab_high"]},
+ "states": [{}, {"open": 0}, {"face": "aqua_hover", "slope": ["tab_low_hover", "tab_high_hover"]}, {"open": 0}],
+ "parts": [
+  {"use": "chrome", "set": {"face": "$face", "slope": "$slope"}, "skip": ["$open", "$open"]},
+  {
+   "use": "chrome",
+   "set": {
+    "open": "$open",
+    "cut": [8, 138, 150, 52], "wall": [[0, 0], [6, -6.002]], "cut_look": "recess_first_tab",
+    "well": [8, 172, 1235, 566], "corner": 0, "side": [[0, 0], [6, -6]], "lip": ["brushed"], "well_look": "recess_first_tab"
+   },
+   "only": ["$open", "$open"]
+  }
+ ]
+}

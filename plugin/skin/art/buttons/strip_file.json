@@ -1,0 +1,9 @@
+{
+ "size": [72, 26],
+ "light": "studio",
+ "values": {"face": "button", "ink": "mark"},
+ "states": [{}, {"ink": "mark_lit"}, {"face": "button_light"}, {"face": "button_light", "ink": "mark_lit"}],
+ "parts": [
+  {"use": "slab", "set": {"body": [1, 1, 70, 23], "near": [0.992, 2.01, 70.052, 23.502], "far": [-4.045, -2.206, 79.212, 30.121], "mark": "M11.33 7.21L9.33 5.21L2.4 5.4L2.4 19.6L21.6 19.6L21.6 7.4ZM10.67 8.79L20.4 8.6L20.4 10.15L3.6 10.15L3.6 6.6L8.67 6.79ZM20.4 11.85L20.4 18.4L3.6 18.4L3.6 11.85Z", "at": [7.599, 7.476, 12.801, 9.591], "marked": true, "face": "$face", "ink": "$ink"}}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "size": [20, 338],
+ "slice": [12, 0, 12, 0],
+ "light": "studio",
+ "parts": [
+  {"use": "tray", "set": {"rect": [0, 0, 20, 338], "radius": 6, "material": "well_dark_sunk", "wall": "well_dark_sunk_wall", "opacity": 1, "cast": true, "far": [-3.363, -2.137, 26.141, 342.747], "far_radius": 10.078, "near": [-0.005, 0.673, 20.035, 338.335], "near_radius": 5.86}}
+ ]
+}

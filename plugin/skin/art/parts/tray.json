@@ -1,0 +1,12 @@
+{
+ "values": {"cast": false, "far": [0, 0, 48, 48], "far_radius": 8.078, "far_shade": "shade_far", "near": [0, 0, 48, 48], "near_radius": 3.86, "near_shade": "shade",
+  "rect": [0, 0, 48, 48], "radius": 4, "material": "sheet_light", "wall": "sheet_light_wall", "slope": 2, "look": "tray_plain",
+  "opacity": [{"along": "in", "stops": [[0, 0.76], [1, 0.9], [1.5, 1]]},
+              {"along": "in", "facing": 90, "stops": [[0, 0.24], [1, 0.1], [1.5, 0]]},
+              {"along": "in", "facing": 180, "stops": [[0, 0.24], [1, 0.1], [1.5, 0]]},
+              {"along": "in", "facing": 270, "stops": [[0, 0.24], [1, 0.1], [1.5, 0]]}]},
+ "parts": [
+  {"use": "soft_shadow", "show": "$cast", "set": {"far": "$far", "far_radius": "$far_radius", "far_shade": "$far_shade", "near": "$near", "near_radius": "$near_radius", "near_shade": "$near_shade",
+   "far_light_at": 0.667, "far_half_at": 1.333, "far_deep_at": 2.0, "far_full_at": 3.0, "near_light_at": 0.267, "near_half_at": 0.533, "near_full_at": 0.867}},
+  {"use": "$look", "set": {"rect": "$rect", "radius": "$radius", "slope": "$slope", "material": "$material", "wall": "$wall", "opacity": "$opacity"}}]
+}

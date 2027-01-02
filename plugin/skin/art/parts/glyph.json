@@ -1,0 +1,6 @@
+{
+ "values": {"mark": "M0 0H1V1H0Z", "at": [4, 4, 16, 16], "high": 1.1, "ink": "mark", "shadow": 0.617},
+ "parts": [
+  {"path": "$mark", "fit": "$at", "height": "$high", "material": "$ink", "shadow": "$shadow"}
+ ]
+}

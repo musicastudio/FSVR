@@ -1,0 +1,11 @@
+{
+ "size": [26, 26],
+ "slice": [8, 8, 8, 8],
+ "light": "studio",
+ "values": {"face": "silver", "up": true, "down": false},
+ "states": [{}, {"up": false, "down": true}, {"face": "silver_light"}, {"up": false, "down": true}],
+ "parts": [
+  {"use": "slab", "set": {"body": [1, 1, 24, 24], "radius": 4, "edge": [[0, 0], [0.0, 1.8], [0.161, 2.4], [0.6, 2.839], [1.2, 3.0]], "near": [0.992, 2.01, 24.052, 23.99], "near_radius": 3.79, "far": [-4.045, -2.206, 33.212, 28.206], "far_radius": 10.117, "face": "$face", "look": "slab_light", "near_shade": "shade_light", "far_shade": "shade_far_light"}, "show": "$up"},
+  {"use": "slab", "set": {"body": [2.5, 2.5, 21, 21], "radius": 3, "edge": [[0, 0], [0.0, 0.8], [0.107, 1.2], [0.4, 1.493], [0.8, 1.6]], "near": [2.496, 3.039, 21.028, 21.268], "near_radius": 2.888, "far": [-0.191, 0.79, 25.913, 24.798], "far_radius": 6.262, "face": "silver_dark", "look": "slab_light", "near_light_at": 0.213, "near_half_at": 0.427, "near_full_at": 0.693, "far_light_at": 0.533, "far_half_at": 1.067, "far_deep_at": 1.6, "far_full_at": 2.4, "bar": [5, 22, 16, 1.1], "bar_radius": 0.55, "barred": true, "near_shade": "shade_light", "far_shade": "shade_far_light"}, "show": "$down"}
+ ]
+}

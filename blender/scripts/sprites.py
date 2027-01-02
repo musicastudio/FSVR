@@ -214,11 +214,11 @@ def silver(w, h, r=4):
     """The small silver keys (the operator panel's 1 to 8, V and N): sunk and lit green while on."""
     def build(c):
         if kit.DARK:
-            b = body(c, 1, 1, w - 2, h - 3, r, 3.4, M['silver'], 1.4)
+            b = body(c, 1, 1, w - 2, h - 2, r, 3.4, M['silver'], 1.4)
         else:
-            b = body(c, 1, 1, w - 2, h - 3, r, 3, M['silver'], 1.2)
-        down = body(c, 2.5, 2.5, w - 5, h - 6, r - 1, 1.6, M['silver_down'], 1.0, 'Down')
-        bar = body(c, 5, h - 6.5, w - 10, 1.6, 0.8, 2.2, M['lit'], 0, 'Bar')
+            b = body(c, 1, 1, w - 2, h - 2, r, 3, M['silver'], 1.2)
+        down = body(c, 2.5, 2.5, w - 5, h - 5, r - 1, 1.6, M['silver_down'], 1.0, 'Down')
+        bar = body(c, 5, h - 4, w - 10, 1.1, 0.55, 2.2, M['lit'], 0, 'Bar')   # clear of the caption at 20 px high
         def st(on, hover):
             def f():
                 show([b], not on)
@@ -387,9 +387,9 @@ def flat(w, h, mats):
 
 BUTTONS = {
     'buttons/dark_part': (56, 26, dark(56, 26, underline=True), {'slice': [0, 8, 0, 8]}),
-    'buttons/dark_wide': (112, 24, dark(112, 24, underline=True), {'slice': [0, 10, 0, 10]}),
+    'buttons/dark_wide': (112, 24, dark(112, 24, underline=True), {'slice': [8, 10, 8, 10]}),
     'buttons/dark_knobs': (44, 26, dark(44, 26, underline=True), {}),
-    'buttons/dark_square': (26, 32, dark(26, 32, outline=True), {'slice': [0, 8, 0, 8]}),
+    'buttons/dark_square': (26, 32, dark(26, 32, outline=True), {'slice': [8, 8, 8, 8]}),
     'buttons/strip_save': (72, 26, dark(72, 26, icon='save', icon_x=6), {}),
     'buttons/strip_file': (72, 26, dark(72, 26, icon='folder', icon_x=6), {}),
     'buttons/strip_editor': (72, 26, dark(72, 26, icon='editor', icon_x=6), {}),
@@ -398,7 +398,7 @@ BUTTONS = {
     'buttons/dark_panic': (31, 25, dark(31, 25, icon='panic', icon_size=17), {}),
     'buttons/dark_up': (17, 17, dark_step(17, 17, 'up'), {}),
     'buttons/dark_down': (17, 17, dark_step(17, 17, 'down'), {}),
-    'buttons/nav_small': (26, 26, silver(26, 26), {'slice': [0, 8, 0, 8]}),
+    'buttons/nav_small': (26, 26, silver(26, 26), {'slice': [8, 8, 8, 8]}),
     # the operator keys: the operator panel's 1 to 8, the All Operators and Key Scaling rows' numbers and the
     # operator page's number, at the size they are drawn at
     'buttons/op_key': (28, 24, cap_key(28, 24, 6, 5, 6), {}),
@@ -410,9 +410,12 @@ BUTTONS = {
     # the Parts page's part lamps: toggle_row's lamp without its plate, at the left edge of the part's name
     'buttons/lamp_row': (23, 18, toggle(23, 18, 4, plate=False), {'slice': [0, 2, 0, 21]}),
     'buttons/library_blank_narrow': (21, 29, blank(21, 29), {'slice': [0, 3, 0, 3]}),
-    'buttons/dropdown_small': (50, 18, dropdown(50, 18), {'slice': [0, 23, 0, 2]}),
-    'buttons/dropdown_small_inv': (50, 18, dropdown(50, 18, True), {'slice': [0, 23, 0, 2]}),
-    'buttons/dropdown_header': (60, 22, header(60, 22), {'slice': [0, 24, 0, 6]}),
+    # one for each height a view draws it at, so that the arrow stands in the middle; the lower band holds all of it
+    'buttons/dropdown_small': (50, 18, dropdown(50, 18), {'slice': [2, 23, 13, 2]}),
+    'buttons/dropdown_small_20': (50, 20, dropdown(50, 20), {'slice': [2, 23, 14, 2]}),
+    'buttons/dropdown_small_22': (50, 22, dropdown(50, 22), {'slice': [2, 23, 15, 2]}),
+    'buttons/dropdown_small_inv': (50, 18, dropdown(50, 18, True), {'slice': [2, 23, 13, 2]}),
+    'buttons/dropdown_header': (60, 22, header(60, 22), {'slice': [2, 24, 15, 6]}),
     'buttons/alg_cell': (24, 24, cell(24, 24), {'slice': [3, 3, 3, 3]}),
     'buttons/matrix_op': (41, 29, op_box(41, 29), {}),
     'buttons/about_button': (196, 45, flat(196, 45, ['about', 'about_hover']), {}),
@@ -567,10 +570,13 @@ def plate(w, h, mat, r=3, height=1.2, bevel=0.6, inset=False, square=False, edge
     return build
 
 
-def trapezoid_tab(w, h, mat):
+def trapezoid_tab(w, h, mat, side=None):
+    """A group's tab, wide enough for 4 px of level top to repeat between its bands. side: its left side from the
+    foot up, where that isn't one slope of 45 degrees."""
     def build(c):
         lcd_mats()
-        o = kit.prism('Tab', kit.rounded_poly([(0, h), (h, 0), (w - h, 0), (w, h)], 2, 4), 0, 1.2, M[mat], collection=c)
+        left = side or [(0, h), (h, 0)]
+        o = kit.prism('Tab', kit.rounded_poly(left + [(w - x, y) for x, y in reversed(left)], 2, 4), 0, 1.2, M[mat], collection=c)
         kit.bevel(o, 0.5, 2)
         return [None]
     return build
@@ -606,9 +612,9 @@ PANELS = {
     # a box with its title's tab on its top left corner, which is square so the tab's foot runs into its edge
     'panels/group_box_tab': (48, 48, plate(48, 48, 'plate_glass', 6, 1.2, 0.8, square=True), {'slice': [8, 8, 8, 8]}),
     'panels/group_box_light_tab': (48, 48, plate(48, 48, 'plate_glass_light', 6, 1.2, 0.8, square=True), {'slice': [8, 8, 8, 8]}),
-    'panels/group_tab': (44, 20, trapezoid_tab(44, 20, 'plate_glass'), {'slice': [0, 20, 0, 20]}),
-    'panels/group_tab_light': (44, 20, trapezoid_tab(44, 20, 'plate_glass_light'), {'slice': [0, 20, 0, 20]}),
-    'panels/group_tab_dark': (44, 23, trapezoid_tab(44, 23, 'graphite'), {'slice': [0, 20, 0, 20]}),
+    'panels/group_tab': (52, 20, trapezoid_tab(52, 20, 'plate_glass'), {'slice': [0, 24, 0, 24]}),
+    'panels/group_tab_light': (52, 20, trapezoid_tab(52, 20, 'plate_glass_light'), {'slice': [0, 24, 0, 24]}),
+    'panels/group_tab_dark': (52, 23, trapezoid_tab(52, 23, 'graphite', [(0, 23), (10.8, 12.2), (21.05, 0.75), (21.25, 0)]), {'slice': [0, 24, 0, 24]}),
     'panels/inset_light': (183, 110, plate(183, 110, 'plate_glass_light', 4, inset=True), {'slice': [4, 4, 4, 4]}),
     'panels/inset_light_inv': (183, 110, plate(183, 110, 'plate_dark', 4, inset=True), {'slice': [15, 15, 15, 15]}),
     'panels/label_plate': (50, 18, plate(50, 18, 'plate_glass_light', 3, 0.8, 0.4), {'slice': [3, 3, 3, 3]}),
@@ -617,10 +623,10 @@ PANELS = {
     'panels/header_band': (60, 22, header(60, 22, menu=False), {'slice': [0, 6, 0, 6]}),   # buttons/dropdown_header with no menu
     'panels/mesh_dark_large': (408, 473, plate(408, 473, 'well_dark', 6, 1.5, 1.0, square=True), {}),   # under the Algorithm tab
     'backgrounds/fm_matrix': (408, 473, matrix_bg(408, 473), {}),
-    'backgrounds/library_stripes': (48, 473, plate(48, 473, 'well_dark', 0, 0.5, 0), {'slice': [0, 0, 0, 15]}),
+    'backgrounds/library_stripes': (48, 504, plate(48, 504, 'well_dark', 0, 0.5, 0), {'slice': [0, 0, 0, 15]}),
     'library/column_frame': (48, 68, plate(48, 68, 'plate_dark', 3, 0.8, 0.4), {'slice': [23, 3, 3, 3]}),
     'library/toolbar_bar': (24, 38, plate(24, 38, 'silver', 0, 1.5, 0.8), {'slice': [0, 6, 0, 6]}),
-    'scrollbars/library_thumb_flat': (15, 30, plate(15, 30, 'silver', 3, 1.5, 0.6), {'slice': [5, 0, 5, 0]}),
+    'scrollbars/library_thumb_flat': (15, 30, plate(15, 30, 'silver', 3, 1.5, 0.6), {'slice': [5, 4, 5, 4]}),
     'scrollbars/list_track': (2, 2, plate(2, 2, 'well_dark', 0, 0.5, 0), {}),
     'scrollbars/morph_thumb': (20, 35, plate(20, 35, 'silver', 4, 2, 0.8), {'slice': [5, 0, 5, 0]}),
     'scrollbars/morph_track': (20, 338, plate(20, 338, 'well_dark', 6, 0.5, 0, inset=True), {'slice': [12, 0, 12, 0]}),

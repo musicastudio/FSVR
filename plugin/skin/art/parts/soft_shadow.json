@@ -1,0 +1,10 @@
+{
+ "values": {"far": [0, 0, 24, 24], "far_radius": 10.117, "far_shade": "shade_far", "near": [0, 0, 22, 22], "near_radius": 3.79, "near_shade": "shade",
+  "far_light_at": 1, "far_half_at": 2, "far_deep_at": 3, "far_full_at": 4.5, "near_light_at": 0.4, "near_half_at": 0.8, "near_full_at": 1.3,
+  "far_edge": 0, "far_light": 0.044, "far_half": 0.151, "far_deep": 0.204, "far_full": 0.339,
+  "near_edge": 0, "near_light": 0.18, "near_half": 0.445, "near_full": 0.768},
+ "parts": [
+  {"rect": "$far", "radius": "$far_radius", "edge": [[0, 0]], "material": "$far_shade", "opacity": {"along": "in", "stops": [[0, "$far_edge"], ["$far_light_at", "$far_light"], ["$far_half_at", "$far_half"], ["$far_deep_at", "$far_deep"], ["$far_full_at", "$far_full"]]}},
+  {"rect": "$near", "radius": "$near_radius", "edge": [[0, 0]], "material": "$near_shade", "opacity": {"along": "in", "stops": [[0, "$near_edge"], ["$near_light_at", "$near_light"], ["$near_half_at", "$near_half"], ["$near_full_at", "$near_full"]]}}
+ ]
+}

@@ -93,8 +93,12 @@ static std::string skinFile(const std::string& path) {
         std::vector<uint8_t> b;
         if (readFile(std::string(dir) + "/" + path, b)) return std::string(b.begin(), b.end());
     }
+    std::string text;
     for (size_t i = 0; i < hollow::kSkinFileCount; ++i)
-        if (path == hollow::kSkinFiles[i].path) return std::string((const char*)hollow::kSkinFiles[i].data, hollow::kSkinFiles[i].size);
+        if (path == hollow::kSkinFiles[i].path) {
+            if (hollow::embeddedFile(hollow::kSkinFiles[i], text)) return text;
+            std::fprintf(stderr, "FSVR: embedded %s doesn't unpack\n", path.c_str());
+        }
     return {};
 }
 

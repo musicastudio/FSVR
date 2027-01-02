@@ -1,0 +1,7 @@
+{
+ "size": [6, 11],
+ "light": "studio",
+ "parts": [
+  {"use": "glyph", "set": {"mark": "M8 5L17 12L8 19Z", "at": [1.167, 2.292, 4.125, 6.417], "high": 1.1, "ink": "ink"}}
+ ]
+}

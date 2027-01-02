@@ -108,10 +108,11 @@ int main(int argc, char** argv) {
     int written = 0;
     for (size_t i = 0; i < skin->images.size(); ++i) {
         Image& img = skin->images[i];
+        if (img.surface) img.ready();
         if (!img.surface || &img == sf.tex || &img == sf.normals || img.px.empty()) continue;
         auto f = first.find((int)i);
         const Place at = f != first.end() ? f->second : Place{0, 0, true};
-        std::vector<uint32_t> before = img.px;
+        const auto before = img.px;
         bakeSurface(img, at.x, at.y, sf);
         if (img.px == before) continue;   // nothing light and grey in it
         if (plain.count((int)i))

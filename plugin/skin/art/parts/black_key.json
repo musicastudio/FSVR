@@ -1,0 +1,36 @@
+{
+ "values": {
+  "rest": true,
+  "down": false,
+  "rim": [[0.381, 0], [0.981, 1], [19.019, 1], [19.619, 0]],
+  "side": [[8, 0.1099], [13, 0.2657], [23, 0.57], [45, 0.6157], [75, 0.4616], [85, 0.4543], [88, 0.3968], [92, 0.2642]],
+  "front": [[85.794, 0.2898], [92, 0.2408]],
+  "light": [[8, 0.0961], [10, 0.2444], [13, 0.4911], [17, 0.5357], [23, 0.4947], [30, 0.456], [45, 0.381], [60, 0.3287], [75, 0.2774], [84, 0.2259]],
+  "foot": [[0.381, 0], [0.981, 1], [19.019, 1], [19.619, 0]],
+  "low": [[8, 0.0644], [10, 0.0277], [23, 0.0297], [45, 0.0375], [75, 0.0522], [84, 0.0655]],
+  "streak": [[8, 0.1231], [10, 0.1112], [23, 0.1859], [45, 0.2245], [75, 0.1895], [84, 0.1825]],
+  "rail_dark": [[0, 1], [5.5, 0]],
+  "tip": [[92.3, 0.2123], [93.9, 0.1485]],
+  "lip": [[3.3, 0.2016], [9, 0.2077], [13, 0.2611], [14.5, 0.3548], [16.3, 0.5387]],
+  "seam": [[9.6, 0], [11.2, 0.22], [11.8, 0.22], [13.2, 0]],
+  "streak_edge": [[0, 0.3], [0.607, 1]]
+ },
+ "parts": [
+  {"rect": [-10, -10, 60, 17], "edge": [[0, 0]], "material": "ebony_rim", "shadow": 0},
+  {"rect": [0.159, 5.719, 19.682, 91.955], "radius": [0, 0, 1.33, 1.33], "edge": [[0, 0]], "material": "ebony_rim", "blend": {"material": "ebony_skirt", "by": {"along": "x", "stops": "$rim"}}, "show": "$rest", "shadow": 0},
+  {"polygon": [[1.175, 92.363], [1.175, 26.502], [1.522, 16.151], [1.115, 7.4], [18.932, 7.4], [18.312, 16.151], [18.565, 26.502], [18.565, 92.363]], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_side", "by": {"along": "y", "stops": "$side"}}, "show": "$rest", "shadow": 0},
+  {"polygon": [[3.3, 85.7], [16.7, 85.7], [18.3, 92.4], [1.7, 92.4]], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_front", "by": {"along": "y", "stops": "$front"}}, "show": "$rest", "shadow": 0},
+  {"polygon": [[9.3, 92.3], [13.2, 92.3], [12, 93.3], [11.3, 93.9], [10.6, 93.3]], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_front", "by": {"along": "y", "stops": "$tip"}}, "shadow": 0, "show": "$rest"},
+  {"polygon": [[3.494, 85.794], [3.494, 6.877], [16.517, 6.877], [16.517, 85.794]], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_sheen", "by": {"along": "y", "stops": "$light"}}, "show": "$rest", "shadow": 0},
+  {"line": [[3.494, 85.794], [3.494, 6.877]], "width": 0.391, "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_glint", "by": {"along": "y", "stops": "$light"}}, "show": "$rest", "shadow": 0},
+  {"line": [[16.517, 85.794], [16.517, 6.877]], "width": 0.391, "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_glint", "by": {"along": "y", "stops": "$light"}}, "show": "$rest", "shadow": 0},
+  {"rect": [3.3, 85.4, 13.3, 0.55], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_sheen", "by": {"along": "x", "stops": "$lip"}}, "shadow": 0, "show": "$rest"},
+  {"rect": [0.159, 5.719, 19.682, 91.861], "radius": [0, 0, 1.33, 1.33], "edge": [[0, 0]], "material": "ebony_rim_low", "blend": {"material": "ebony_foot_low", "by": {"along": "x", "stops": "$foot"}}, "show": "$down", "shadow": 0},
+  {"rect": [0.681, 5.719, 18.638, 88.029], "edge": [[0, 0]], "material": "ebony_skirt_low", "show": "$down", "shadow": 0},
+  {"rect": [2.842, 85.58, 14.419, 8.168], "edge": [[0, 0]], "material": "ebony_front_low", "show": "$down", "shadow": 0},
+  {"rect": [9.6, 86.8, 3.6, 7.2], "edge": [[0, 0]], "material": "ebony", "opacity": {"along": "x", "stops": "$seam"}, "shadow": 0, "show": "$down"},
+  {"polygon": [[2.842, 86.58], [2.842, 7.637], [17.261, 7.637], [17.261, 86.58]], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_grey", "by": {"along": "y", "stops": "$low"}}, "show": "$down", "shadow": 0},
+  {"polygon": [[9.665, 6.637], [13.279, 6.637], [12.395, 45.246], [12.195, 86.58], [11.204, 86.58], [11.004, 45.246]], "edge": [[0, 0]], "material": "ebony", "blend": {"material": "ebony_grey", "by": {"along": "y", "stops": "$streak"}}, "show": "$down", "opacity": {"along": "in", "stops": "$streak_edge"}, "shadow": 0},
+  {"rect": [-10, -10, 60, 16.6], "edge": [[0, 0]], "material": "rail_low", "blend": {"material": "rail", "by": {"along": "y", "stops": "$rail_dark"}}, "shadow": 0}
+ ]
+}

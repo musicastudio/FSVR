@@ -93,6 +93,19 @@ target_include_directories(check_gui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${PR
 set_target_properties(check_gui PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}>")
 add_test(NAME gui COMMAND check_gui)
 
+# The skin as it is embedded: every image is there and every description draws (tests/check_embedded.cpp).
+add_executable(check_embedded "${PROJECT_SOURCE_DIR}/tests/check_embedded.cpp")
+target_link_libraries(check_embedded PRIVATE fsvr_lib)
+set_target_properties(check_embedded PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}>")
+add_test(NAME plugin-skin COMMAND check_embedded)
+add_test(NAME plugin-skin-files COMMAND check_embedded "${CMAKE_CURRENT_SOURCE_DIR}/skin")
+
+# At every size from 50% to 200%, no picture without bands starts again within its rect (tests/check_bands.cpp).
+add_executable(check_bands "${PROJECT_SOURCE_DIR}/tests/check_bands.cpp")
+target_link_libraries(check_bands PRIVATE fsvr_lib)
+set_target_properties(check_bands PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}>")
+add_test(NAME plugin-skin-bands COMMAND check_bands)
+
 # How fast the effects' plots follow a drag (tools/dragbench.cpp, docs/performance.md): a measurement, not a test.
 add_executable(dragbench EXCLUDE_FROM_ALL "${PROJECT_SOURCE_DIR}/tools/dragbench.cpp")
 target_link_libraries(dragbench PRIVATE fsvr_lib)

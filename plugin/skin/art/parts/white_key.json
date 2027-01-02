@@ -1,0 +1,21 @@
+{
+ "values": {
+  "rest": true,
+  "down": false,
+  "body": [0, 0, 1, 1],
+  "body_low": [0, 0, 1, 1],
+  "face": "ivory",
+  "face_low": "ivory_low",
+  "high": 0.805,
+  "high_low": 0.677,
+  "bevel": 3.518,
+  "bevel_low": 1.219,
+  "tone": [0.943, 1.203, 1.689, 1.263],
+  "tone_low": [0.1, 0.647, 2.066, 0.714]
+ },
+ "parts": [
+  {"rect": [-10, -10, 230, 190], "material": "gap"},
+  {"rect": "$body", "radius": 2.412, "height": "$high", "bevel": "$bevel", "material": "$face", "tone": "$tone", "shadow": 0, "show": "$rest"},
+  {"rect": "$body_low", "radius": 2.412, "height": "$high_low", "bevel": "$bevel_low", "material": "$face_low", "tone": "$tone_low", "shadow": 0, "show": "$down"}
+ ]
+}

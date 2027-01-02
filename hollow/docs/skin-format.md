@@ -10,13 +10,14 @@ skin/
   params.json          host parameters (array)
   views/<view>.json    one file per view
   images/<group>/<name>.png
+  art/<group>/<name>.json   an image drawn from a description instead of a PNG, with materials, lights and shared parts beside it (see Drawn elements), optional
   fonts/<font>.png     glyph strips, or the TrueType files skin.json "fonts" names
   scales/<s>/<group>/<name>.png   the art rendered for another of the skin's "scales", optional
   scales/<s>/fonts/<font>.png     a glyph strip drawn for another scale, optional
   data/<name>.json     tables custom kinds read (waveforms, presets), optional
 ```
 
-All images are 8-bit RGBA PNG with straight (not premultiplied) alpha. Names are lowercase `snake_case`; image names are paths relative to `images/` without the extension (`knobs/rotary_large`), font names are file names in `fonts/` without the extension (`caption_grey`). Coordinates are integer pixels at scale 1, origin top-left, y down. Colours are CSS-style hex strings `#rrggbb` or `#rrggbbaa`.
+An image is an 8-bit RGBA PNG with straight (not premultiplied) alpha, or is drawn, each state or frame when it is first shown (see Drawn elements). Names are lowercase `snake_case`; image names are paths relative to `images/` or `art/` without the extension (`knobs/rotary_large`), font names are file names in `fonts/` without the extension (`caption_grey`). Coordinates are integer pixels at scale 1, origin top-left, y down. Colours are CSS-style hex strings `#rrggbb` or `#rrggbbaa`.
 
 ## skin.json
 
@@ -39,11 +40,13 @@ All images are 8-bit RGBA PNG with straight (not premultiplied) alpha. Names are
 - `scales` (optional): the window scales the skin is drawn at, each at its own resolution (see Scale), e.g. `[0.5, 0.75, 1, 1.5, 2]`.
 - `fonts` (optional): the TrueType fonts by name (see Fonts), and any font's text entry colours.
 - `colours` (optional): a palette, `{ "op1": "#406bb3ff", "op1_line": "#6e9eeeff", ... }`. Any string `"@op1"` in a view is that colour, and `"@op1/40"` the same with alpha `40` (two hex digits) in place of its own, so one palette serves a fill, a curve and its translucent area. A reference holding a `{var}` is resolved where it is drawn, once the var has a value: `"@op{op}"` in a custom kind's colour field follows the operator a view shows. The `matrix_wires` box and the `fseq` track colours also take `{n}`, the box's or the track's number (1..8): `"@op{n}"`. With a `"lit"` colour in it, a plot and the fields it sets point at each other: while the pointer is on a dot of an `eq`, `taps`, `sweep`, `drive` or `decay` plot, or holds one, every `number` field bound to a param that dot sets is outlined in it; while the pointer is on a `number` or `dial`, the dot that sets its param has its halo, as it has when held. A `sweep`, `drive` or `decay` plot counts the pointer as on its dot anywhere over it, since a press there takes it.
+- `fades` (default true): false switches every image's `fade` off, and the states change at once.
 - `images`: metadata only for images that need it. An image without an entry is one tile, no slicing.
   - `tiles` (default 1): the image is a strip of equal tiles (animation or state frames).
   - `axis` (default `"y"`): `"y"` = tiles stacked top to bottom, `"x"` = side by side. Tile `i` of `n` in a `w x h` image is `(0, i*h/n, w, h/n)` for `"y"` and `(i*w/n, 0, w/n, h)` for `"x"`. A requested tile index is clamped to `0..n-1`.
-  - `slice` `[top, right, bottom, left]`: nine-slice bands in pixels. When an image with `slice` is drawn into a rect of a different size than its tile, the four corners are copied 1:1, and the edges and the centre are filled by repeating their band from its top-left (tiled, not scaled). A band of 0 means that axis scales as a whole. Without `slice` an image is always drawn 1:1 at the rect's top-left and clipped to the rect.
+  - `slice` `[top, right, bottom, left]`: nine-slice bands in pixels. When an image with `slice` is drawn into a rect of a different size than its tile, the four corners are copied 1:1, and the edges and the centre are filled by repeating their band from its top-left (tiled, not scaled). On an axis whose two bands are both 0 the whole tile is the band: a larger rect starts it again from its first row or column, and a smaller one cuts off its end, so give an image bands on every axis on which it is drawn at another size. Where a widget and the tile of its `fill` are the same size at 1x and come out a pixel apart at another scale, by rounding alone, both ends stay whole: the middle row or column is drawn twice or left out. A picture with a mark on it (an arrow, a lamp) needs bands on that axis, with the whole mark inside one of them; otherwise rounding can take a row out of the mark. Without `slice` an image is always drawn 1:1 at the rect's top-left and clipped to the rect.
   - `passes` (default 1): how many times the image is composited, for art meant to be blended more than once.
+  - `fade`, `[there, back]` in ms: where a plate, a button or a piano key goes from the image's first tile to its second, it is shown on its way, both mixed, instead of changing at once; `"fade": [40, 80]` goes down quickly and comes back more slowly. Let go halfway it turns round from there; only a piano key played by a note that comes in goes to the end first. At either end it is the tile as it is. Each time is 0 to 2000, and with 0 that way changes at once. Under Fading states is what can use it.
   - `surface` (default true): false keeps the skin's `surface` off this image.
 - `steppers` (optional): `{ "width": 9, "plates": { "<plate image>": ["<down image>", "<up image>"], ... } }`. Every `number` drawn on one of these plates (its `fill` image) and taking input gets a down button at its left end and an up button at its right, each `width` px wide, the images centred in them: two tiles, at rest and held. A press steps the value once, and again every 100 ms after 400 ms held: one step of a stepped param, a hundredth of a continuous one, within the widget's `range` when it has one. The text keeps clear of them. A number with `"stepper": false` has none, nor does one too narrow for both.
 - `surface` (optional): a texture laid over the light, grey pixels of the skin's artwork and colour fills: every widget and view fill, dial, meter and slider image, and scrollbar part. Text, menus, tooltips and the custom kinds' own drawings are never touched. `{ "image": "surfaces/ice_metal", "lightness": [0.70, 0.86], "chroma": [0.06, 0.14], "strength": 1 }`:
@@ -143,6 +146,20 @@ A widget with no `param` keeps a local value (starting at `value`, default 0), s
 
 Button state tile: the strip is laid out as groups `[normal][pressed, if pressedTiles][hover, if hoverTiles]` followed by one disabled tile if `disabledTile`. Each group holds `states = (tiles - disabledTile) / (1 + hoverTiles + pressedTiles)` tiles, one per value (so a toggle's groups hold 2). The tile drawn is `min(value, states - 1) + states * group`, where `group` is 1 while pressed (if `pressedTiles`), else `1 + pressedTiles` while hovered (if `hoverTiles`), else 0; or the last tile when disabled and `disabledTile`. The pressed tile shows while the button is held, even if the pointer leaves it. `pressOffset` applies only while pressed with `pressedTiles`.
 
+**Fading states.** An image's `fade` counts in three places:
+
+- a `plate`, between its tile without and with its `onIf` (or its `midi_in` or `modified` source);
+- a `button`, between tile 0 and tile 1 of its strip: off and on for a toggle, at rest and held for a button of one value with `pressedTiles`;
+- a `piano` with `keyImages`, each key by itself. A note that comes in always takes its key to the second tile before it comes back, however short it is; a key clicked with the mouse turns round from where it is when it's let go.
+
+It changes at once, as without `fade`:
+
+- to any tile after the second, such as a toggle's held, hover and disabled tiles. They count as the first here: a toggle let go from its held tile fades from off to on;
+- where the `fill` names a fixed `tile`, and in every other widget, a `dropdown` too;
+- when the tile it goes to has not been drawn yet (Drawn elements). The background drawing usually has it ready.
+
+Only the image fades. A caption, its colour and `pressOffset` change at once. Both tiles are mixed as they stand on what lies beneath them, so see-through ones work too.
+
 `toggle`: each act flips the value between 0 and 1, or steps to the next value (wrapping) for a param with more than two values. A button without `toggle` just acts (runs its `action`, and a bound param briefly reads 1 for `momentary`/`repeat`).
 
 `press` says when a button acts: `"down"` (default: acts and toggles on mouse down), `"momentary"` (acts on down and again on release, value returns to 0 on release), `"repeat"` (like momentary and repeats every 100 ms while held after a 400 ms delay), `"up"` (standard push button: acts once on release inside). `pressOffset` `[dx, dy]` shifts the text while pressed.
@@ -218,7 +235,7 @@ These fields extend the tables above. A runtime that predates them ignores them.
 
 ### Fitting
 
-- An `embed` with `"fit": true` takes the size of the view it shows. A root view with `"fit": true` shrinks to the bounding box of its visible widgets, and the editor window resizes with it (through `Editor::Host::resize`), so hiding a keyboard strip makes the window shorter.
+- An `embed` with `"fit": true` takes the size of the view it shows. At a scale where that view's `fill` image comes out one pixel higher or lower than the view, since each is rounded for itself, the embed takes the image's height, so that no row stays bare and none is cut off (not for an image with `slice`, which fills any height). A root view with `"fit": true` shrinks to the bounding box of its visible widgets, and the editor window resizes with it (through `Editor::Host::resize`), so hiding a keyboard strip makes the window shorter.
 
 ### Edit all
 
@@ -240,7 +257,7 @@ These fields extend the tables above. A runtime that predates them ignores them.
 
 ### Piano key art
 
-- `piano` field `"keyImages": { "c": "<image>", "d": ..., "e": ..., "f": ..., "g": ..., "a": ..., "b": ..., "black": ..., "top": ..., "low": ... }`: each a two-tile image (normal, pressed). With it, a pressed key is drawn as tile 1 of its image at the key's place (the top C of the range uses `"top"`, and the first key, when it is white, `"low"`: an 88-key board's A0, with no black key beside it), instead of a highlight. With `keyImages` the piano draws every key from its image (tile 0, or tile 1 while pressed) at fixed positions, one octave per 130 px.
+- `piano` field `"keyImages": { "c": "<image>", "d": ..., "e": ..., "f": ..., "g": ..., "a": ..., "b": ..., "black": ..., "top": ..., "low": ... }`: each a two-tile image (normal, pressed). With it, a pressed key is drawn as tile 1 of its image at the key's place (the top C of the range uses `"top"`, and the first key, when it is white, `"low"`: an 88-key board's A0, with no black key beside it), instead of a highlight. With `keyImages` the piano draws every key from its image (tile 0, or tile 1 while pressed) at fixed positions, one octave per 130 px. With `fade` at a key's image the key moves between the two (Fading states).
 
 ### Flow and scrolling
 
@@ -373,17 +390,412 @@ One control at a time has the keyboard and shows it with a ring, one line wide, 
 - `custom` kind `"piano"` sends note on (velocity from the click's height on the key, higher on the key = softer) and note off to the plug-in's processor, and highlights the held key.
 - A `dial` with `"midi": "bend"` sends 14-bit pitch bend (normalized 0.5 = centre), `"midi": "cc<n>"` sends controller `n` (0..127 over the dial's range); `"spring": <normalized>` returns the dial there on release (a pitch wheel springs to 0.5). Such a dial usually has no param, or a `host: false` one.
 
+## Drawn elements
+
+An image can be described instead of painted. `art/<image name>.json` says which shapes an element is made of, how high they stand, what they are made of and which light falls on them, and the runtime draws it at the resolution of each scale, each state or frame when it is first shown. A view names it like any other image: `art/buttons/round.json` is `"fill": { "image": "buttons/round" }`. It needs no PNG and no entry in `skin.json`.
+
+| File | What it holds |
+|---|---|
+| `art/<image name>.json` | one element, in all its states |
+| `art/parts/<name>.json` | parts that several elements share |
+| `art/materials.json` | the materials that all of them may use, by name |
+| `art/lights.json` | the lights, by name |
+
+Where an image has both an `art/` file and PNGs, the drawing is used, and the PNGs are not embedded in the plug-in. An image without an `art/` file is read from its PNG as before. Of a drawn image's `skin.json` entry only `passes`, `fade` and `surface` count, and `surface` is false unless it says otherwise.
+
+**Units.** Lengths are pixels at 1x and may have decimals. x runs to the right and y down. Heights are in the same pixels, measured up from the sheet the element lies on: the sheet is 0, a raised button is above it and the floor of a well below. Angles are in degrees, clockwise, and 0 points to the top. The same file has to work at any size, one the skin lists in `scales` or not, so no value in it is fitted to one scale.
+
+**Colours** are `"#rrggbb"`, a palette colour `"@name"`, or `[r, g, b]` in linear light, where 1 is full and more than 1 is allowed. Alpha in a colour is ignored; see-through is `opacity`.
+
+### An element
+
+```json
+{
+  "size": [68, 68],
+  "light": "studio",
+  "values": { "top": 5 },
+  "states": [ {}, { "top": 2 } ],
+  "parts": [ { "circle": [34, 34, 12], "height": "$top", "bevel": 1.5, "material": "cap" } ]
+}
+```
+
+| Field | Meaning | Left out |
+|---|---|---|
+| `size` | `[width, height]` of one tile | an error |
+| `parts` | the parts, drawn in order (below) | an error |
+| `light` | a name from `art/lights.json` | no light: everything is black but materials that glow |
+| `view` | `[x, y]`: the point of the parts' coordinates that lies in the tile's top left corner | `[0, 0]` |
+| `stretch` | `[x, y, width, height]`: the piece of the drawing that fills the tile exactly (below) | drawn at the plain scale |
+| `values` | named values with their defaults | none |
+| `materials` | materials of this file's own, by name (see Materials) | none |
+| `states` | a list with one entry for each tile, saying which values differ there | one tile |
+| `frames` | tiles whose values run evenly from one end to the other | one tile |
+| `axis` | `"y"` stacks the tiles, `"x"` puts them side by side | `"y"` |
+| `slice` | `[top, right, bottom, left]`, the nine-slice bands (see `skin.json`), at 1x | not sliced |
+| `recolour` | one colour for the whole finished tile, shadows too, while every pixel keeps its opacity: `#rrggbb`, `@name`, `[r, g, b]` or `"none"`. As `"$value"` a state can set it | `"none"` |
+
+Whatever reaches past the tile is cut off, shadows too. A shadow reaches about three times the height of what throws it, to every side, and in `studio`, whose second lamp stands low, a little over four times. Leave that much room and a pixel or two more round a raised part: 20 px in `pot` round one that is 6 high. With less, the tile cuts the shadow off in a straight line. Close to the part it is strongest on the side away from the lamp, which is below it in both ready lights. Far out it is faint and nearly even, in `studio` a little stronger towards the top left. A light with a low lamp throws it farther.
+
+An outline is softened over about a pixel, half of it inside the shape. An element that has to be solid up to its tile's edge, such as a background, therefore needs a ground that reaches past the tile: `"rect": [-2, -2, 104, 104]` for a tile of 100 by 100. One that ends at the tile's edge leaves the outermost pixels see-through.
+
+**Stretch.** A tile has whole pixels, so at some scales it is a little larger or smaller than `size` times the scale, and the drawing then ends short of its edge or is cut off there. With `stretch` that piece of the drawing, in the parts' own coordinates, fills the tile exactly at every scale, across and down each for itself, while `size` and `view` still say which pixels the tile has. Only places move, the width and height of a `rect` and of a `fit` among them: radii, bevels, heights, the width of a line, shadows, textures and noise stay as they are, and a turned part is stretched before it is turned, so it keeps its shape.
+
+**Values.** `"$top"` anywhere in a part, also inside a list, stands for the value `top`: a number, a material's name, `true` or `false`, or a list. A value has to be named in `values` before a state, a frame or a part uses it. Two exceptions: `radius` takes no whole list from a value, though its four numbers may each be one, and materials and lights use no values.
+
+**States.** Each entry of `states` is a tile. `{}` is a tile with every value at its default. The order is the one the widget reads: a button with `"pressedTiles": true` takes the tile at rest and then the held one, a toggle takes off and then on, and the other layouts are under Types (Button state tile).
+
+**Frames** are for an image that moves, a dial or a meter: `"frames": { "count": 128, "set": { "turn": [-135, 135] } }` makes 128 tiles and runs `turn` from -135 in the first to 135 in the last. A longer list is spread evenly over the frames and read between its entries, which gives a curve. Frames run numbers only, up to 1024 of them. An element has `states` or `frames`, not both.
+
+### A part
+
+A part is an outline with a height. Each has exactly one of these:
+
+| Field | Outline |
+|---|---|
+| `rect` `[x, y, width, height]` | a rectangle. `radius` rounds the corners: one number, or four from the top left clockwise (default 0). `sides` is under Edges |
+| `circle` `[x, y, radius]` | a circle round that point |
+| `line` `[[x, y], ...]` | a line through the points, `width` px wide (default 1), with round ends. It closes when the last point repeats the first |
+| `polygon` `[[x, y], ...]` | a closed shape through three points or more. `radius`, one number, rounds every corner |
+| `path` `"M0 0L..."` | an SVG path (all its commands), filled, with holes where it overlaps itself. `fit` `[x, y, width, height]` is required: the path is scaled to fit in there, keeping its proportions, and centred |
+| `parts` `[...]` | a group: parts that are placed, turned, repeated and shown together |
+| `use` `"name"` | the parts of `art/parts/<name>.json`, placed like a group. `set` `{ "value": ... }` gives values to that file |
+
+A shared file is `{ "values": {...}, "materials": {...}, "parts": [...] }`, of which only `parts` is needed. It sees only its own values, so pass on what it needs: `{ "use": "cap", "set": { "top": "$top" } }`.
+
+These fields place a part, a group or a `use`:
+
+| Field | Meaning | Left out |
+|---|---|---|
+| `turn` | degrees it is turned. The light stays where it is | 0 |
+| `about` | `[x, y]`: the point it turns round, only together with `turn`. Give the part's own middle to turn it on the spot | `[0, 0]`, the corner of the coordinates |
+| `scale` | how many times its stated size it is drawn, measured from the corner of the coordinates: places, widths, heights, `about` and `step` alike, and all that is in a group. `{ "use": "dial", "scale": 0.5 }` draws a shared dial at half its size. Textures and the softness of edges stay as they are | 1 |
+| `repeat` | `{ "count": [across, down], "step": [dx, dy] }` for a grid, or `{ "count": n, "turn": degrees, "about": [x, y] }` for a ring, each copy turned that much farther | one copy |
+| `only` | `[first, last]`: only these copies are shown, counted from 0, along each row first | all |
+| `skip` | `[first, last]`: these copies are left out | none |
+| `show` | `true` or `false` | `true` |
+
+To move a group from one state to the next, repeat it at both places and let each state show one of the copies. Here a handle and its mark jump 22 px to the right:
+
+```json
+{
+  "size": [92, 62],
+  "light": "studio",
+  "values": { "at": [0, 0] },
+  "states": [ {}, { "at": [1, 1] } ],
+  "parts": [
+    {
+      "repeat": { "count": [2, 1], "step": [22, 0] },
+      "only": "$at",
+      "parts": [
+        { "rect": [24, 24, 22, 16], "radius": 4, "height": 5, "bevel": 2, "material": "cap" },
+        { "circle": [35, 32, 2], "height": 5, "material": "tick" }
+      ]
+    }
+  ]
+}
+```
+
+The remaining fields, on heights and looks, belong on the shapes. On a group or a `use` they are a mistake.
+
+### Order, and when a cut shows
+
+Parts are drawn in the order they are written, and there are two kinds:
+
+- **A part that rises or stays level covers what is under it**, whatever the heights are. Write what lies lowest first.
+- **A part whose last height is below its first is a cut.** It shows only where it goes deeper than what is already there, and leaves the rest alone. So two wells that overlap join into one, and a cut has to come after the part it is cut into.
+
+A cut starts at the height of the surface it is cut into. A groove 2 px deep in a button whose top is at 6 runs from 6 to 4: `"edge": [[0, 6], [1, 4]]`. Written from 0 to -2 it would go right through the button and 2 px into the sheet, and written from 6 to 4 beside the button it would not show at all, because the sheet there is lower already. Bare ground, where nothing is drawn yet, counts as height 0.
+
+A cut throws no shadow. Its rim shades its walls and floor by itself, more the deeper and narrower it is.
+
+### Heights and edges
+
+The usual part needs two fields:
+
+- `height` (default 0): how high its top lies.
+- `bevel` (default 0): how wide its sloping edge is.
+
+`"height": 4, "bevel": 1.5` stands 4 px high, with straight sides up to 2.5 and a slope of 45 degrees from there to the top. A height below 0 is a cut into the sheet: `"height": -6` is a well 6 px deep with upright walls. With a bevel its walls slope all the way from 0 to the floor over that width, so `"height": -6, "bevel": 6` has walls at 45 degrees and `"bevel": 2` steep ones.
+
+For any other shape give the profile yourself, with `edge` in place of `height` and `bevel`. It is a list of `[px inside the outline, height]`, from the outline inwards. The last height goes on to the middle. Two entries at the same place are an upright step. This is `"edge": [[0, 0], [0, 2], [3, 5]]` on a part 14 px wide, seen from the side:
+
+```
+height
+  5           __________
+            /            \
+  3        /              \
+  2       |                |
+          |                |
+  0  _____|                |_____   sheet
+          0  3          3  0        px inside the outline
+```
+
+An `edge` may also have a single entry. `"edge": [[0, -3]]` is a level plate at that height, without an edge, and it covers what is there. That is how a flat mark lies on the floor of a well 3 px deep. `"height": -3` would not show there: it is a cut, and the floor is as deep already.
+
+- `smooth` (default false): `true` rounds the profile. It bends evenly from entry to entry and arrives level at the last one, so `[[0, 0], [5, 5]]` becomes a quarter of a round. Steps stay sharp.
+- `sides` `[top, right, bottom, left]` (default all 1; only on a `rect`): how wide the edge is on each side, as a multiple of the profile's. 2 makes that side's slope twice as wide, and 0 leaves the side open: it has no edge there and the top runs straight out, like a tab at its foot.
+- `tilt` `[across, down]` (default `[0, 0]`; only on a cut): its rim lies on a slope. All its heights rise by so many px for each px to the right and down, in the part's own coordinates; at the middle of the part they are as written. For a groove in a surface that leans or bends, whose one rim lies higher than the other: `{ "rect": [20, 0, 14, 30], "sides": [0, 1, 0, 1], "edge": [[0, -3], [7, -10]], "tilt": [0.3, 0] }` has its left rim at -5.1 and its right one at -0.9.
+- `mirrors` (default false; only on a cut): its walls show each other. Without it they give back the light's `bounce` of what the rim keeps out, in one even tone; with it each point shows what the wall opposite sends its way, as a polished groove does, and `bounce` is the share of that: `{ "rect": [0, 10, 60, 20], "sides": [1, 0, 1, 0], "edge": [[0, 0], [10, -10]], "mirrors": true }`. Drawing it takes longer.
+
+A slope looks lighter or darker by the way it faces: under both ready lights edges that lean to the top of the window are lighter and those that lean to the bottom darker. A cut's far wall leans the other way, so a well has a dark top wall and a light bottom one. That is what makes a part look raised or sunk.
+
+### Looks
+
+| Field | Meaning | Left out |
+|---|---|---|
+| `material` | a material's name (see Materials) | a cut shows what it is cut into, only lit as its walls and floor are; any other part shows nothing but its shadow |
+| `edges` | a list of materials for the profile's stretches, from the outline inwards, where they differ from `material`. An upright step is not a stretch. At most 7; `null` is a stretch without a material | all in `material` |
+| `shadow` | how strong a shadow it throws on what is drawn before it: 1 as the light gives it, 0 none; or gradients, by place | 1 |
+| `opacity` | 0 (clear) to 1 (solid), or gradients | 1 |
+| `blend` | `{ "material": "name", "by": gradients }`: a second material laid over the first, as strongly as the gradients say. Both fields are needed | none |
+| `tone` | `[top, right, bottom, left]`: a factor on the brightness of the slopes that lean each way, for a last correction by eye | all 1 |
+
+Only a part above the sheet throws a shadow. On an empty ground the shadow goes into the image's alpha, so it falls on whatever the view has behind the image. A part that fills its image throws it too: it shows in the corners that a round outline leaves free, and through the part where that is see-through.
+
+**Gradients** are one of these or a list of them, whose values add up (and are kept between 0 and 1): `{ "along": "in", "stops": [[0, 1], [6, 0]] }`.
+
+- `along` (required): `"in"` counts px inside the outline, below 0 outside it, where a shadow lies; `"x"` and `"y"` are the part's own coordinates, as they were before it was turned.
+- `stops` (required): `[place, value]` pairs in rising order. Between two it runs evenly, and before the first and after the last it stays.
+- `facing` (optional): degrees. The gradient then counts in full on the side of the shape that faces that way, less as the outline turns away, and not at all from a right angle on. 0 is the side towards the top. The side is read from the nearest point of the outline. Where that jumps from one edge to another, as in an inner corner, the gradient breaks off along a line. It suits round outlines, not angular ones.
+
+A shadow with gradients is the one the light gives times their value at each place, so it can fade out with the distance. This shared file's shadow is whole up to 1 px outside the outline and gone from 5 px on, and its name lets an element or a theme change that without touching the shape:
+
+```json
+{
+  "values": { "fade": [[-5, 0], [-1, 1]] },
+  "parts": [{ "circle": [20, 20, 8], "height": 4, "bevel": 1, "material": "cap", "shadow": { "along": "in", "stops": "$fade" } }]
+}
+```
+
+### Materials
+
+A material is described once and used by its name. There are two places for it, both an object of materials by name, `{ "name": { ... }, ... }`:
+
+- `"materials"` in an element's own file, or in a shared one: for that file alone. Two elements may each have a `lamp` of their own.
+- `art/materials.json`: for every element.
+
+A name is looked up in the file that names it first, then in `art/materials.json`. The file that names it is also the one that sets a value: an element may give one of its own materials to a shared file with `set`.
+
+A theme changes names, not elements. What it should be able to change therefore stands in a shared file under a name of its own: colours and finishes in `art/materials.json`, and the numbers that shade (`tone`, `shadow`, `opacity` and `blend`) in the `values` of a file in `art/parts/`.
+
+FSVR's `art/materials.json` has these ready:
+
+| Name | Looks like |
+|---|---|
+| `aqua` | the window's hammered chrome, pale turquoise, with soft light and dark areas that lie across the window |
+| `aqua_hover` | the same, a little lighter, for the pointer over it |
+| `tab_low`, `tab_high` | the same for the lower and the upper half of a raised tab's slope; with `_hover` for the pointer over it |
+| `brushed` | mid grey steel, brushed at 45 degrees: the wells' floors |
+| `keybed` | the same, darker: the floor under the keyboard |
+| `well_dark`, `well_dark_rim` | dark blue grey, plain: the ground of lists and of the matrix, and the line round one |
+| `matrix_slot` | the same, lighter: a raised cell of the matrix |
+| `tab_rim` | a little lighter dark blue grey, plain: the line round a tab |
+| `glass`, `glass_light`, `glass_dark` | see-through plates that stand on the chrome, white, whiter and nearly black; with `_rim` for their bevel |
+| `sheet_light`, `sheet_dark` | the same for sunk panels, clearer; with `_wall` for their walls |
+| `graphite`, `slate`, `slate_light` | solid dark greys, slate a little lighter and bluer: small plates and header bars; `slate_light` for the pointer over one |
+| `cap` | dark grey lacquer with a soft shine: a knob |
+| `fader_cap_face`, `fader_cap_floor` | `cap`, a little lighter, for a fader's handle; and white, the same in any light: what its foot shows of the ground it stands on |
+| `drum` | the same with a thinner coat and a coarser grain: a wheel one looks at from the side |
+| `dial_cap`, `dial_side` | the same with a stronger shine and no grain to speak of, and its darker side without any shine: a dial's cap; with `_orange` in orange |
+| `groove`, `groove_fine`, `groove_black` | `cap` but grainy: the knob's groove; less grainy for a small knob, and nearly black |
+| `bezel`, `bezel_dark`, `tick` | flat dark grey, near black and black, the same in any light |
+| `button`, `button_light` | dark blue grey with a soft shine: a dark button, and the same a little lighter, for the pointer over it |
+| `silver`, `silver_light`, `silver_dark` | blue grey metal with a soft shine: a light button, the same for the pointer over it, and one that is held or on |
+| `silver_sunk`, `well_dark_sunk` | `silver` and `well_dark`, a little darker and grainier: the floor of something sunk; with `_wall`, lighter, for its walls |
+| `screen` | nearly black with a soft shine: a display that is off or shows curves; with `_wall` for the walls round it |
+| `frame` | the same, a little lighter and less shiny: the frame round a display |
+| `lcd`, `lcd_dot`, `lcd_ink` | a green display, its dots that are off, a little darker, and the nearly black green of what it shows |
+| `blue`, `blue_light` | strong blue metal with a soft shine: a raised sign, and the same lighter, for the pointer over it |
+| `socket` | nearly black, plain: a dark inset for a sign |
+| `key`, `key_light`, `key_low`, `key_low_light` | neutral grey lacquer, for a button that a view tints: at rest and with the pointer over it, and the same two for the floor of one pressed in |
+| `glass_button` | milky see-through glass: a button that stands on the chrome |
+| `pale`, `pale_dark` | white and light grey, plain: a light sheet that lies level |
+| `paper`, `paper_dark` | flat near white and light grey, the same in any light |
+| `mark_red`, `mark_orange`, `mark_yellow`, `mark_green`, `mark_cyan`, `mark_blue`, `mark_purple` | flat colours, the same in any light: the ones a preset can be marked with |
+| `shade`, `shade_far` | black with a grain in its opacity, for soft shadows drawn as plates with an `opacity`: by the part, and farther out. Beside a light button they are a little weaker (`_light`, 0.925 times), and a body that glows or is see-through needs a weaker shadow still (`_glow`, 0.617 times, and `_glass`, 0.518 times) |
+| `mark`, `mark_dim`, `mark_lit`, `ink` | a printed or cut-out sign in near white, in grey, lit green and in near black |
+| `mark_pale`, `mark_black`, `mark_grey`, `mark_ring`, `mark_cross` | flat colours for the small signs in lists: an arrow on a dark row and on a lit one, a grey bar, the dark line round a dot, and a cross |
+| `star_white`, `star_line`, `star_line_dark`, `star_grey` | flat colours for stars: a full one, the line of an empty one, and the line and face of an empty one on a light bar |
+
+| Field | Meaning | Left out |
+|---|---|---|
+| `like` | another material's name. This one is the same but for the fields given here. In an element's file, `"cap": { "like": "cap", ... }` starts from the `cap` in `art/materials.json` | starts from the defaults |
+| `colour` | its colour. A material with `patches` has it multiplied with theirs | white |
+| `metallic` | 0 matt or lacquer, 1 metal. Metal shows the sky and lamps mirrored in its colour, the rest takes light evenly | 0 |
+| `roughness` | 0 to 1: how blurred its mirroring is. Around 0.4 is satin | 0.5 |
+| `coat` | 0 to 1: a clear lacquer over it that mirrors for itself | 0 |
+| `coatRoughness` | 0 to 1: how blurred the lacquer mirrors | 0 |
+| `opacity` | 0 to 1, multiplied with the part's | 1 |
+| `glow` | `true` shows the colour as it is, whatever the light and the slope: lamps, printed marks | `false` |
+| `noise` | fine grain, one value to a pixel: how far it strays, as a share of the brightness. 0.01 is faint, 0.05 clearly grainy | 0 |
+| `opacityNoise` | the same in its opacity, as a share of that; the colour stays even. For see-through plates. The soft pixels along an outline have none. Where a part is fully solid it can only take away, so give the material an `opacity` below 1 if it should go both ways | 0 |
+| `textures` | `flecks`, `streaks` and `patches` (below) | none |
+
+To use a new colour, add a material to the element: `"materials": { "red": { "like": "cap", "colour": "#7a2f2a" } }`, and `"material": "red"` on the part.
+
+**Textures** lie in the parts' coordinates, not on the part, so parts of one material match where they meet. An element that has to match the chrome round it takes the same coordinates: it gives its place in the window as `view` and its parts at their places in the window.
+
+- `flecks`: a hammered look, of small leaning strokes. `count` of them (default 0) in every square of `tile` px (16 to 1024, default 256), about `length` px long and `width` px wide (default 1 each), leaning `angle` degrees (0) give or take `scatter` (0). `strength` (0) is how much the brightest add, as a share of the brightness, and `soft` (0) a broad unevenness under them.
+- `streaks`: brushing along `angle` degrees (default 0; 45 runs from the bottom left to the top right), in lines about `width` px fine (1) and `length` px long (100). `strength` (0) is how far they stray, as a share of the brightness: 0.005 is what `brushed` has.
+- `patches`: lightness and colour that change across the window, in place of one colour. Everything in it is counted in levels from 0 to 255.
+  - `ramp` `[[lightness, "#rrggbb"], ...]` (two or more, rising, hex colours only): the colour that goes with each lightness.
+  - `gradient` `[[y, lightness], ...]` (two or more, going down): the lightness by height in the window.
+  - `patches`: soft-edged boxes that add to it, each `[middle x, middle y, half width, half height, soft left, soft right, soft top, soft bottom, slant, lightness, hue]`. The soft values are how wide each edge is in px, `slant` moves the box that many px to the right for each px down, `lightness` is added, and `hue` (may be left out) is how much of the shared `hue` is added. Default none.
+  - `clip` `[low, high]`: the lightness is held between these (default `[0, 255]`). `hue` `[r, g, b]`: a shift of the colour (default none). `bend`: how many px away a sloping face looks the patches up, as if it mirrored them (default 0).
+
+### Lights
+
+`art/lights.json` is one object with every light by name. FSVR's skin has four ready:
+
+| Name | Looks like |
+|---|---|
+| `studio` | the window's own light: even, from above the window's top edge, with a sky that is lighter towards the top. Nothing shows a lamp's reflection. For anything that lies in or on the chrome |
+| `pot` | two lamps close by, a strong one above and a small one at the lower right, that show as highlights on round and shiny parts. For knobs and caps in dark materials. Level parts in `aqua` or `brushed` turn white in it |
+| `drum_wide`, `drum_tall` | the same two lamps for a long, narrow element that lies (92 by 17 px) and for one that stands (17 by 92): an area lamp's lengths go by the element's width, so each needs its own. The walls of a cut give back all the light that its rim keeps out, as one with `mirrors` needs |
+
+| Field | Meaning | Left out |
+|---|---|---|
+| `sky` | `{ "low": colour, "high": colour }`: what comes from the window's bottom and top, even in between. A level face gets the mean of the two: with both at 1 a matt white one shows white. Both are needed | black |
+| `suns` | up to four lamps far away: `{ "dir": [x, y, z], "power": colour, "angle": degrees }`. `dir` points **to** the lamp, x right, y down, z up out of the window. At a `power` of 3.14 a matt white face turned to it shows white. `angle` (default 0) is how soft its shadows are. A sun has no reflection, so it hardly lights metal | none |
+| `areas` | up to four lamps near by, rectangles (below) | none |
+| `bounce` | how much of the light that a cut's rim keeps out comes back from its walls, 0 to 1 | 0.5 |
+| `filter` | how many pixels wide edges are softened, at every scale. 1 is crisp, 1.5 softer | 1.5 |
+
+An area lamp's lengths are counted in half widths of the element, from its middle, so an element of another size is lit alike. `at` `[x, y, z]` is its place and `dir` the way it shines, **from** the lamp (both required). `w` and `h` are its size (default 1 each), and `power` a colour (required): from about 5 half widths away, 400 is a bright lamp. `reflected` (default false) lets shiny materials mirror it. `through` (default 0) is the share of its light that gets past a cut's rim that should block it: one number, or three for matt light, blurred reflection and the coat's.
+
+### Example: a round push button
+
+A button with two tiles, at rest and held. Start with the cap: a circle with a rounded profile that rises 3 px straight up and then bends over to its top at 6. The cap is 28 px wide and the tile 68, which leaves 20 px on every side: three times the height for the shadow, and 2 more.
+
+`art/buttons/round.json`, step 1:
+
+```json
+{
+  "size": [68, 68],
+  "light": "pot",
+  "parts": [
+    { "circle": [34, 34, 14], "edge": [[0, 0], [0, 3], [5, 6]], "smooth": true, "material": "cap" }
+  ]
+}
+```
+
+Now a seat for it. This is a cut, so it runs from the sheet's height down, and it stands before the cap because the cap covers it.
+
+`art/buttons/round.json`, step 2:
+
+```json
+{
+  "size": [68, 68],
+  "light": "pot",
+  "parts": [
+    { "circle": [34, 34, 17], "edge": [[0, 0], [2, -2]], "material": "tab_rim" },
+    { "circle": [34, 34, 14], "edge": [[0, -2], [0, 3], [5, 6]], "smooth": true, "material": "cap" }
+  ]
+}
+```
+
+Held down, the cap lies lower. The heights that change become values, and `states` gives the second tile its own. The shadow follows by itself.
+
+`art/buttons/round.json`, step 3:
+
+```json
+{
+  "size": [68, 68],
+  "light": "pot",
+  "values": { "side": 3, "top": 6 },
+  "states": [ {}, { "side": 0, "top": 2 } ],
+  "parts": [
+    { "circle": [34, 34, 17], "edge": [[0, 0], [2, -2]], "material": "tab_rim" },
+    { "circle": [34, 34, 14], "edge": [[0, -2], [0, "$side"], [5, "$top"]], "smooth": true, "material": "cap" }
+  ]
+}
+```
+
+Last, a small lamp in the middle that lights while the button is held. It needs two materials, which only this button uses, so they stand in its own file. The lit one glows, so it shows its colour in full.
+
+The lamp sits in a cut in the cap, so the cut starts at the cap's top and ends below it, and both heights go down with the cap.
+
+`art/buttons/round.json`, complete:
+
+```json
+{
+  "size": [68, 68],
+  "light": "pot",
+  "values": { "side": 3, "top": 6, "dip": 4.5, "lamp": "lamp" },
+  "states": [ {}, { "side": 0, "top": 2, "dip": 0.5, "lamp": "lamp_lit" } ],
+  "materials": {
+    "lamp": { "colour": "#5e1a12", "roughness": 0.3 },
+    "lamp_lit": { "colour": "#ff7550", "glow": true }
+  },
+  "parts": [
+    { "circle": [34, 34, 17], "edge": [[0, 0], [2, -2]], "material": "tab_rim" },
+    { "circle": [34, 34, 14], "edge": [[0, -2], [0, "$side"], [5, "$top"]], "smooth": true, "material": "cap" },
+    { "circle": [34, 34, 4], "edge": [[0, "$top"], [1.5, "$dip"]], "edges": [null], "material": "$lamp" }
+  ]
+}
+```
+
+In a view, among its `widgets`:
+
+```json
+{ "type": "button", "rect": [100, 100, 68, 68], "fill": { "image": "buttons/round" }, "press": "momentary", "pressedTiles": true }
+```
+
+### Looking at it
+
+```
+hollow-render <skin folder> --element buttons/round out.png --scale 2
+```
+
+draws the element alone with all its tiles, on a clear ground. Without `--scale` it is drawn at 1x. Look at it at every scale the skin lists (FSVR's are 0.5, 0.75, 1, 1.5 and 2), enlarged: at 0.5x a line under 1 px wide turns faint, a bevel under 1 px hardly shows, and a curved gap or rim narrower than about 3 px breaks up into beads (all in px at 1x). To see it on the chrome, put `{ "rect": [-2, -2, 72, 72], "material": "aqua" }` first in `parts` for a moment, a ground that reaches 2 px past a tile of 68. In a view, `hollow-render <skin folder> <view> out.png --scale 2` shows it in its place, and a plug-in started with `HOLLOW_SKIN_DIR` (Live editing) shows it live.
+
+### Mistakes
+
+A mistake stops the element from being drawn, and one message says where it is: the file, the part (counted from 1, a group's own parts after it), or the state or material, and the field. Only the first is given, so mend it and look again. `hollow-render --element` prints it and ends with code 1; in the plug-in the image is then missing. The plug-in reads the first state or frame when it loads and each other one when it is first shown: a mistake that only that one has is printed then, and it shows as the first does. `--element` reads them all. Only a skin read from its folder (Live editing) falls back to the PNG, if there is one.
+
+| Message | What to do |
+|---|---|
+| `no art/buttons/round.json in <skin>` | the file's name or folder is wrong |
+| `art/x.json: expected ',' or '}' at line 2` | the JSON is broken there or on the line before |
+| `art/x.json: part 1: unknown field "color"` | misspelt, or not a field of a part |
+| `art/x.json: part 1: should have one of rect, circle, line, polygon, path, parts and use` | the part has no outline, or two |
+| `art/x.json: part 1: rect: should be a list of 4 numbers` | too few or too many |
+| `art/x.json: part 1: height: should be a number` | it is text, or a value that isn't a number |
+| `art/x.json: part 1: width: does nothing on a rect` | the field belongs to another outline |
+| `art/x.json: part 1: material: does nothing on a group: give it to the parts in it` | heights and looks go on the shapes |
+| `art/x.json: part 1: material: no value called face` | `$face` isn't in `values` |
+| `art/x.json: state 2: no value called x` | the state sets a value that isn't in `values` |
+| `art/x.json: part 1: set: art/parts/cap.json has no value called x` | the shared file doesn't have that value |
+| `art/x.json: part 2: part 1: material: no material called "gold" in this file or in art/materials.json` | add it to one of them, or mend the name |
+| `art/x.json: part 1: edge: stands in place of height and bevel` | use one or the other |
+| `art/x.json: part 1: edge: should run inwards from one entry to the next` | the first numbers have to rise or stay |
+| `art/x.json: part 1: edges: has more materials than the edge has stretches` | an edge of three entries has two stretches |
+| `art/x.json: part 1: path: isn't SVG path data, or has nothing in it to fill` | a letter or number in it is wrong or missing |
+| `art/x.json: materials: lamp: colour: no such colour: "red"` | write `#rrggbb`, `@name` or `[r, g, b]` |
+| `art/x.json: recolour: no such colour: "red"` | the same, or `none` |
+| `art/lights.json: x: suns: dir: is missing` | a lamp needs it |
+
+Some things go wrong without a message:
+
+- A part isn't there: it is a cut that isn't deeper than what is under it, or a later part covers it, or it lies outside the tile (`turn` without `about` can send it there).
+- A part is only a shadow: it has no `material`.
+- Everything is black: the element has no `light`.
+- The outermost pixels are see-through: the ground ends at the tile's edge instead of past it.
+- The shadow ends in a straight line: the tile is too small for it. Give it more room, or let it fade out before the edge with gradients in `shadow`.
+- The states look alike: they set a value that no part uses.
+- A mistake in a part that no state shows, or in a material that no part uses, comes to light only when it is used.
+
 ## Fonts
 
 A font is a TrueType file or a PNG glyph strip. `skin.json` `"fonts"` names the TrueType ones: `{ "<font>": { "file": "<a .ttf in fonts/>", "size": <em in px at 1x>, "colour": "#rrggbbaa", "tracking": <px added to every advance>, "shadow": { "colour": "#rrggbbaa", "offset": [dx, dy] } } }`, `caret` and `selection` as for any font (Text entry). The runtime rasterizes its Latin-1 glyphs at the skin's scale when the skin loads, antialiased, the shadow under them, each advance kept to 1/64 px; kerning is not applied. Its box runs from the tallest ASCII ink to the deepest, so a Latin-1 accent above the capitals clips. A widget names it like any font, so a skin moves from strips to TrueType without touching its views.
 
-A glyph strip at another of the skin's scales is `scales/<s>/fonts/<font>.png` when the skin has one, drawn at that size; without one the 1x strip is used as it is.
+A glyph strip for another scale is `scales/<s>/fonts/<font>.png`, and it is used as it is at that scale. At a scale without a strip the runtime resizes the nearest larger one the skin has, or the largest where none is larger, each glyph by itself. Every advance is kept to 1/64 px, so a text is as long as the scale says.
 
 A glyph strip is a PNG holding the 256 characters of Latin-1 (codes 0..255) left to right. If row 0 of the image has exactly 256 pixels with non-zero alpha, it is a marker row: each marked column starts the next glyph, a glyph runs to the next marker (the last one to the right edge), and glyph pixels are rows 1..h-1. Otherwise the font is fixed width: each glyph is `w / 256` wide and `h` tall. Glyphs are drawn as they are coloured in the image (alpha blended). Text is UTF-8; code points above 255 draw as `?`.
 
 ## Scale
 
-With `skin.json` `"scales": [0.5, 0.75, 1, 1.5, 2]` the skin is drawn at each scale it lists: the runtime loads it again with every rect, pad, offset, row height, column width, view size, slice band and font size multiplied (rects by their edges, so rects that meet at 1x still meet), its `density` multiplied with them, and each image from `scales/<scale>/<group>/<name>.png` (`scales/0.75/knobs/rotary_large.png`), or, where the skin has no such file, the 1x image resampled tile by tile. Sizes round half away from zero. The window is that load's root view, shown one pixel to one, so every scale is drawn at its own resolution; the session keeps the scale. Picture fonts stay at 1x unless the skin has a strip drawn for the scale (`scales/<s>/fonts/`), so a skin with scales wants TrueType fonts or a strip per scale.
+With `skin.json` `"scales": [0.5, 0.75, 1, 1.5, 2]` the skin is drawn at each scale it lists: the runtime loads it again with every rect, pad, offset, row height, column width, view size, slice band and font size multiplied (rects by their edges, so rects that meet at 1x still meet), its `density` multiplied with them, and each image from `scales/<scale>/<group>/<name>.png` (`scales/0.75/knobs/rotary_large.png`), or, where the skin has no such file, from the nearest larger one it has, or the largest where none is larger, resampled tile by tile to the 1x image's size times the scale. A drawn element is drawn again at that scale and needs no file for it. Sizes round half away from zero. The window is that load's root view, shown one pixel to one, so every scale is drawn at its own resolution; the session keeps the scale. A picture font without a strip for the scale (`scales/<s>/fonts/`) is resized (see Fonts), which is softer than a strip made for it, so a skin with scales wants TrueType fonts or a strip per scale.
 
 Without `"scales"` the runtime draws at scale 1 into a buffer and presents it at an integer scale 1..4 with nearest-neighbour pixel replication, so the artwork stays sharp. A `scale` action offers the scales either way. In the standalone the scale chosen is drawn at the one nearest to it times the display's own factor (`Editor::setDisplayScale`, from the app's `set_scale`: DPI over 96 on Windows), so 1x looks the same size on a 100% and a 200% display; the scale saved and shown stays the one chosen.
 
