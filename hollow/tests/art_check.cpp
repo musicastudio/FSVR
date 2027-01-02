@@ -1135,6 +1135,7 @@ int main() {
         check(!f.step(img, false, false) && !f.moving(), "a state that stays doesn't move");
         check(f.step(img, true, false) && f.at > 0.3 && f.at < 1, "the first look already shows it moving");
         double was = f.at;
+        for (const auto t = std::chrono::steady_clock::now(); std::chrono::steady_clock::now() == t;) {}   // two looks within one tick of the clock show no movement
         check(f.step(img, false, false) && f.at < was && f.at > 0, "let go on the way it turns round from there");
         rest(90), f.step(img, false, false);
         check(f.at == 0 && !f.moving(), "and comes back to rest");
