@@ -1,0 +1,15 @@
+{
+ "size": [28.5, 161],
+ "view": [0, 0],
+ "stretch": [0, 0, 29, 161],
+ "light": "studio",
+ "axis": "x",
+ "values": {"rest": true, "down": false},
+ "states": [{}, {"rest": false, "down": true}],
+ "parts": [
+  {"use": "white_key", "set": {"rest": "$rest", "down": "$down", "body": [0.137, 7.913, 27.912, 150.858], "body_low": [0.137, 7.913, 27.912, 151.438]}},
+  {"use": "key_glow", "set": {"rest": "$rest", "down": "$down"}},
+  {"use": "black_shade", "set": {"rest": "$rest", "down": "$down"}, "repeat": {"count": [2, 1], "step": [17, 0]}, "only": [1, 1]},
+  {"use": "key_frame", "set": {"left": [-0.952, 6, 1.088, 170], "right": [28.048, 6, 1.088, 170]}}
+ ]
+}

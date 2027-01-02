@@ -1,0 +1,17 @@
+{
+ "size": [408, 473],
+ "light": "studio",
+ "parts": [
+  {"use": "plate", "set": {"rect": [0, 0, 408, 473], "radius": 6, "corner": 0, "height": 1.5, "bevel": 1, "material": "well_dark", "rim": "well_dark"}},
+  {
+   "use": "matrix_slot",
+   "set": {"rect": [16.098, 60.098, 41.804, 30.804]},
+   "repeat": {"count": [8, 8], "step": [42, 42]}
+  },
+  {
+   "use": "matrix_slot",
+   "set": {"rect": [16.098, 438.098, 41.804, 30.804]},
+   "repeat": {"count": [8, 1], "step": [42, 0]}
+  }
+ ]
+}

@@ -108,6 +108,7 @@ public:
     bool noteHeld(int note) const;                  // from a note on to its note off; a sustain pedal is not followed
     int pitchBend() const;                          // -8192..8191
     int cc(int number) const;                       // last value 0..127, -1 if never received
+    unsigned noteOns(int note) const;                // grows with every note on of it, so that one that is off again leaves a trace
     unsigned midiInCount() const;                   // grows with every incoming message
     double load() const;
     int voices() const;                             // -1 if never reported

@@ -1,0 +1,6 @@
+{
+ "size": [48, 68],
+ "slice": [23, 3, 3, 3],
+ "light": "studio",
+ "parts": [{"use": "plate_glass_dark", "set": {"rect": [0, 0, 48, 68], "radius": 3, "corner": 3, "height": 0.8, "bevel": 0.4}}]
+}

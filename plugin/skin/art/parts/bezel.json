@@ -1,0 +1,7 @@
+{
+ "values": {"rect": [0, 0, 48, 48], "radius": 4, "height": 2.5, "bevel": 0.8, "material": "frame", "shadow": 0.44, "glass": [3, 3, 42, 42], "glass_radius": 1.5, "glass_height": 2.6, "glass_material": "lcd"},
+ "parts": [
+  {"rect": "$rect", "radius": "$radius", "height": "$height", "bevel": "$bevel", "smooth": true, "material": "$material", "shadow": "$shadow"},
+  {"rect": "$glass", "radius": "$glass_radius", "height": "$glass_height", "material": "$glass_material", "shadow": 0}
+ ]
+}

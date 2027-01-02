@@ -1,0 +1,4 @@
+{
+ "values": {"rounded": true, "shaped": false, "outline": "M0 0H48V48H0Z", "fit": [0, 0, 48, 48], "rect": [0, 0, 48, 48], "radius": 3, "corner": 3, "height": 1, "bevel": 0.5, "tone": [0.98, 1.07, 1.73, 1.13], "shadow": 0.12},
+ "parts": [{"use": "plate", "set": {"rounded": "$rounded", "shaped": "$shaped", "outline": "$outline", "fit": "$fit", "rect": "$rect", "radius": "$radius", "corner": "$corner", "height": "$height", "bevel": "$bevel", "material": "glass_light", "rim": "glass_light_rim", "tone": "$tone", "shadow": "$shadow"}}]
+}

@@ -1,0 +1,9 @@
+{
+ "size": [196, 45],
+ "light": "studio",
+ "values": {"face": "paper"},
+ "states": [{}, {"face": "paper_dark"}],
+ "parts": [
+  {"rect": [0, 0, 196, 45], "material": "$face"}
+ ]
+}

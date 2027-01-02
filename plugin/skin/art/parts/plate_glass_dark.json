@@ -1,0 +1,4 @@
+{
+ "values": {"rect": [0, 0, 48, 48], "radius": 3, "corner": 3, "height": 1, "bevel": 0.5, "tone": [1, 1, 1.13, 1], "shadow": 0.41},
+ "parts": [{"use": "plate", "set": {"rect": "$rect", "radius": "$radius", "corner": "$corner", "height": "$height", "bevel": "$bevel", "material": "glass_dark", "rim": "glass_dark_rim", "tone": "$tone", "shadow": "$shadow"}}]
+}

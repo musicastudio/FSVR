@@ -1,0 +1,9 @@
+{
+ "size": [9, 14],
+ "light": "studio",
+ "values": {"ink": "mark_dim"},
+ "states": [{}, {"ink": "mark_lit"}],
+ "parts": [
+  {"use": "glyph", "set": {"mark": "M5 8L19 8L12 17Z", "at": [1.292, 5.167, 6.417, 4.125], "high": 1.1, "ink": "$ink"}}
+ ]
+}

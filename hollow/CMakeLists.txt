@@ -16,6 +16,11 @@ add_executable(hollow-render ${HOLLOW_RENDER_SOURCES})
 target_include_directories(hollow-render PRIVATE include src ${HOLLOW_CORE_INCLUDES})
 target_link_libraries(hollow-render PRIVATE ${HOLLOW_CORE_LIBS})
 
+add_executable(art_check tests/art_check.cpp ${HOLLOW_CORE_SOURCES})
+target_include_directories(art_check PRIVATE src ${HOLLOW_CORE_INCLUDES})
+target_link_libraries(art_check PRIVATE ${HOLLOW_CORE_LIBS})
+add_test(NAME art COMMAND art_check)
+
 # hollow-bake burns a skin's surface into its artwork (a skin published without its runtime surface).
 add_executable(hollow-bake "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake.cpp" ${HOLLOW_CORE_SOURCES})
 target_include_directories(hollow-bake PRIVATE include src ${HOLLOW_CORE_INCLUDES})

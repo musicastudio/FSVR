@@ -1,0 +1,8 @@
+{
+ "values": {"left": [0, 6, 1, 170], "right": [0, 6, 1, 170], "rail_dark": [[0, 1], [5.5, 0]]},
+ "parts": [
+  {"rect": "$left", "edge": [[0, 0]], "material": "gap"},
+  {"rect": "$right", "edge": [[0, 0]], "material": "gap"},
+  {"rect": [-10, -10, 230, 16.6], "height": 1, "shadow": 0, "material": "rail_low", "blend": {"material": "rail", "by": {"along": "y", "stops": "$rail_dark"}}}
+ ]
+}

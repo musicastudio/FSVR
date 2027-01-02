@@ -1,0 +1,6 @@
+{
+ "size": [48, 504],
+ "slice": [0, 0, 0, 15],
+ "light": "studio",
+ "parts": [{"rect": [-0.25, -0.25, 48.5, 504.5], "edge": [[0, 0.5], [0.75, 0.5]], "edges": ["well_dark_rim"], "material": "well_dark"}]
+}

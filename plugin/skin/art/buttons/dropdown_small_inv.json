@@ -1,0 +1,6 @@
+{
+ "size": [50, 18],
+ "slice": [2, 23, 13, 2],
+ "light": "studio",
+ "parts": [{"use": "dropdown", "set": {"raised": false, "sunk": true, "ink": "mark_dim"}}]
+}

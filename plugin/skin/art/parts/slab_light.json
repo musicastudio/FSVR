@@ -1,0 +1,4 @@
+{
+ "values": {"rect": [1, 1, 20, 20], "radius": 4, "edge": [[0, 0]], "material": "button", "tone": [1, 1, 1, 1]},
+ "parts": [{"rect": "$rect", "radius": "$radius", "edge": "$edge", "material": "$material", "shadow": 0, "tone": "$tone"}]
+}

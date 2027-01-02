@@ -1,0 +1,4 @@
+{
+ "values": {"rect": [0, 0, 48, 48], "radius": 4, "slope": 2, "material": "sheet_light", "wall": "sheet_light_wall", "opacity": 1, "tone": [0.93, 1, 1.17, 1]},
+ "parts": [{"rect": "$rect", "radius": "$radius", "height": -2, "bevel": "$slope", "material": "$material", "edges": ["$wall"], "tone": "$tone", "opacity": "$opacity"}]
+}

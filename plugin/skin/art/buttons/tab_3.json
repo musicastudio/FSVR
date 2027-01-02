@@ -1,0 +1,8 @@
+{
+ "size": [154, 44],
+ "view": [314, 136],
+ "light": "studio",
+ "values": {"open": -1, "face": "aqua", "slope": ["tab_low", "tab_high"]},
+ "states": [{}, {"open": 2}, {"face": "aqua_hover", "slope": ["tab_low_hover", "tab_high_hover"]}, {"open": 2}],
+ "parts": [{"use": "chrome", "set": {"open": "$open", "face": "$face", "slope": "$slope"}}]
+}

@@ -31,6 +31,7 @@ struct State::Impl {
     std::atomic<uint32_t> midiHead{0}, midiTail{0};   // head: next write, tail: next read
     // What the audio side reports (written on the audio thread, read by the GUI).
     std::atomic<bool> held[128] = {};
+    std::atomic<unsigned> ons[128] = {};
     std::atomic<int> bend{0}, voices{-1}, learnParam{-1};
     std::atomic<int> ccs[128], ccMap[128];   // last value (-1 = never), assigned param (-1 = none)
     std::atomic<unsigned> midiCount{0};
@@ -212,6 +213,7 @@ void State::midiIn(const uint8_t* b, int count) {
     // A key is lit from its note on to its note off. A sustain pedal is not followed: a keyboard
     // showing every key played since the pedal went down says nothing about what is being played.
     if (status == 0x90 && d2 > 0) {
+        m.ons[d1].fetch_add(1, std::memory_order_relaxed);
         m.held[d1].store(true);
     } else if (status == 0x80 || status == 0x90) {
         m.held[d1].store(false);
@@ -247,6 +249,7 @@ void State::addLoad(double busy, double audio) {
 }
 void State::setVoices(int voices) { impl_->voices.store(voices, std::memory_order_relaxed); }
 bool State::noteHeld(int note) const { return note >= 0 && note < 128 && impl_->held[note].load(std::memory_order_relaxed); }
+unsigned State::noteOns(int note) const { return note >= 0 && note < 128 ? impl_->ons[note].load(std::memory_order_relaxed) : 0; }
 int State::pitchBend() const { return impl_->bend.load(std::memory_order_relaxed); }
 int State::cc(int number) const { return number >= 0 && number < 128 ? impl_->ccs[number].load(std::memory_order_relaxed) : -1; }
 unsigned State::midiInCount() const { return impl_->midiCount.load(std::memory_order_relaxed); }

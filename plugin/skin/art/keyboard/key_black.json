@@ -1,0 +1,11 @@
+{
+ "size": [20, 99],
+ "stretch": [0, 0, 20, 99],
+ "light": "studio",
+ "axis": "x",
+ "values": {"rest": true, "down": false},
+ "states": [{}, {"rest": false, "down": true}],
+ "parts": [
+  {"use": "black_key", "set": {"rest": "$rest", "down": "$down"}}
+ ]
+}

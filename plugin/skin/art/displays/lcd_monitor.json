@@ -1,0 +1,7 @@
+{
+ "size": [286, 66],
+ "light": "studio",
+ "parts": [
+  {"use": "bezel", "set": {"rect": [0, 0, 286, 66], "glass": [3, 3, 242, 60]}}
+ ]
+}

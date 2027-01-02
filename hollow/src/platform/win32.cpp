@@ -590,6 +590,7 @@ void platformClose(PlatformWindow* w) {
 }
 
 const bool kNativeMenus = true;
+void platformLowPriority() { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_LOWEST); }
 void platformHold(PlatformWindow*, bool) {}   // the GUI runs on the host's thread
 
 void platformInvalidate(PlatformWindow* w, Rect r) {

@@ -1,0 +1,7 @@
+{
+ "size": [100, 25],
+ "light": "studio",
+ "parts": [
+  {"use": "tray", "set": {"rect": [0, 0, 100, 25], "radius": 5, "material": "silver_sunk", "wall": "silver_sunk_wall", "opacity": 1, "cast": true, "far": [-3.363, -2.137, 106.141, 29.747], "far_radius": 9.078, "near": [-0.005, 0.673, 100.035, 25.335], "near_radius": 4.86, "far_shade": "shade_far_light", "near_shade": "shade_light", "look": "tray_silver"}}
+ ]
+}

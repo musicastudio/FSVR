@@ -1,0 +1,19 @@
+{
+ "size": [44, 44],
+ "light": "pot",
+ "values": {"turn": 0},
+ "frames": {"count": 128, "set": {"turn": [-135, 135]}},
+ "parts": [
+  {
+   "use": "dial",
+   "scale": 0.785714,
+   "set": {
+    "turn": "$turn",
+    "pointer": [[28, 22.425], [28, 15.655]],
+    "width": 3.232,
+    "dip": [[0, 8.4], [0, 5.705], [0.939, 5.167], [1.616, 5.058]],
+    "groove": "groove_fine"
+   }
+  }
+ ]
+}

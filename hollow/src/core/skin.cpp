@@ -1,5 +1,6 @@
 // Skin loading: a minimal JSON reader, PNG decoding (stb_image), fonts, views and widgets.
 #include "core.h"
+#include "paint.h"
 #include "embedded_skin.h"
 #include <algorithm>
 #include <cctype>
@@ -286,6 +287,36 @@ Rect Rect::operator|(const Rect& o) const {
     return {x0, y0, x1 - x0, y1 - y0};
 }
 
+void Image::make(int first, int last) const {
+    std::lock_guard<std::mutex> one(late->lock);
+    if (late->last) first = 0, last = late->tiles - 1;
+    Image& self = const_cast<Image&>(*this);
+    std::vector<int> fresh;
+    for (int t = first; t <= last; ++t)
+        if (!late->done[(size_t)t].load(std::memory_order_relaxed)) {
+            if (late->there[(size_t)t].load(std::memory_order_acquire)) {
+                const Image& from = *late->spare;
+                const Rect r = tile(t);
+                if (self.px.empty()) self.px.resize((size_t)w * h);
+                for (int y = r.y; y < r.y + r.h; ++y) std::copy_n(&from.px[(size_t)y * w + r.x], r.w, &self.px[(size_t)y * w + r.x]);
+                if (t == 0) self.lightness = from.lightness;
+            } else late->draw(self, t);
+            fresh.push_back(t);
+        }
+    if (fresh.empty()) return;
+    if (late->last) late->last(self);
+    for (int t : fresh) late->done[(size_t)t].store(true, std::memory_order_release);
+    if (late->left.fetch_sub((int)fresh.size(), std::memory_order_acq_rel) == (int)fresh.size()) late->draw = nullptr, late->last = nullptr;
+}
+
+void Image::letGo() const {
+    if (!late || !late->left.load(std::memory_order_relaxed)) return;
+    for (int t = 0; t < late->tiles; ++t)
+        if (!late->done[(size_t)t].load(std::memory_order_relaxed) && !late->there[(size_t)t].load(std::memory_order_relaxed)) return;
+    decltype(late->draw) gone;   // ends after the lock
+    if (std::unique_lock<std::mutex> one(late->lock, std::try_to_lock); one) gone.swap(late->draw);
+}
+
 Rect Image::tile(int i) const {
     int n = std::max(tiles, 1);
     i = std::clamp(i, 0, n - 1);
@@ -396,7 +427,7 @@ void measureInk(Font& f) {
 
 } // namespace
 
-// Declared in core.h: the skin's art and a picture widget's file decode alike, and art with no render at a scale is resampled.
+// Declared in core.h: the skin's art and a picture widget's file decode alike, and art not made for a scale is resampled.
 bool decodePng(const std::string& bytes, Image& img) {
     int w, h, n;
     unsigned char* d = stbi_load_from_memory((const unsigned char*)bytes.data(), (int)bytes.size(), &w, &h, &n, 4);
@@ -410,12 +441,41 @@ bool decodePng(const std::string& bytes, Image& img) {
     return true;
 }
 
-// Image src drawn at s times its size, tile by tile so the tiles stay whole: each pixel the average of
-// 4 x 4 bilinear samples over its footprint, in premultiplied alpha. For art with no render at a scale.
-Image resampled(const Image& src, double s) {
+// Draws part a of src into part b of out, a pixel of which spans fx x fy of src's: the average of 4 x 4 bilinear samples over its
+// footprint, in premultiplied alpha. Nothing outside a is read, and what lies past its end is clear.
+static void sample(const Image& src, Rect a, Image& out, Rect b, double fx, double fy) {
+    auto at = [&](double x, double y, double* acc) {
+        if (x >= a.w || y >= a.h) return;
+        x = std::clamp(x - 0.5, 0.0, a.w - 1.0), y = std::clamp(y - 0.5, 0.0, a.h - 1.0);
+        int x0 = (int)x, y0 = (int)y, x1 = std::min(x0 + 1, a.w - 1), y1 = std::min(y0 + 1, a.h - 1);
+        double u = x - x0, v = y - y0;
+        const int xs[2] = {x0, x1}, ys[2] = {y0, y1};
+        for (int j = 0; j < 2; ++j)
+            for (int i = 0; i < 2; ++i) {
+                double k = (i ? u : 1 - u) * (j ? v : 1 - v);
+                uint32_t p = src.px[(size_t)(a.y + ys[j]) * src.w + a.x + xs[i]];
+                double al = (p >> 24) / 255.0 * k;
+                acc[0] += (p >> 16 & 255) * al, acc[1] += (p >> 8 & 255) * al, acc[2] += (p & 255) * al, acc[3] += al;
+            }
+    };
+    for (int y = 0; y < b.h; ++y)
+        for (int x = 0; x < b.w; ++x) {
+            double acc[4] = {0, 0, 0, 0};
+            for (int j = 0; j < 4; ++j)
+                for (int i = 0; i < 4; ++i) at((x + (i + 0.5) / 4) * fx, (y + (j + 0.5) / 4) * fy, acc);
+            uint32_t pa = (uint32_t)std::lround(acc[3] / 16 * 255), p = 0;
+            if (pa) {
+                auto ch = [&](double v) { return (uint32_t)std::clamp((long)std::lround(v / acc[3]), 0L, 255L); };
+                p = pa << 24 | ch(acc[0]) << 16 | ch(acc[1]) << 8 | ch(acc[2]);
+            }
+            out.px[(size_t)(b.y + y) * out.w + b.x + x] = p;
+        }
+}
+
+// Image src with tiles of s times size `one`, tile by tile so the tiles stay whole.
+static Image resampled(const Image& src, Rect one, double s) {
     int n = std::max(src.tiles, 1);
-    Rect t0 = src.tile(0);
-    int tw = std::max(1, (int)std::lround(t0.w * s)), th = std::max(1, (int)std::lround(t0.h * s));
+    int tw = std::max(1, (int)std::lround(one.w * s)), th = std::max(1, (int)std::lround(one.h * s));
     Image out = src;
     out.slope.clear();
     out.w = src.axisX ? tw * n : tw;
@@ -423,37 +483,51 @@ Image resampled(const Image& src, double s) {
     out.px.assign((size_t)out.w * out.h, 0);
     for (int t = 0; t < n; ++t) {
         Rect a = src.tile(t), b = out.tile(t);
-        auto at = [&](double x, double y, double* acc) {   // bilinear, premultiplied, clamped to the tile
-            x = std::clamp(x - 0.5, 0.0, a.w - 1.0), y = std::clamp(y - 0.5, 0.0, a.h - 1.0);
-            int x0 = (int)x, y0 = (int)y, x1 = std::min(x0 + 1, a.w - 1), y1 = std::min(y0 + 1, a.h - 1);
-            double fx = x - x0, fy = y - y0;
-            const int xs[2] = {x0, x1}, ys[2] = {y0, y1};
-            for (int j = 0; j < 2; ++j)
-                for (int i = 0; i < 2; ++i) {
-                    double k = (i ? fx : 1 - fx) * (j ? fy : 1 - fy);
-                    uint32_t p = src.px[(size_t)(a.y + ys[j]) * src.w + a.x + xs[i]];
-                    double al = (p >> 24) / 255.0 * k;
-                    acc[0] += (p >> 16 & 255) * al, acc[1] += (p >> 8 & 255) * al, acc[2] += (p & 255) * al, acc[3] += al;
-                }
-        };
-        double fx = (double)a.w / b.w, fy = (double)a.h / b.h;
-        for (int y = 0; y < b.h; ++y)
-            for (int x = 0; x < b.w; ++x) {
-                double acc[4] = {0, 0, 0, 0};
-                for (int j = 0; j < 4; ++j)
-                    for (int i = 0; i < 4; ++i) at((x + (i + 0.5) / 4) * fx, (y + (j + 0.5) / 4) * fy, acc);
-                uint32_t pa = (uint32_t)std::lround(acc[3] / 16 * 255), p = 0;
-                if (pa) {
-                    auto ch = [&](double v) { return (uint32_t)std::clamp((long)std::lround(v / acc[3]), 0L, 255L); };
-                    p = pa << 24 | ch(acc[0]) << 16 | ch(acc[1]) << 8 | ch(acc[2]);
-                }
-                out.px[(size_t)(b.y + y) * out.w + b.x + x] = p;
-            }
+        sample(src, a, out, b, (double)a.w / b.w, (double)a.h / b.h);
     }
     return out;
 }
+Image resampled(const Image& src, double s) { return resampled(src, src.tile(0), s); }
 
 namespace {
+
+// Tile 0's mean lightness, where a "tint" puts its colour.
+void lighten(Image& img) {
+    Rect t = img.tile(0);
+    uint64_t sum = 0, n = 0;
+    for (int y = t.y; y < t.y + t.h; ++y)
+        for (int x = t.x; x < t.x + t.w; ++x)
+            if (uint32_t p = img.px[(size_t)y * img.w + (size_t)x]; p >> 24 >= 128) {
+                sum += (77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8;
+                ++n;
+            }
+    if (n && sum) img.lightness = (int)(sum / n);
+}
+
+// The slope of its shading, within each tile.
+void tilt(Image& img) {
+    img.slope.assign((size_t)img.w * img.h * 2, 0);
+    for (int t = 0; t < std::max(img.tiles, 1); ++t) {
+        Rect tr = img.tile(t);
+        auto lum = [&](int x, int y) {   // lightness times opacity, clamped to the tile
+            uint32_t p = img.px[(size_t)std::clamp(y, tr.y, tr.y + tr.h - 1) * img.w + std::clamp(x, tr.x, tr.x + tr.w - 1)];
+            return (int)(((77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8) * (p >> 24) / 255);
+        };
+        for (int y = tr.y; y < tr.y + tr.h; ++y)
+            for (int x = tr.x; x < tr.x + tr.w; ++x) {   // Sobel, a full slope 127
+                int gx = lum(x + 1, y - 1) + 2 * lum(x + 1, y) + lum(x + 1, y + 1) - lum(x - 1, y - 1) - 2 * lum(x - 1, y) - lum(x - 1, y + 1);
+                int gy = lum(x - 1, y + 1) + 2 * lum(x, y + 1) + lum(x + 1, y + 1) - lum(x - 1, y - 1) - 2 * lum(x, y - 1) - lum(x + 1, y - 1);
+                img.slope[2 * ((size_t)y * img.w + x)] = (int8_t)std::clamp(-gx / 8, -127, 127);   // lighter below: tilted up
+                img.slope[2 * ((size_t)y * img.w + x) + 1] = (int8_t)std::clamp(-gy / 8, -127, 127);
+            }
+    }
+}
+
+// What the drawn images of one load share. Each keeps it until it is drawn.
+struct Art {
+    std::mutex lock;
+    paint::Shared shared;
+};
 
 struct Loader {
     const Files& files;
@@ -463,6 +537,7 @@ struct Loader {
     double scale;                             // the load's scale: geometry, fonts and art at that size
     std::map<std::string, int> imageIds, fontIds;
     std::string err;
+    std::shared_ptr<Art> art = std::make_shared<Art>();
 
     int px(double v) const { return (int)std::lround(v * scale); }
     // A rect's edges scaled, so rects that meet at 1x still meet at any scale.
@@ -484,28 +559,44 @@ struct Loader {
         if (it != imageIds.end()) return it->second;
         Image img;
         int id = -1;
-        // At another scale, the art rendered for it (scales/<scale>/), else the 1x art resampled.
-        bool rendered = scale != 1 && decode("scales/" + formatNumber("%g", scale) + "/" + name + ".png", img);
-        if (rendered || decode("images/" + name + ".png", img)) {
+        // Drawn from its description (art/<name>.json), which has its tiles, axis and slice too, each tile when it is first shown; else,
+        // the PNG nearest() finds, resampled where it was made for another scale.
+        std::string wrong;
+        const auto drawn = paint::read(files, name, scale, img, art->shared, &wrong);
+        if (!wrong.empty()) err += wrong + "\n";
+        const std::string plain = "images/" + name + ".png";
+        const double made = drawn ? scale : nearest(plain, name, img);
+        if (made > 0) {
             const Json& m = meta[name];
-            img.tiles = std::max(1, m["tiles"].integer(1));
-            img.axisX = m["axis"].str("y") == "x";
             img.passes = std::clamp(m["passes"].integer(1), 1, 4);
-            img.surface = m["surface"].flag(true);
-            if (m["slice"].type == Json::Array) {
-                img.sliced = true;
-                for (int i = 0; i < 4; ++i) img.slice[i] = std::max(0, px(m["slice"][i].integer()));
+            img.surface = m["surface"].flag(!drawn);
+            for (int i = 0; i < 2 && skin.fades; ++i) img.fade[i] = std::clamp(m["fade"][i].integer(), 0, 2000);
+            if (!drawn) {
+                img.tiles = std::max(1, m["tiles"].integer(1));
+                img.axisX = m["axis"].str("y") == "x";
+                Image one = {};
+                one.tiles = img.tiles, one.axisX = img.axisX;
+                const auto f = files.find(plain);
+                int n;
+                const bool has = f != files.end() && stbi_info_from_memory((const unsigned char*)f->second.data(), (int)f->second.size(), &one.w, &one.h, &n);
+                const Rect t = (has ? one : img).tile(0);
+                if (m["slice"].type == Json::Array) {
+                    img.sliced = true;
+                    for (int i = 0; i < 4; ++i) img.slice[i] = std::max(0, px(m["slice"][i].integer()));
+                    img.size[0] = (float)t.w, img.size[1] = (float)t.h;
+                }
+                // the size is the 1x picture's times the scale, whichever is resampled: another's is rounded already
+                if (made != scale) img = has ? resampled(img, t, scale) : resampled(img, scale / made);
             }
-            if (scale != 1 && !rendered) img = resampled(img, scale);
-            Rect t = img.tile(0);   // its mean lightness, where a "tint" puts its colour
-            uint64_t sum = 0, n = 0;
-            for (int y = t.y; y < t.y + t.h; ++y)
-                for (int x = t.x; x < t.x + t.w; ++x)
-                    if (uint32_t p = img.px[(size_t)y * img.w + (size_t)x]; p >> 24 >= 128) {
-                        sum += (77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8;
-                        ++n;
-                    }
-            if (n && sum) img.lightness = (int)(sum / n);
+            if (drawn) {
+                img.late = std::make_shared<Image::Late>(img.tiles);
+                img.late->draw = [art = art, all = skin.files, drawn](Image& i, int tile) {   // it reads on in the files and in `art`
+                    std::lock_guard<std::mutex> one(art->lock);
+                    std::string said;
+                    if (!drawn->draw(tile, i, said)) std::fprintf(stderr, "hollow: %s; tile %d shows as the first\n", said.c_str(), tile);
+                    if (tile == 0) lighten(i);
+                };
+            } else lighten(img);
             id = (int)skin.images.size();
             skin.images.push_back(std::move(img));
             skin.imageNames.push_back(name);
@@ -598,6 +689,41 @@ struct Loader {
         return true;
     }
 
+    // The PNG to use of a picture or a picture font's strip, `one` at 1x and scales/<scale>/<name>.png, and the scale it was made for: the
+    // load's own, else the nearest larger, else the largest there is; 0: none.
+    double nearest(const std::string& one, const std::string& name, Image& img) {
+        const std::string head = "scales/", tail = "/" + name + ".png";
+        std::map<double, std::string> at;
+        for (auto f = files.lower_bound(head); f != files.end() && f->first.compare(0, head.size(), head) == 0; ++f) {
+            const std::string& p = f->first;
+            Json s;
+            if (p.size() > head.size() + tail.size() && p.compare(p.size() - tail.size(), tail.size(), tail) == 0 &&
+                parseJson(p.substr(head.size(), p.size() - head.size() - tail.size()), s) && s.num() > 0) at[s.num()] = p;
+        }
+        if (files.count(one)) at[1] = one;
+        while (!at.empty()) {
+            auto f = at.lower_bound(scale * (1 - 1e-5));   // a folder's name has six digits
+            if (f == at.end()) --f;
+            if (decode(f->second, img) && img.w > 0) return std::abs(scale / f->first - 1) < 2e-5 ? scale : f->first;
+            at.erase(f);
+        }
+        return 0;
+    }
+
+    // A picture font's glyphs at k times their size, each from its own cell alone. The box keeps whole rows, as a resampled tile
+    // does; a cell has every column its glyph reaches into.
+    static void resize(Font& f, double k) {
+        const Font from = f;
+        f.height = std::max(1, (int)std::lround(from.height * k));
+        f.img.w = 0, f.img.h = f.top + f.height;
+        for (int i = 0; i < 256; ++i) f.x[i] = f.img.w, f.w[i] = (int)std::ceil(from.w[i] * k - 1e-6), f.img.w += f.w[i];
+        f.img.px.assign((size_t)f.img.w * f.img.h, 0);
+        for (int i = 0; i < 256; ++i) {
+            sample(from.img, {from.x[i], from.top, from.w[i], from.height}, f.img, {f.x[i], f.top, f.w[i], f.height}, 1 / k, (double)from.height / f.height);
+            if (f.top) f.img.px[(size_t)f.x[i]] = 0xff000000;   // the marker row, for the new cells
+        }
+    }
+
     int font(const std::string& name) {
         if (name.empty()) return -1;
         auto it = fontIds.find(name);
@@ -613,8 +739,7 @@ struct Loader {
             } else {
                 err += "cannot load font " + name + "\n";
             }
-        } else if (((scale != 1 && decode("scales/" + formatNumber("%g", scale) + "/fonts/" + name + ".png", f.img)) ||   // a strip drawn for this scale
-                    decode("fonts/" + name + ".png", f.img)) && f.img.w > 0) {
+        } else if (const double made = nearest("fonts/" + name + ".png", "fonts/" + name, f.img); made > 0) {
             std::vector<int> marks;
             for (int x = 0; x < f.img.w; ++x)
                 if (f.img.px[x] >> 24) marks.push_back(x);
@@ -630,7 +755,9 @@ struct Loader {
                 f.height = f.img.h;
                 for (int i = 0; i < 256; ++i) { f.x[i] = i * cw; f.w[i] = cw; }
             }
-            for (int i = 0; i < 256; ++i) f.adv[i] = f.w[i] * 64;
+            const double k = scale / made;
+            for (int i = 0; i < 256; ++i) f.adv[i] = (int)std::lround(f.w[i] * k * 64);   // not from the new cells: their rounding would add up along a text
+            if (k != 1) resize(f, k);
             uint64_t sum[3] = {0, 0, 0}, n = 0;
             for (size_t i = (size_t)f.top * f.img.w; i < f.img.px.size(); ++i) {
                 uint32_t p = f.img.px[i];
@@ -881,6 +1008,7 @@ struct Loader {
         w.rowTip = j["rowTip"].str();
         w.value = j["value"].num();
         w.fill = fill(j["fill"]);
+        for (int i = 0; i < 2 && w.fill.image >= 0; ++i) w.fill.same[i] = (float)r[2 + i].num() == skin.images[(size_t)w.fill.image].size[i];
         w.text = text(j["text"]);
         for (int i = 0; i < 4; ++i) w.pad[i] = px(j["pad"][i].num());
         w.toggle = j["toggle"].flag();
@@ -1078,7 +1206,8 @@ static void paletteColours(Json& j, const std::map<std::string, std::string>& pa
     for (auto& m : j.members) paletteColours(m.second, palette);
 }
 
-std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* error, double scale = 1) {
+// known: what a load of the same files at another scale has read; null: nothing.
+std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* error, double scale = 1, std::shared_ptr<const paint::Known> known = nullptr) {
     const Files& files = *all;
     auto skin = std::make_shared<Skin>();
     skin->files = all;
@@ -1121,7 +1250,10 @@ std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* e
         d.hostId = h & 0x7fffffff;
         skin->params.push_back(std::move(d));
     }
+    skin->fades = sj["fades"].flag(true);
     Loader ld{files, *skin, sj["images"], sj["fonts"], scale, {}, {}, {}};
+    ld.art->shared.palette = skin->colours;
+    if (known) ld.art->shared.known = *known;
     auto pad = [&](const Json& j, int* out) {   // given in pixels at 1x, unlike the defaults
         for (int i = 0; i < 4 && j.type == Json::Array; ++i)
             if (j[i].type == Json::Number) out[i] = std::max(0, ld.px(j[i].n));
@@ -1266,27 +1398,21 @@ std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* e
         for (int& w : skin->surface.weight) w = (int)std::lround(w * k);
         if (tex >= 0) skin->surface.tex = &skin->images[tex];   // images no longer move: every widget has loaded
         if (nrm >= 0) skin->surface.normals = &skin->images[nrm];
-        if (skin->surface.relief > 0)   // the slope of each surfaced image's shading, within each tile
+        for (const Image* sheet : {skin->surface.tex, skin->surface.normals})
+            if (sheet) sheet->ready();
+        if (skin->surface.relief > 0)
             for (Image& img : skin->images) {
-                if (!img.surface || &img == skin->surface.tex || &img == skin->surface.normals || img.px.empty()) continue;
-                img.slope.assign((size_t)img.w * img.h * 2, 0);
-                for (int t = 0; t < std::max(img.tiles, 1); ++t) {
-                    Rect tr = img.tile(t);
-                    auto lum = [&](int x, int y) {   // lightness times opacity, clamped to the tile
-                        uint32_t p = img.px[(size_t)std::clamp(y, tr.y, tr.y + tr.h - 1) * img.w + std::clamp(x, tr.x, tr.x + tr.w - 1)];
-                        return (int)(((77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8) * (p >> 24) / 255);
-                    };
-                    for (int y = tr.y; y < tr.y + tr.h; ++y)
-                        for (int x = tr.x; x < tr.x + tr.w; ++x) {   // Sobel, a full slope 127
-                            int gx = lum(x + 1, y - 1) + 2 * lum(x + 1, y) + lum(x + 1, y + 1) - lum(x - 1, y - 1) - 2 * lum(x - 1, y) - lum(x - 1, y + 1);
-                            int gy = lum(x - 1, y + 1) + 2 * lum(x, y + 1) + lum(x + 1, y + 1) - lum(x - 1, y - 1) - 2 * lum(x, y - 1) - lum(x + 1, y - 1);
-                            img.slope[2 * ((size_t)y * img.w + x)] = (int8_t)std::clamp(-gx / 8, -127, 127);   // lighter below: tilted up
-                            img.slope[2 * ((size_t)y * img.w + x) + 1] = (int8_t)std::clamp(-gy / 8, -127, 127);
-                        }
-                }
+                if (!img.surface || &img == skin->surface.tex || &img == skin->surface.normals) continue;
+                if (img.late) img.late->last = tilt;
+                else if (!img.px.empty()) tilt(img);
             }
     }
     if (error) *error += ld.err;   // missing art is reported but not fatal
+    if (!known && ld.err.empty()) {   // after a mistake every load reads all of it, and reports it
+        auto had = std::make_shared<paint::Known>(ld.art->shared.known);
+        had->of = all, known = std::move(had);
+    }
+    skin->known = std::move(known);
     return skin;
 }
 
@@ -1311,9 +1437,42 @@ std::shared_ptr<Skin> loadSkinDir(const std::string& dir, std::string* error) {
     return skin;
 }
 
+void drawAhead(const Skin& skin, const std::vector<size_t>& images, const std::atomic<bool>& stop) {
+    paint::Shared shared;
+    shared.palette = skin.colours, shared.stop = &stop, shared.threads = 1;
+    auto tile = [&](Image::Late& late, paint::Strip& strip, int t) {
+        std::string wrong;
+        if (stop || late.done[(size_t)t].load(std::memory_order_relaxed)) return;
+        if (!strip.draw(t, *late.spare, wrong) || stop) return;   // what is wrong there is said when it is shown
+        if (t == 0) lighten(*late.spare);
+        late.there[(size_t)t].store(true, std::memory_order_release);
+    };
+    std::vector<size_t> rest;   // only their numbers: what draws an image is large, and one at a time is kept
+    for (size_t i : images) {
+        Image::Late& late = *skin.images[i].late;
+        if (stop) return;
+        if (late.begun.exchange(true)) continue;   // shortcut: what a stopped run has begun is not taken up again, but drawn when shown
+        auto spare = std::make_shared<Image>();
+        std::string wrong;
+        auto strip = paint::read(*skin.files, skin.imageNames[i], skin.scale, *spare, shared, &wrong);
+        if (!strip) continue;
+        late.spare = std::move(spare);
+        tile(late, *strip, 0);
+        if (late.tiles > 1) rest.push_back(i);
+    }
+    for (size_t i : rest) {
+        if (stop) return;
+        Image::Late& late = *skin.images[i].late;
+        Image size;
+        std::string wrong;
+        if (auto strip = paint::read(*skin.files, skin.imageNames[i], skin.scale, size, shared, &wrong))
+            for (int t = 1; t < late.tiles; ++t) tile(late, *strip, t);
+    }
+}
+
 std::shared_ptr<Skin> scaledSkin(const Skin& base, double scale, std::string* error) {
     if (!base.files) return nullptr;
-    auto skin = loadFiles(base.files, error, scale);
+    auto skin = loadFiles(base.files, error, scale, base.known && base.known->of == base.files ? base.known : nullptr);
     if (skin) skin->dir = base.dir;
     return skin;
 }
@@ -1329,6 +1488,12 @@ uint64_t skinDirStamp(const std::string& dir) {
     return h;
 }
 
+bool embeddedFile(const EmbeddedFile& f, std::string& out) {
+    if (!f.unpacked) return out.assign((const char*)f.data, f.size), true;
+    out.resize(f.unpacked);
+    return stbi_zlib_decode_noheader_buffer(&out[0], (int)f.unpacked, (const char*)f.data, (int)f.size) == (int)f.unpacked;
+}
+
 std::shared_ptr<Skin> loadSkin() {
     std::string err;
 #if defined(_MSC_VER)
@@ -1340,7 +1505,11 @@ std::shared_ptr<Skin> loadSkin() {
         std::fprintf(stderr, "hollow: HOLLOW_SKIN_DIR %s: %s", env, err.c_str());
     }
     auto files = std::make_shared<Files>();
-    for (size_t i = 0; i < kSkinFileCount; ++i) (*files)[kSkinFiles[i].path].assign((const char*)kSkinFiles[i].data, kSkinFiles[i].size);
+    for (size_t i = 0; i < kSkinFileCount; ++i)
+        if (!embeddedFile(kSkinFiles[i], (*files)[kSkinFiles[i].path])) {
+            std::fprintf(stderr, "hollow: embedded %s doesn't unpack\n", kSkinFiles[i].path);
+            files->erase(kSkinFiles[i].path);   // then it is missing, and what needs it says so
+        }
     auto skin = loadFiles(files, &err);
     if (!skin) skin = std::make_shared<Skin>();   // an empty skin still opens, as a blank window
     if (env && *env) skin->dir = env;              // keep watching the folder until it loads

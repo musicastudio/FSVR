@@ -1,0 +1,6 @@
+{
+ "size": [52, 20],
+ "slice": [0, 24, 0, 24],
+ "light": "studio",
+ "parts": [{"use": "plate_glass", "set": {"rounded": false, "shaped": true, "outline": "M2 20Q0 20 1.414 18.586L18.586 1.414Q20 0 22 0L30 0Q32 0 33.414 1.414L50.586 18.586Q52 20 50 20Z", "fit": [0.828, 0, 50.343, 20], "height": 1.2}}]
+}

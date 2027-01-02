@@ -1,0 +1,20 @@
+{
+ "values": {
+  "rest": true,
+  "down": false,
+  "dim": "ivory_dim",
+  "dim_low": "ivory_low_dim",
+  "fall": "ivory_fall",
+  "fall_low": "ivory_low_fall",
+  "high": 0.805,
+  "high_low": 0.677,
+  "less_light": [[8, 0.878], [9.5, 0.832], [11, 0.779], [17.5, 0.758], [19, 0.692], [22, 0.472], [27, 0.278], [34, 0.212], [41, 0.196], [55, 0.292], [60, 0.334], [70, 0.396], [83, 0.446], [90, 0.455], [97, 0.445], [103, 0.432], [116, 0.424], [118, 0.428], [135, 0.454], [140, 0.462], [158, 0.511]],
+  "less_light_low": [[8, 0.956], [9.5, 0.809], [11, 0.672], [14, 0.657], [19, 0.664], [27, 0.644], [34, 0.456], [41, 0.322], [55, 0.309], [60, 0.319], [70, 0.297], [90, 0.343], [103, 0.368], [116, 0.332], [118, 0.335], [135, 0.311], [158, 0.2]]
+ },
+ "parts": [
+  {"rect": [-10, 0, 230, 41.0], "edge": [[0, "$high"]], "material": "$dim", "shadow": 0, "opacity": {"along": "y", "stops": "$less_light"}, "show": "$rest"},
+  {"rect": [-10, 0, 230, 41.0], "edge": [[0, "$high_low"]], "material": "$dim_low", "shadow": 0, "opacity": {"along": "y", "stops": "$less_light_low"}, "show": "$down"},
+  {"rect": [-10, 41, 230, 117.772], "edge": [[0, "$high"]], "material": "$fall", "shadow": 0, "opacity": {"along": "y", "stops": "$less_light"}, "show": "$rest"},
+  {"rect": [-10, 41, 230, 118.352], "edge": [[0, "$high_low"]], "material": "$fall_low", "shadow": 0, "opacity": {"along": "y", "stops": "$less_light_low"}, "show": "$down"}
+ ]
+}

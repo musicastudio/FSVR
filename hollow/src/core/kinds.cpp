@@ -347,9 +347,22 @@ static std::vector<std::pair<int, Rect>> pianoKeys(const Gui& g, const Widget& w
 
 struct PianoState : KindState {
     uint64_t shown[2] = {0, 0};   // the pressed keys at the last paint
+    Fade fade[128];               // and, where their images fade, how far each has come
+    unsigned ons[128] = {};       // State::noteOns at the last look
+    uint64_t on[2] = {0, 0};      // and the pressed keys
+    bool looked = false, busy = false;   // busy: a key is on its way, or notes came in a moment ago
+    std::chrono::steady_clock::time_point until;   // looked at every frame till then, while notes come in
 };
 
 static bool pianoDown(Gui&, const Hit&, Rect, int, int, bool);
+
+static int keyImage(const Widget& w, int note) {
+    int pc = (note % 12 + 12) % 12;
+    static const int whiteImage[12] = {0, 7, 1, 7, 2, 3, 7, 4, 7, 5, 7, 6};
+    // the top C has no black key on its right, and "low", the first key, none on its left (an 88's A0)
+    return w.keyImages[pc == 0 && note == w.first + w.count - 1 && w.keyImages[8] >= 0 ? 8
+                       : note == w.first && !isBlack(note) && w.keyImages[9] >= 0 ? 9 : whiteImage[pc]];
+}
 
 // Pressed keys: the one held by the mouse and those incoming MIDI holds. With keyImages each is
 // tile 1 of its image at its place; without, a highlight (with a fill the widget draws its own keys,
@@ -365,15 +378,13 @@ static void pianoDraw(Gui& g, Canvas& c, const Hit& h, Rect r) {
         if (lit(k.first)) st.shown[k.first >> 6] |= 1ull << (k.first & 63);
     if (w.keyImages[7] >= 0) {   // every key from its picture: tile 1 while pressed
         for (auto& k : keys) {   // white keys come first in the list, the black keys over them
-            int pc = (k.first % 12 + 12) % 12;
-            static const int whiteImage[12] = {0, 7, 1, 7, 2, 3, 7, 4, 7, 5, 7, 6};
-            // the top C has no black key on its right, and "low", the first key, none on its left (an 88's A0)
-            int img = w.keyImages[pc == 0 && k.first == w.first + w.count - 1 && w.keyImages[8] >= 0 ? 8
-                                  : k.first == w.first && !isBlack(k.first) && w.keyImages[9] >= 0 ? 9 : whiteImage[pc]];
-            if (img < 0) continue;
-            int tile = lit(k.first) ? 1 : 0;
-            Rect t = g.skin().images[img].tile(tile);
-            drawImage(c, g.skin().images[img], tile, {k.second.x, k.second.y, t.w, t.h});
+            const int i = keyImage(w, k.first);
+            if (i < 0) continue;
+            const Image& img = g.skin().images[i];
+            const Rect t = img.tile(0), at{k.second.x, k.second.y, t.w, t.h};
+            const bool kept = st.looked && k.first >= 0 && k.first < 128;   // a piano may reach past the last note
+            drawBetween(c, at, kept ? st.fade[k.first].at : lit(k.first), [&](Canvas& to, int tile) { drawImage(to, img, tile, at); });
+            if (kept && st.fade[k.first].at >= 1) st.fade[k.first].painted = true;
         }
         return;
     }
@@ -399,12 +410,43 @@ static void pianoDraw(Gui& g, Canvas& c, const Hit& h, Rect r) {
     }
 }
 
+static void pianoLook(Gui& g, const Hit& h, Rect r, bool pressed);
 static void pianoTick(Gui& g, const Hit& h, Rect r) {   // keys held by incoming MIDI
+    pianoLook(g, h, r, g.pressed(h));
+}
+static void pianoLook(Gui& g, const Hit& h, Rect r, bool pressed) {   // and the one under the mouse while pressed
     PianoState& st = kindState<PianoState>(g, h);
+    const Widget& w = g.wid(h);
     uint64_t now[2] = {0, 0};
-    for (int n = 0; n < 128; ++n)
-        if (g.state().noteHeld(n) || (g.pressed(h) && n == g.held)) now[n >> 6] |= 1ull << (n & 63);
-    if (now[0] != st.shown[0] || now[1] != st.shown[1]) g.invalidate(r);
+    unsigned ons[128];
+    for (int n = 0; n < 128; ++n) {
+        ons[n] = g.state().noteOns(n);
+        if (g.state().noteHeld(n) || (pressed && n == g.held)) now[n >> 6] |= 1ull << (n & 63);
+    }
+    if (st.looked && !st.busy && now[0] == st.on[0] && now[1] == st.on[1] && std::equal(ons, ons + 128, st.ons)) return;
+    const auto fades = [&](int i) { return i >= 0 && (g.skin().images[i].fade[0] > 0 || g.skin().images[i].fade[1] > 0); };
+    if (w.keyImages[7] < 0 || std::none_of(std::begin(w.keyImages), std::end(w.keyImages), fades)) {
+        st.looked = false;
+        if (now[0] != st.shown[0] || now[1] != st.shown[1]) g.invalidate(r);
+        return;
+    }
+    const auto time = std::chrono::steady_clock::now();
+    st.busy = false;
+    for (auto& k : pianoKeys(g, w, r)) {
+        const int n = k.first, i = keyImage(w, n);
+        if (i < 0 || n < 0 || n > 127) continue;
+        const Image& img = g.skin().images[i];
+        Fade& f = st.fade[n];
+        const bool on = now[n >> 6] >> (n & 63) & 1, began = st.looked && ons[n] != st.ons[n];
+        if (!st.looked) f.at = f.on = on;
+        if (began) st.until = time + std::chrono::seconds(2);
+        if (f.step(img, on, began)) g.invalidate({k.second.x, k.second.y, img.tile(0).w, img.tile(0).h});
+        st.busy = st.busy || f.moving() || f.whole;
+    }
+    st.busy = st.busy || time < st.until;   // a note is seen within a frame while they come in
+    if (st.busy) g.wantFrames();
+    st.looked = true;
+    std::copy(ons, ons + 128, st.ons), std::copy(now, now + 2, st.on);
 }
 
 static void noteOff(Gui& g) {
@@ -433,7 +475,7 @@ static void pianoDrag(Gui& g, const Hit& h, Rect r, int x, int y, bool) {
         g.state().pushMidi(m, 3);
         g.held = note;
     }
-    g.invalidate(r);
+    pianoLook(g, h, r, true);   // the editor only notes the press once pianoDown has returned
 }
 
 static bool pianoDown(Gui& g, const Hit& h, Rect r, int x, int y, bool shift) {
@@ -442,9 +484,9 @@ static bool pianoDown(Gui& g, const Hit& h, Rect r, int x, int y, bool shift) {
     return true;
 }
 
-static void pianoUp(Gui& g, const Hit&, Rect r, int, int) {
+static void pianoUp(Gui& g, const Hit& h, Rect r, int, int) {
     noteOff(g);
-    g.invalidate(r);
+    pianoLook(g, h, r, false);
 }
 
 // ---- waveform: params [wave, invert]; the operator wave from data/waveforms.json -----------------
@@ -716,6 +758,7 @@ static void boxDraw(Gui& g, Canvas& c, const Hit& h, Rect r) {
         const char *p = d.c_str(), *end = p + d.size();
         if (!parseNumber(p, end, level)) level = 0;
     }
+    img.ready(0);
     int x0 = t.w, y0 = t.h, x1 = -1, y1 = -1;   // the art's opaque bounds, when something is drawn by them
     for (int y = 0; (level > 0 || (tint && selected)) && y < t.h; ++y)
         for (int x = 0; x < t.w; ++x)

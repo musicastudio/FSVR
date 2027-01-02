@@ -99,7 +99,7 @@ If you touched the plug-in (`plugin/`, `hollow/` or the skin):
 build.bat plugin
 ```
 
-That builds every format, 64-bit and 32-bit, into `bin/<format>` and runs `check_plugin`, which drives the processor the way a host does, then `check_gui`, which drives the editor over it the way a mouse and a keyboard do: every menu, dialog, page and control. Anywhere else, `cmake -B build/plugin -S . -DFSVR_BUILD_PLUGIN=ON`, build, and `ctest -R "plugin|gui"`.
+That builds every format, 64-bit and 32-bit, into `bin/<format>` and runs `check_plugin`, which drives the processor the way a host does, then `check_gui`, which drives the editor over it the way a mouse and a keyboard do: every menu, dialog, page and control, `check_embedded`, which loads the skin as it is compiled in and draws every described image, and `check_bands`, which looks for a nine-slice picture without bands that starts again or is cut off within its rect, at every size from 50% to 200%. Anywhere else, `cmake -B build/plugin -S . -DFSVR_BUILD_PLUGIN=ON`, build, and `ctest -R "plugin|gui"`.
 
 If you touched anything the audio path reaches, also run the render regression:
 

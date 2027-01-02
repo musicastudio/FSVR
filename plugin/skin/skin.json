@@ -75,7 +75,8 @@
   "key_range_selected": "#82ca9cff",
   "key_range_selected_black": "#3f7a55ff",
   "key_range_gap": "#0c1112ff",
-  "key_range_arrow": "#111416ff"
+  "key_range_arrow": "#111416ff",
+  "sign_white": "#e8eef0ff"
  },
  "menu": {
   "font": "menu_black_10",
@@ -496,9 +497,9 @@
   "buttons/dark_square": {
    "tiles": 4,
    "slice": [
-    0,
     8,
-    0,
+    8,
+    8,
     8
    ],
    "surface": false
@@ -511,9 +512,9 @@
    "surface": false,
    "tiles": 4,
    "slice": [
-    0,
+    8,
     10,
-    0,
+    8,
     10
    ]
   },
@@ -521,26 +522,26 @@
    "tiles": 2,
    "surface": false,
    "slice": [
-    0,
+    2,
     24,
-    0,
+    15,
     6
    ]
   },
   "buttons/dropdown_small": {
    "slice": [
-    0,
+    2,
     23,
-    0,
+    13,
     2
    ],
    "surface": false
   },
   "buttons/dropdown_small_inv": {
    "slice": [
-    0,
+    2,
     23,
-    0,
+    13,
     2
    ],
    "surface": false
@@ -576,9 +577,9 @@
   "buttons/nav_small": {
    "tiles": 4,
    "slice": [
-    0,
     8,
-    0,
+    8,
+    8,
     8
    ],
    "surface": false
@@ -798,52 +799,52 @@
   "keyboard/key_a": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_a_low": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_b": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_black": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_c": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_c_top": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_d": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_e": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_f": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "keyboard/key_g": {
    "tiles": 2,
    "axis": "x",
-   "surface": false
+   "surface": false, "fade": [40, 80]
   },
   "knobs/rotary_large": {
    "surface": false,
@@ -1031,9 +1032,9 @@
   "scrollbars/library_thumb_flat": {
    "slice": [
     5,
-    0,
+    4,
     5,
-    0
+    4
    ],
    "surface": false
   },

@@ -32,6 +32,28 @@ template <uint32_t Rest> static inline void blend(uint32_t& d, uint32_t s) {
     d = o;
 }
 
+// blend<255> over n pixels. Sixteen at a time, since most runs are all solid, all clear, or over opaque pixels: there the
+// compiler can work on several at once.
+static void blendRow(uint32_t* d, const uint32_t* s, int n) {
+    constexpr int kRun = 16;
+    for (; n >= kRun; n -= kRun, d += kRun, s += kRun) {
+        uint32_t all = ~0u, any = 0, under = ~0u;
+        for (int i = 0; i < kRun; ++i) all &= s[i], any |= s[i], under &= d[i];
+        if (any >> 24 == 0) continue;
+        if (all >> 24 == 255) std::memcpy(d, s, kRun * sizeof *d);
+        else if (under >> 24 == 255) {
+            uint32_t to[kRun];
+            for (int i = 0; i < kRun; ++i) {
+                const uint32_t p = s[i], q = d[i], a = p >> 24, b = 255 - a;
+                const uint32_t mixed = 0xff000000u | (((p & 0xff00ff) * a + (q & 0xff00ff) * b) >> 8 & 0xff00ff) | (((p & 0xff00) * a + (q & 0xff00) * b) >> 8 & 0xff00);
+                to[i] = a == 0 ? q : a == 255 ? p : mixed;
+            }
+            std::memcpy(d, to, sizeof to);
+        } else for (int i = 0; i < kRun; ++i) blend<255>(d[i], s[i]);
+    }
+    for (int i = 0; i < n; ++i) blend<255>(d[i], s[i]);
+}
+
 // A source pixel drawn at window point (x, y) through the surface: light grey pixels take the
 // texture's colour there times their own lightness, blended by how light and how grey they are.
 // With a reflecting surface the lookup moves by the image pixel's slope (sl) and the sheet's.
@@ -90,13 +112,18 @@ static inline const int8_t* slopeAt(const Image& img, int x, int y) {
 static void blit(Canvas& c, const Image& img, Rect src, Rect dst, Rect clip, const Surface* sf = nullptr, uint32_t tint = 0) {
     if (src.empty() || dst.empty()) return;
     Rect r = dst & clip;
+    const int light = tint ? img.lightness : 0;   // another thread may be drawing tile 0
     for (int y = r.y; y < r.y + r.h; ++y) {
         int sy = src.y + (int)((2LL * (y - dst.y) + 1) * src.h / (2LL * dst.h));
         const uint32_t* srow = img.px.data() + (size_t)sy * img.w;
         uint32_t* drow = c.px + (size_t)y * c.w;
+        if (src.w == dst.w && !sf && !tint) {
+            blendRow(drow + r.x, srow + src.x + (r.x - dst.x), r.w);
+            continue;
+        }
         for (int x = r.x; x < r.x + r.w; ++x) {
             int sx = src.w == dst.w ? src.x + (x - dst.x) : src.x + (int)((2LL * (x - dst.x) + 1) * src.w / (2LL * dst.w));
-            uint32_t s = tinted(srow[sx], tint, img.lightness);
+            uint32_t s = tinted(srow[sx], tint, light);
             blend<255>(drow[x], sf ? surfaced(sf, s, x, y, slopeAt(img, sx, sy)) : s);
         }
     }
@@ -107,24 +134,76 @@ static void blit(Canvas& c, const Image& img, Rect src, Rect dst, Rect clip, con
 static void repeat(Canvas& c, const Image& img, Rect src, Rect dst, Rect clip, const Surface* sf, uint32_t tint) {
     if (src.empty() || dst.empty()) return;
     Rect r = dst & clip;
+    const int light = tint ? img.lightness : 0;   // another thread may be drawing tile 0
     for (int y = r.y; y < r.y + r.h; ++y) {
         int sy = src.y + (y - dst.y) % src.h;
         const uint32_t* srow = img.px.data() + (size_t)sy * img.w + src.x;
         uint32_t* drow = c.px + (size_t)y * c.w;
+        if (!sf && !tint) {
+            for (int x = r.x, n; x < r.x + r.w; x += n) {
+                const int sx = (x - dst.x) % src.w;
+                n = std::min(src.w - sx, r.x + r.w - x);
+                blendRow(drow + x, srow + sx, n);
+            }
+            continue;
+        }
         for (int x = r.x; x < r.x + r.w; ++x) {
             int sx = (x - dst.x) % src.w;
-            uint32_t s = tinted(srow[sx], tint, img.lightness);
+            uint32_t s = tinted(srow[sx], tint, light);
             blend<255>(drow[x], sf ? surfaced(sf, s, x, y, slopeAt(img, src.x + sx, sy)) : s);
         }
     }
 }
 
+void drawBetween(Canvas& c, Rect r, double at, const std::function<void(Canvas&, int)>& draw) {
+    const uint32_t k = (uint32_t)std::lround(std::clamp(at, 0.0, 1.0) * 256);
+    if (k == 0 || k == 256) return draw(c, k != 0);
+    r = r & c.clip & Rect{0, 0, c.w, c.h};
+    if (r.empty()) return;
+    std::vector<uint32_t, Blank<uint32_t>> under((size_t)r.w * r.h), first(under.size());   // what lies there, and the first state on it
+    const auto row = [&](int y) { return c.px + (size_t)(r.y + y) * c.w + r.x; };
+    const auto kept = [&](auto& v, int y) { return v.data() + (size_t)y * r.w; };
+    for (int y = 0; y < r.h; ++y) std::copy_n(row(y), r.w, kept(under, y));
+    draw(c, 0);
+    for (int y = 0; y < r.h; ++y) std::copy_n(row(y), r.w, kept(first, y)), std::copy_n(kept(under, y), r.w, row(y));
+    draw(c, 1);
+    for (int y = 0; y < r.h; ++y) {
+        uint32_t* to = row(y);
+        const uint32_t* from = kept(first, y);
+        for (int x = 0; x < r.w; ++x) {
+            const uint32_t a = from[x], b = to[x];
+            to[x] = (((a & 0xff00ff) * (256 - k) + (b & 0xff00ff) * k) >> 8 & 0xff00ff) | (((a >> 8 & 0xff00ff) * (256 - k) + (b >> 8 & 0xff00ff) * k) & 0xff00ff00);
+        }
+    }
+}
+
+bool Fade::step(const Image& img, bool now, bool began) {
+    using namespace std::chrono;
+    const auto time = steady_clock::now();
+    const double was = at;
+    if (at >= 1 && (painted || time - there >= milliseconds(100))) whole = false;
+    if (began) whole = true;
+    const bool to = now || whole;
+    if (to != on && !moving()) last = time - microseconds(16667);   // it starts: the first frame shows it moving
+    on = to;
+    const double ms = img.fade[on ? 0 : 1], part = duration<double, std::milli>(time - last).count() / std::max(ms, 1.0);
+    last = time;
+    if (ms <= 0 || !img.drawn(on)) at = on;   // not drawn yet: as it changed without a fade
+    else at = std::clamp(at + (on ? part : -part), 0.0, 1.0);
+    if (at < 1) painted = false;
+    else if (was < 1) there = time;
+    return at != was;
+}
+
 // "passes": art composited more than once (the same pixels blended again).
-void drawImage(Canvas& c, const Image& img, int tile, Rect dst, bool stretch, const Surface* surface, uint32_t tint) {
+void drawImage(Canvas& c, const Image& img, int tile, Rect dst, bool stretch, const Surface* surface, uint32_t tint, const bool* same) {
+    Rect clip = c.clip & dst;
+    if (clip.empty()) return;
+    img.ready(tile);
+    if (tint) img.ready(0);   // its lightness
     if (img.px.empty()) return;
     const Surface* sf = surface && surface->tex && img.surface ? surface : nullptr;
     Rect t = img.tile(tile);
-    Rect clip = c.clip & dst;
     for (int pass = 0; pass < std::max(img.passes, 1); ++pass) {
     if (!img.sliced || (t.w == dst.w && t.h == dst.h)) {
         blit(c, img, t, stretch ? dst : Rect{dst.x, dst.y, t.w, t.h}, clip, sf, tint);
@@ -132,6 +211,9 @@ void drawImage(Canvas& c, const Image& img, int tile, Rect dst, bool stretch, co
     }
     int top = std::min(img.slice[0], t.h), right = std::min(img.slice[1], t.w);
     int bottom = std::min(img.slice[2], t.h - top), left = std::min(img.slice[3], t.w - right);
+    // Without bands, a rect that is a pixel off by rounding alone keeps both ends: the middle row or column is left out or drawn twice.
+    if (same && same[0] && !left && !right && std::abs(dst.w - t.w) == 1) left = t.w / 2, right = t.w - left - 1;
+    if (same && same[1] && !top && !bottom && std::abs(dst.h - t.h) == 1) top = t.h / 2, bottom = t.h - top - 1;
     int sx[4] = {0, left, t.w - right, t.w}, sy[4] = {0, top, t.h - bottom, t.h};
     int dx[4] = {0, left, dst.w - right, dst.w}, dy[4] = {0, top, dst.h - bottom, dst.h};
     for (int j = 0; j < 3; ++j)

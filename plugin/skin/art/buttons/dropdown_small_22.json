@@ -1,0 +1,6 @@
+{
+ "size": [50, 22],
+ "slice": [2, 23, 15, 2],
+ "light": "studio",
+ "parts": [{"use": "dropdown", "set": {"high": 22, "near_high": 22.134, "far_high": 23.899, "arrow": 8.667}}]
+}

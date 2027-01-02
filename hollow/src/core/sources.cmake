@@ -9,6 +9,11 @@ set(_core "${HOLLOW_FRAMEWORK_DIR}/src/core")
 
 set(HOLLOW_CORE_SOURCES
     "${_core}/skin.cpp"
+    "${_core}/paint.cpp"
+    "${_core}/art.cpp"
+    "${_core}/outline.cpp"
+    "${_core}/light.cpp"
+    "${_core}/texture.cpp"
     "${_core}/draw.cpp"
     "${_core}/state.cpp"
     "${_core}/editor.cpp"

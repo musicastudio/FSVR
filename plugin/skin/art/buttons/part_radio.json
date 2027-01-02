@@ -1,0 +1,10 @@
+{
+ "size": [16, 20],
+ "light": "studio",
+ "values": {"on": false},
+ "states": [{}, {"on": true}],
+ "parts": [
+  {"use": "slab", "set": {"body": [2, 4, 12, 12], "radius": 6, "edge": [[0, 0], [0.0, 1.0], [0.134, 1.5], [0.5, 1.866], [1.0, 2.0]], "near": [1.995, 4.673, 12.035, 12.335], "near_radius": 5.86, "far": [-1.363, 1.863, 18.141, 16.747], "far_radius": 10.078, "face": "button", "near_light_at": 0.267, "near_half_at": 0.533, "near_full_at": 0.867, "far_light_at": 0.667, "far_half_at": 1.333, "far_deep_at": 2.0, "far_full_at": 3.0}},
+  {"use": "slab", "set": {"body": [5, 7, 6, 6], "radius": 3, "edge": [[0, 0], [0.0, 2.0], [0.08, 2.3], [0.3, 2.52], [0.6, 2.6]], "near": [4.998, 7.202, 6.01, 6.1], "near_radius": 2.958, "far": [3.991, 6.359, 7.842, 7.424], "far_radius": 4.223, "face": "mark_lit", "look": "slab_light", "near_light_at": 0.08, "near_half_at": 0.16, "near_full_at": 0.26, "far_light_at": 0.2, "far_half_at": 0.4, "far_deep_at": 0.6, "far_full_at": 0.9, "near_shade": "shade_glow", "far_shade": "shade_far_glow"}, "show": "$on"}
+ ]
+}

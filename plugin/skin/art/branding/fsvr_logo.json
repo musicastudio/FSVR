@@ -1,0 +1,9 @@
+{
+ "size": [162, 26],
+ "light": "studio",
+ "values": {"ink": "blue"},
+ "states": [{}, {"ink": "blue_light"}],
+ "parts": [
+  {"use": "wordmark", "set": {"ink": "$ink"}}
+ ]
+}

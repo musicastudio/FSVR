@@ -1,0 +1,14 @@
+{
+ "values": {"slot": [0.2, 0.2, 19.6, 99.6], "end": 0, "minor": [6, 14, 8, 1], "major": [4, 14, 12, 1], "ticks": [1, 19], "step": [0, 4], "before": [1, 8], "middle": [9, 9], "after": [10, 17], "last": [18, 18],
+  "ring": [[0.0, 0.06], [0.35, 0.2905], [0.7, 0.3454], [1.05, 0.3746], [1.4, 0.3919], [1.75, 0.3991], [2.1, 0.3997], [2.45, 0.3957], [2.8, 0.3852], [3.15, 0.3683], [3.5, 0.3521], [3.85, 0.3416], [4.2, 0.3347], [4.9, 0.3251], [5.6, 0.32], [7.0, 0.3124], [8.4, 0.3056], [9.8, 0.2999]],
+  "ring_end": [[1.96, 0.14], [2.567, 0.1296], [3.174, 0.1037], [3.78, 0.07], [4.386, 0.0363], [4.993, 0.0104], [5.6, 0.0]],
+  "ring_dark": [[2.24, 1.0], [2.8, 0.9259], [3.36, 0.7407], [3.92, 0.5], [4.48, 0.2593], [5.04, 0.0741], [5.6, 0.0]], "tick_small": 0.6, "tick_large": 0.95},
+ "parts": [
+  {"rect": "$slot", "radius": 9.8, "material": "bezel", "shadow": 0, "opacity": [{"along": "in", "stops": "$ring"}, {"along": "in", "facing": "$end", "stops": "$ring_end"}], "blend": {"material": "bezel_dark", "by": {"along": "in", "stops": "$ring_dark"}}},
+  {"rect": "$minor", "repeat": {"count": "$ticks", "step": "$step"}, "only": "$before", "material": "tick", "opacity": "$tick_small", "shadow": 0},
+  {"rect": "$minor", "repeat": {"count": "$ticks", "step": "$step"}, "only": "$after", "material": "tick", "opacity": "$tick_small", "shadow": 0},
+  {"rect": "$major", "repeat": {"count": "$ticks", "step": "$step"}, "only": [0, 0], "material": "tick", "opacity": "$tick_large", "shadow": 0},
+  {"rect": "$major", "repeat": {"count": "$ticks", "step": "$step"}, "only": "$middle", "material": "tick", "opacity": "$tick_large", "shadow": 0},
+  {"rect": "$major", "repeat": {"count": "$ticks", "step": "$step"}, "only": "$last", "material": "tick", "opacity": "$tick_large", "shadow": 0}
+ ]
+}

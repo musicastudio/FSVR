@@ -1,0 +1,6 @@
+{
+ "size": [183, 110],
+ "slice": [15, 15, 15, 15],
+ "light": "studio",
+ "parts": [{"use": "tray", "set": {"rect": [0, 0, 183, 110], "material": "sheet_dark", "wall": "sheet_dark_wall", "slope": 2.5}}]
+}

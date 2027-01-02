@@ -1,0 +1,12 @@
+{
+ "size": [14, 14],
+ "stretch": [0, 0, 14, 14],
+ "light": "studio",
+ "values": {"dot": false, "cross": false, "face": "mark_red"},
+ "states": [{}, {"dot": true, "face": "mark_red"}, {"dot": true, "face": "mark_orange"}, {"dot": true, "face": "mark_yellow"}, {"dot": true, "face": "mark_green"}, {"dot": true, "face": "mark_cyan"}, {"dot": true, "face": "mark_blue"}, {"dot": true, "face": "mark_purple"}, {"cross": true}],
+ "parts": [
+  {"circle": [7, 7, 4.67], "material": "mark_ring", "shadow": 0, "show": "$dot"},
+  {"circle": [7, 7, 4.025], "material": "$face", "shadow": 0, "show": "$dot"},
+  {"path": "M11.118 1.842L12.158 2.882L8.040 7.000L12.158 11.118L11.118 12.158L7.000 8.040L2.882 12.158L1.842 11.118L5.960 7.000L1.842 2.882L2.882 1.842L7.000 5.960Z", "fit": [1.842, 1.842, 10.316, 10.316], "material": "mark_cross", "shadow": 0, "show": "$cross"}
+ ]
+}

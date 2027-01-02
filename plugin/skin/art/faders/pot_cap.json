@@ -1,0 +1,8 @@
+{
+ "size": [42, 42],
+ "stretch": [0, 0, 42, 42],
+ "light": "pot",
+ "parts": [
+  {"use": "fader_cap"}
+ ]
+}

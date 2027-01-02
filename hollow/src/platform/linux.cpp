@@ -19,6 +19,7 @@
 #include <mutex>
 #include <poll.h>
 #include <spawn.h>
+#include <sys/resource.h>
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
@@ -415,6 +416,7 @@ static void nameApp(PlatformWindow* w) {
     const Skin& sk = w->gui->skin();
     if (sk.icon < 0) return;
     const Image& im = sk.images[(size_t)sk.icon];
+    im.ready();
     const Rect t = im.tile(0);
     std::vector<unsigned long> data{(unsigned long)t.w, (unsigned long)t.h};   // format 32 travels as longs
     for (int y = t.y; y < t.y + t.h; ++y)
@@ -462,6 +464,8 @@ PlatformWindow* platformOpen(void* parent, Gui* gui) {
     if (parent && gui->standalone()) nameApp(w);
     XMapWindow(w->dpy, w->win);
     XFlush(w->dpy);
+    std::lock_guard<std::recursive_mutex> first(w->lock);   // run() waits for it, so that it finds both of these set
+    gui->window = w;
     w->thread = std::thread(run, w);
     return w;
 }
@@ -481,6 +485,8 @@ void platformClose(PlatformWindow* w) {
     close(w->wake[1]);
     delete w;
 }
+
+void platformLowPriority() { setpriority(PRIO_PROCESS, 0, 19); }   // on Linux 0 is the calling thread
 
 void platformHold(PlatformWindow* w, bool hold) {
     if (hold) w->lock.lock();

@@ -1,0 +1,10 @@
+{
+ "values": {"high": 18, "near_high": 18.134, "far_high": 19.899, "arrow": 6.667, "raised": true, "sunk": false, "ink": "ink"},
+ "parts": [
+  {"use": "shadow_below", "show": "$raised", "set": {"near": [-0.002, 0.269, 50.014, "$near_high"], "near_radius": 1.944, "far": [-1.345, -0.855, 52.457, "$far_high"], "far_radius": 3.631,
+   "near_light_at": 0.107, "near_half_at": 0.213, "near_full_at": 0.347, "near_hold_at": 0.403, "near_end_at": 0.423, "far_light_at": 0.267, "far_half_at": 0.533, "far_deep_at": 0.8, "far_full_at": 1.08, "far_end_at": 1.1}},
+  {"use": "slab", "show": "$raised", "set": {"body": [0, 0, 50, "$high"], "radius": 2, "edge": [[0, 0], [0.0, 0.4], [0.054, 0.6], [0.2, 0.746], [0.4, 0.8]], "cast": false, "face": "glass_button", "look": "slab_light"}},
+  {"use": "plate", "show": "$sunk", "set": {"rect": [0, 0, 50, "$high"], "radius": 2, "corner": 2, "height": 0.8, "bevel": 0.4, "material": "silver_dark", "rim": "silver_dark"}},
+  {"use": "glyph", "set": {"mark": "M5 8L19 8L12 17Z", "at": [33.917, "$arrow", 8.167, 5.25], "high": 1.1, "ink": "$ink"}}
+ ]
+}

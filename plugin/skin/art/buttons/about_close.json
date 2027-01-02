@@ -1,0 +1,9 @@
+{
+ "size": [32, 32],
+ "light": "studio",
+ "values": {"face": "pale"},
+ "states": [{}, {"face": "pale_dark"}],
+ "parts": [
+  {"rect": [0, 0, 32, 32], "material": "$face"}
+ ]
+}

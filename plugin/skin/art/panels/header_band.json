@@ -1,0 +1,6 @@
+{
+ "size": [60, 22],
+ "slice": [0, 6, 0, 6],
+ "light": "studio",
+ "parts": [{"use": "plate", "set": {"rect": [0, 0, 60, 22], "radius": 3, "corner": 3, "height": 1.5, "bevel": 0.6, "material": "slate", "rim": "slate"}}]
+}

@@ -53,7 +53,7 @@ jobs:
 
   # The plug-in: Hollow (hollow/) with the FSVR skin (plugin/skin), every format the platform has, collected
   # in bin/<format> by the build. The first configure downloads the CLAP and VST3 SDKs, clap-wrapper,
-  # RtAudio, RtMidi and the audio decoders; the plug-in's own checks (check_plugin, check_gui) run on each 64-bit leg.
+  # RtAudio, RtMidi and the audio decoders; the plug-in's own checks (check_plugin, check_gui, check_embedded, check_bands) run on each 64-bit leg.
   plugin:
     strategy:
       fail-fast: false

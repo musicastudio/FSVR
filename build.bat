@@ -5,7 +5,7 @@ rem   build.bat                      -> bin\fsvr_console.exe, the console (:cons
 rem   build.bat test                 -> builds and runs the self checks (engine, formant, presets)
 rem   build.bat plugin               -> every plug-in format through CMake into bin\<format>: CLAP, VST3, VST2 and the
 rem                                     standalone (64-bit, build\x64), then the 32-bit VST2 with the DXi in it (build\x86),
-rem                                     then the plug-in's own checks (check_plugin, check_gui)
+rem                                     then the plug-in's own checks (check_plugin, check_gui, check_embedded, check_bands)
 rem   build.bat bench                -> bin\dsp_bench.exe, the filter and effects' cost and bit-exact output (tools\dsp_bench.cpp)
 rem   build.bat trace                -> bin\wavetrace.exe, a voice's operators sample by sample (tools\wavetrace.cpp)
 rem   build.bat perf                 -> bin\perfbench.exe, the engine's cost on fixed scenarios, hashed (tools\perfbench.cpp)
@@ -52,7 +52,9 @@ if "%~1"=="" (
   cmake -S . -B build\x86 -G "Visual Studio 17 2022" -A Win32 -DFSVR_BUILD_PLUGIN=ON || goto :done
   cmake --build build\x86 --config Release -- -m || goto :done
   build\x64\check_plugin.exe || goto :done
-  build\x64\check_gui.exe
+  build\x64\check_gui.exe || goto :done
+  build\x64\check_embedded.exe || goto :done
+  build\x64\check_bands.exe
 ) else if "%~1"=="bench" (
   call :vop3host || goto :done
   cl %VOP3FLAGS% tools\dsp_bench.cpp %VOP3OBJ% /Fe:bin\dsp_bench.exe /Fobuild\

@@ -3,18 +3,25 @@
 #pragma once
 #include "hollow/hollow.h"
 #include <algorithm>
+#include <atomic>
 #include <climits>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <functional>
 #include <map>
 #include <set>
 #include <memory>
+#include <mutex>
+#include <new>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
 namespace hollow {
+
+namespace paint { struct Known; }
 
 // ---- JSON: only what a skin and the GUI state need ------------------------------------------
 
@@ -60,17 +67,72 @@ struct Rect {
     Rect operator|(const Rect& o) const;   // bounding box; an empty side is ignored
 };
 
+// Memory for pixels: new, it is all 0 and takes up nothing until it is written, so that a strip of which few tiles are ever
+// shown costs those few.
+template <class T> struct Blank {
+    using value_type = T;
+    Blank() = default;
+    template <class U> Blank(const Blank<U>&) {}
+    T* allocate(size_t n) {
+        if (void* p = std::calloc(n, sizeof(T))) return static_cast<T*>(p);
+        throw std::bad_alloc();
+    }
+    void deallocate(T* p, size_t) { std::free(p); }
+    template <class U> void construct(U*) {}   // it is 0 already
+    template <class U, class... A> void construct(U* p, A&&... a) { ::new ((void*)p) U(std::forward<A>(a)...); }
+    template <class U> bool operator==(const Blank<U>&) const { return true; }
+    template <class U> bool operator!=(const Blank<U>&) const { return false; }
+};
+
 struct Image {
     int w = 0, h = 0;
-    std::vector<uint32_t> px;   // 0xAARRGGBB, straight alpha, row-major
+    std::vector<uint32_t, Blank<uint32_t>> px;   // 0xAARRGGBB, straight alpha, row-major
     int tiles = 1, passes = 1;   // passes: times the image is composited (skin.json "passes")
     bool axisX = false;
     bool sliced = false;
+    bool moves = false;          // its tiles are the frames of a movement (art/ "frames"), not states
     int slice[4] = {0, 0, 0, 0}; // top, right, bottom, left
+    float size[2] = {0, 0};      // a sliced tile's width and height at 1x, in the skin's files
     bool surface = true;         // skin.json "surface": false keeps the skin's surface off this image
     int lightness = 128;         // tile 0's mean lightness (opaque pixels): what a fill's "tint" maps to its colour
     std::vector<int8_t> slope;   // with a reflecting surface: the slope of its shading, x and y per pixel (-127..127)
     Rect tile(int i) const;
+    int fade[2] = {0, 0};        // skin.json "fade": ms from tile 0 to tile 1 and back where a control moves between them; 0: at once
+
+    // An image that art/ describes is drawn a tile at a time, each when it is first shown. Until then it has its size, tiles
+    // and slice, but a tile's pixels only after ready(tile), and lightness after ready(0). Any thread may call it.
+    struct Late {
+        explicit Late(int n) : tiles(n), left(n), done(new std::atomic<bool>[(size_t)n]()), there(new std::atomic<bool>[(size_t)n]()) {}
+        std::mutex lock;
+        const int tiles;
+        std::atomic<int> left;
+        std::unique_ptr<std::atomic<bool>[]> done;   // by tile
+        std::function<void(Image&, int tile)> draw;
+        std::function<void(Image&)> last;            // needs the whole image, so that no tile is ready before all are
+        // A second copy, drawn ahead of time (drawAhead). Once a tile is `there` it is taken from it, else drawn: whoever shows
+        // it never waits for the other thread.
+        std::atomic<bool> begun{false};
+        std::shared_ptr<Image> spare;
+        std::unique_ptr<std::atomic<bool>[]> there;  // by tile
+    };
+    std::shared_ptr<Late> late;
+    void ready(int tile) const {
+        if (!late) return;
+        tile = std::clamp(tile, 0, late->tiles - 1);
+        if (!late->done[(size_t)tile].load(std::memory_order_acquire)) make(tile, tile);
+    }
+    bool drawn(int tile) const {   // whether ready(tile) would have nothing to draw
+        return !late || late->done[(size_t)tile].load(std::memory_order_acquire) || late->there[(size_t)tile].load(std::memory_order_acquire);
+    }
+    void ready() const {   // all of it
+        if (late && late->left.load(std::memory_order_acquire)) make(0, late->tiles - 1);
+    }
+    // Lets go of what draws the tiles once each is either shown or ready in the second copy. Never waits: while another thread
+    // has the lock it does nothing.
+    void letGo() const;
+
+private:
+    void make(int first, int last) const;
 };
 
 // skin.json "surface": a texture laid over the window through the light, grey pixels of the artwork
@@ -110,6 +172,7 @@ enum Drag { DragLinear, DragAbsolute, DragRotary };
 
 struct Fill {
     int image = -1, tile = -1;   // image index in Skin::images; tile -1 = chosen by the widget
+    bool same[2] = {false, false};   // the widget is as wide, as high as the tile at 1x, so that they differ only by rounding
     bool hasColour = false;
     uint32_t colour = 0;
     uint32_t tint = 0;           // "tint": the colour the image's tile 0 takes at its mean lightness; 0 none
@@ -382,15 +445,17 @@ public:
     double density = 1;
     int dp(double v) const { return (int)std::lround(v * density); }   // built-in geometry at this density
     // skin.json "scales": the window scales the skin is drawn at, each a load of the skin with its geometry,
-    // fonts and density multiplied and its artwork from scales/<scale>/ (or the 1x art resampled). Empty:
+    // fonts and density multiplied and its artwork from scales/<scale>/ (or the nearest there is, resampled). Empty:
     // the window is the 1x canvas repeated pixel for pixel at 1x to 4x.
     std::vector<double> scales;
     double scale = 1;             // the scale this load is at
     std::shared_ptr<const std::map<std::string, std::string>> files;   // what it was loaded from, for another scale
+    std::shared_ptr<const paint::Known> known;                         // and what its drawn images have read there; null: read it again
     int lw() const { return std::max(1, dp(1)); }                     // line width of built-in drawings
     Vars vars;
     std::vector<ParamDef> params;
     std::vector<Image> images;
+    bool fades = true;            // skin.json "fades": false, and no image's "fade" counts
     std::vector<std::string> imageNames, fontNames;   // parallel to images and fonts
     std::vector<Font> fonts;
     std::map<std::string, View> views;
@@ -431,6 +496,9 @@ public:
 std::shared_ptr<Skin> loadSkinDir(const std::string& dir, std::string* error = nullptr);
 // The same skin loaded again at another of its scales.
 std::shared_ptr<Skin> scaledSkin(const Skin& base, double scale, std::string* error = nullptr);
+// Draws these images of the skin, all of them late ones, into their `spare`: first each one's first tile, then the others. It
+// shares nothing that another thread could wait for. Returns early on `stop`; the skin has to stay until it has returned.
+void drawAhead(const Skin& skin, const std::vector<size_t>& images, const std::atomic<bool>& stop);
 // Signature of every file's name and modification time under dir, for live reload polling.
 uint64_t skinDirStamp(const std::string& dir);
 
@@ -444,7 +512,21 @@ struct Canvas {
 // With a surface (skin artwork and fills; never text or drawings), light grey pixels take its texture.
 void fillRect(Canvas& c, Rect r, uint32_t argb, const Surface* surface = nullptr);
 // Unsliced images draw 1:1 at dst's top-left, or scaled to dst with stretch.
-void drawImage(Canvas& c, const Image& img, int tile, Rect dst, bool stretch = false, const Surface* surface = nullptr, uint32_t tint = 0);
+void drawImage(Canvas& c, const Image& img, int tile, Rect dst, bool stretch = false, const Surface* surface = nullptr, uint32_t tint = 0,
+               const bool* same = nullptr);   // same: Fill::same
+// What lies between two states: draw(c, 0) and draw(c, 1), which touch only r, mixed; at 0 and 1 the one alone.
+void drawBetween(Canvas& c, Rect r, double at, const std::function<void(Canvas&, int)>& draw);
+// A control on its way between the first two tiles of an image with "fade".
+struct Fade {
+    double at = 0;         // 0: tile 0, 1: tile 1
+    bool on = false;       // where it is going
+    bool whole = false;    // what began goes to the end before it turns, however short it was
+    bool painted = false;  // the end has been painted: whoever paints it says so, and what began turns only then, or after 100 ms where nobody paints
+    std::chrono::steady_clock::time_point last, there;   // the last step, and when it got to the end
+    bool moving() const { return at != (on ? 1.0 : 0.0); }
+    // now: the state; began: it was on since the last look, however short. True when there is something new to draw.
+    bool step(const Image& img, bool now, bool began);
+};
 bool decodePng(const std::string& bytes, Image& img);   // a PNG file's bytes; false when they do not decode
 Image resampled(const Image& src, double s);            // drawn at s times its size, tile by tile
 // The surface burnt into an image drawn with its top-left at window point (x, y) >= 0, every tile at
@@ -496,6 +578,7 @@ void platformClose(PlatformWindow* w);
 // Editor holds the GUI while it calls into it from the host's thread; only Linux runs the GUI on a
 // thread of its own, so elsewhere this does nothing.
 void platformHold(PlatformWindow* w, bool hold);
+void platformLowPriority();   // for the calling thread
 void platformInvalidate(PlatformWindow* w, Rect r);                 // canvas pixels
 void platformFrames(PlatformWindow* w, bool on);                    // the frame clock: Gui::frame about 60 Hz while on
 void platformSize(PlatformWindow* w, int width, int height);        // window pixels
@@ -561,6 +644,7 @@ struct Inst {                    // one widget of one shown view
     bool stored = false;          // whether the key held data at the last paint
     double drawn = -1e300, drawn2 = -1e300;   // bound values at the last paint
     double drawnCell[2] = {-1e300, -1e300};   // the cell params' values at the last paint
+    std::unique_ptr<Fade> fade;   // plates and buttons whose image has "fade": how far it has come, from the first look on
     std::unique_ptr<Node> child;  // embeds
     std::unique_ptr<KindState> ks;// custom kinds
 };
@@ -595,6 +679,9 @@ public:
     double picked() const { return chosenScale_; }      // the scale chosen, before the display's factor
     void setDisplayScale(double f);
     void setScale(double s);                     // one of the skin's "scales", else 1 to 4 pixel repeats
+    // Runs hollow::drawAhead on a thread of its own at low priority. The window starts it once it has been painted.
+    void drawAhead();
+    void stopAhead();                            // and waits until it has ended; before the skin goes
     std::string uiJson() const;
     void applyUi(const std::string& json, bool withScale = true);   // withScale: its "scale" too
     const std::vector<uint32_t>& pixels();       // repaints what is dirty, then returns the canvas
@@ -731,6 +818,8 @@ private:
     State& state_;
     Editor::Host* host_;
     std::shared_ptr<Skin> owned_;
+    std::thread ahead_;
+    std::atomic<bool> aheadStop_{false};
     std::string rootName_, savedUi_, tip_;
     Node root_;
     Vars vars_;
@@ -862,6 +951,7 @@ private:
     void paintScrollbar(Canvas& c, const Node& n, int i);
     void paintList(Canvas& c, Node& n, int i, Rect r);
     void drawFill(Canvas& c, const Fill& f, Rect r, int tile, bool stretch = false);
+    void drawState(Canvas& c, const Node& n, int i, const Fill& f, Rect r);   // a plate's, a button's or a dropdown's, on its way where its image fades
     bool surfOn_ = true;         // the widget being painted lets the skin's surface on
     const Surface* surf() const { return surfOn_ && skin_->surface.tex ? &skin_->surface : nullptr; }
     void drawCaption(Canvas& c, const Text& t, const std::string& s, Rect r, const int pad[4], int dx, int dy, bool multiline, int font = -1);
@@ -889,6 +979,8 @@ private:
     bool active(const Node& n, int i) const;     // goto/set buttons light up by themselves
     bool activeAction(const Action& a) const;
     int buttonTile(const Node& n, int i) const;
+    int plateTile(const Node& n, int i) const;
+    const Image* fading(const Node& n, int i) const;   // the image of a plate or a button whose states fade; else null
     int buttonValue(const Node& n, int i) const;   // the value a button's tile shows, before its group
     bool onIf(const Node& n, int i) const;         // the widget has an onIf and it holds
     void act(const Hit& h);
